@@ -168,6 +168,44 @@ footer{text-align:center;margin-top:30px;font-size:.82rem;color:#e0f2fe}
 
 <footer>Obras de Edir Bertuccelli Novo • Amazon Kindle & Uiclap</footer>
 </div>
+<div id="modal-bonus" style="display:none;position:fixed;inset:0;background:rgba(10,15,30,.85);backdrop-filter:blur(8px);z-index:99;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#1e1b4b;border:2px solid #FFD700;border-radius:20px;max-width:440px;width:100%;padding:24px;position:relative;box-shadow:0 15px 40px rgba(0,0,0,.6)">
+    <button type="button" onclick="fecharBonus()" style="position:absolute;top:14px;right:14px;background:rgba(255,215,0,.2);border:1px solid #FFD700;color:#FFD700;border-radius:50%;width:30px;height:30px;cursor:pointer;font-weight:700">✕</button>
+    <h3 style="color:#FFD700;font-size:1.2rem;margin-bottom:6px">🎁 Resgatar Meditação Guiada</h3>
+    <p style="color:#e2e8f0;font-size:.85rem;line-height:1.4;margin-bottom:14px">Envie uma foto segurando o livro físico ou ao lado da tela com o e-book para receber a meditação <strong>"Vivos em Luz"</strong> no seu e-mail:</p>
+    <form id="form-bonus" method="POST" enctype="multipart/form-data" target="iframe-bonus" onsubmit="iniciarEnvioBonus()">
+      <input type="hidden" name="_subject" value="🎁 Resgate Bônus - Foto com o Livro">
+      <input type="hidden" name="_captcha" value="false">
+      <label>Seu e-mail (onde enviaremos a meditação):</label>
+      <input id="b-email" name="email" type="email" required placeholder="seuemail@exemplo.com">
+      <label>Seu nome:</label>
+      <input type="text" name="nome" required placeholder="Digite seu nome...">
+      <label>Selecione o livro ou e-book que você adquiriu:</label>
+      <select name="livro" required>
+        <option value="" disabled selected>Toque para escolher o título...</option>
+        <option>Vivos em Luz: Relatos do além que curam corações na Terra</option>
+        <option>Do Caos à Evolução Humana</option>
+        <option>Cães e Gatos: Guardiões Espirituais e Mensageiros de Amor</option>
+        <option>Animais no Espiritismo</option>
+        <option>Um Avô Muito Especial: Na Terra e no Céu</option>
+        <option>Despertar para a transição planetária</option>
+        <option>ALA 77 - Será o último suspiro?</option>
+        <option>O que a vida me ensinou</option>
+        <option>Devoção ao Espiritismo</option>
+        <option>Uma Passagem Pelo Outro Lado</option>
+        <option>Um Milagre na Floresta Amazônica</option>
+        <option>O Ritual da Serpente</option>
+        <option>O Retorno de Isa</option>
+        <option>Outro livro do autor</option>
+      </select>
+      <label>📸 Selecione a foto com o livro ou e-book:</label>
+      <input id="b-foto" name="attachment" type="file" accept="image/*" required style="margin-top:4px;padding:8px">
+      <button type="submit" id="btn-bonus" class="btn" style="margin-top:16px">Enviar Foto e Resgatar Presente →</button>
+    </form>
+    <p id="b-status" style="display:none;margin-top:12px;color:#4ade80;font-weight:700;font-size:.9rem;text-align:center">✓ Foto enviada com sucesso! Em breve você receberá sua meditação guiada no e-mail.</p>
+    <iframe name="iframe-bonus" style="display:none" onload="concluirEnvioBonus()"></iframe>
+  </div>
+</div>
 <script>
 var f=String.fromCharCode;
 var proto=f(104,116,116,112,115,58,47,47);
@@ -264,17 +302,30 @@ function enviarEmail(){
     alert('Não foi possível enviar agora. Tente novamente em instantes.');
   });
 }
-  function abrirBonus(){
-  tela('inicio');
-  setTimeout(function(){
-    var sec=document.getElementById('c-assunto');
-    if(sec){
-      sec.value='🎁 Resgate Bônus - Foto com o Livro';
-      document.getElementById('c-corpo').placeholder='Escreva seu nome e qual livro você adquiriu (anexe a foto abaixo)...';
-      sec.scrollIntoView({behavior:'smooth'});
-      sec.focus();
-    }
-  },100);
+  var enviandoBonus=false;
+function abrirBonus(){
+  var m=document.getElementById('modal-bonus');
+  document.getElementById('form-bonus').action=proto+f(102,111,114,109,115,117,98,109,105,116,46,99,111)+'/edirbertuccelli'+f(64)+'hotmail.com';
+  document.getElementById('b-status').style.display='none';
+  document.getElementById('btn-bonus').disabled=false;
+  document.getElementById('btn-bonus').innerText='Enviar Foto e Resgatar Presente →';
+  m.style.display='flex';
+}
+function fecharBonus(){
+  document.getElementById('modal-bonus').style.display='none';
+}
+function iniciarEnvioBonus(){
+  enviandoBonus=true;
+  var b=document.getElementById('btn-bonus');
+  b.disabled=true;
+  b.innerText='Enviando foto...';
+}
+function concluirEnvioBonus(){
+  if(!enviandoBonus)return;
+  enviandoBonus=false;
+  document.getElementById('form-bonus').reset();
+  document.getElementById('btn-bonus').innerText='✓ Enviado!';
+  document.getElementById('b-status').style.display='block';
 }
 </script>
 </body>
