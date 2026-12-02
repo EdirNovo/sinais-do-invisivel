@@ -56,7 +56,7 @@ export default async function handler(req, res) {
     return {
       titulo: item.titulo,
       tema: item.tema,
-      link: proto + domAmz + '/s?k=' + item.q,
+      link: proto + domAmz + '/s?k=' + item.q + '&i=digital-text&rh=p_27%3AEdir+Bertuccelli+Novo',
       capa: capaSvg
     };
   };
