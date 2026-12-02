@@ -96,12 +96,16 @@ footer{text-align:center;margin-top:30px;font-size:.82rem;color:#e0f2fe}
     <button type="button" class="btn" id="btn-publicar" onclick="postarMural()">Publicar no Mural</button>
     <div id="mural-lista" class="mural-lista"></div>
   </div>
-  <div class="secao">
+    <div class="secao">
     <h3>✉️ Contato Direto com o Autor</h3>
     <p class="secao-sub">Envie um relato pessoal, dúvida ou convite diretamente para o e-mail de Edir Bertuccelli Novo:</p>
-    <input id="c-assunto" placeholder="Assunto da mensagem...">
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <input id="c-email" type="email" placeholder="Seu e-mail para resposta...">
+      <input id="c-assunto" placeholder="Assunto da mensagem...">
+    </div>
     <textarea id="c-corpo" style="margin-top:8px" placeholder="Escreva sua mensagem aqui..."></textarea>
-    <button type="button" class="btn" style="background:rgba(255,215,0,.18);color:#fde047;border:1px solid rgba(255,215,0,.5)" onclick="enviarEmail()">Enviar E-mail para o Autor →</button>
+    <button type="button" class="btn" id="btn-email" style="background:rgba(255,215,0,.18);color:#fde047;border:1px solid rgba(255,215,0,.5)" onclick="enviarEmail()">Enviar Mensagem Direta →</button>
+    <p id="c-status" style="margin-top:8px;font-size:.84rem;color:#4ade80;display:none"></p>
   </div>
 </div>
 <div id="m1" class="painel">
