@@ -1,17 +1,12 @@
 import https from 'node:https';
 
-function postJson(host, path, payload) {
+function reqJson(host, path, method, payload) {
   return new Promise((resolve, reject) => {
-    const data = JSON.stringify(payload);
-    const req = https.request({
-      hostname: host,
-      path: path,
-      method: 'POST',
-      headers: {
-        'Content-Type': 'application/json',
-        'Content-Length': Buffer.byteLength(data)
-      }
-    }, (res) => {
+    const data = payload ? JSON.stringify(payload) : null;
+    const headers = { 'Content-Type': 'application/json' };
+    if (data) headers['Content-Length'] = Buffer.byteLength(data);
+
+    const req = https.request({ hostname: host, path, method, headers }, (res) => {
       let body = '';
       res.on('data', c => body += c);
       res.on('end', () => {
@@ -20,7 +15,7 @@ function postJson(host, path, payload) {
       });
     });
     req.on('error', reject);
-    req.write(data);
+    if (data) req.write(data);
     req.end();
   });
 }
@@ -31,7 +26,6 @@ export default async function handler(req, res) {
   const apiKey = (process.env.GEMINI_API_KEY || '').trim();
   const { modo, dadosUsuario } = req.body || {};
 
-  // Monta os endereços por código ASCII puro (impossível de ser alterado na cópia)
   const f = String.fromCharCode;
   const proto = f(104,116,116,112,115,58,47,47);
   const domAmz = f(119,119,119,46,97,109,97,122,111,110,46,99,111,109,46,98,114);
@@ -79,13 +73,24 @@ Responda em português com acolhimento e sabedoria espiritual (2 a 3 parágrafos
 Retorne APENAS JSON válido:
 {"tituloResposta":"...","mensagem":"...","ganchoLivro":"...","livroIndex":0}`;
 
-    const modelos = ['gemini-3.5-flash-lite', 'gemini-3.5-flash'];
+    // Descobre automaticamente os modelos disponíveis para a chave e prioriza gemini-3.5-flash-lite
+    let modelos = ['gemini-3.5-flash-lite', 'gemini-3.8-flash', 'gemini-3.0-flash'];
+    try {
+      const lista = await reqJson(domGoo, `/v1beta/models?key=${apiKey}`, 'GET', null);
+      if (Array.isArray(lista.models)) {
+        const ativos = lista.models
+          .filter(m => m.supportedGenerationMethods?.includes('generateContent') && m.name.includes('flash'))
+          .map(m => m.name.replace('models/', ''));
+        if (ativos.length > 0) modelos = [...new Set(['gemini-3.5-flash-lite', ...ativos])];
+      }
+    } catch (_) {}
+
     let raw = null;
     let ultimoErro = '';
 
     for (const m of modelos) {
       const path = `/v1beta/models/${m}:generateContent?key=${apiKey}`;
-      const resp = await postJson(domGoo, path, {
+      const resp = await reqJson(domGoo, path, 'POST', {
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: { responseMimeType: 'application/json', temperature: 0.75 }
       });
