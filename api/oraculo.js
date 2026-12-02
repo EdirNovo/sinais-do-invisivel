@@ -16,7 +16,7 @@ function postJson(host, path, payload) {
       res.on('data', c => body += c);
       res.on('end', () => {
         try { resolve(JSON.parse(body)); }
-        catch (e) { reject(new Error('Falha ao ler resposta do Google')); }
+        catch (e) { reject(new Error('Resposta inválida: ' + body.slice(0, 120))); }
       });
     });
     req.on('error', reject);
