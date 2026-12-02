@@ -6,95 +6,94 @@
   <title>Sinais do Invisível • Portal Espiritual</title>
   <style>
     :root {
-      --bg-deep: #06040f;
-      --card-glass: rgba(22, 16, 46, 0.72);
+      --bg-deep: #070414;
+      --card-glass: rgba(24, 16, 54, 0.78);
       --gold: #FFD700;
       --gold-strong: #F5B800;
-      --violet-glow: rgba(138, 79, 255, 0.35);
-      --text-light: #f7f4ec;
-      --text-muted: #c6bfd8;
+      --text-light: #f8f5ee;
+      --text-muted: #d0c9e2;
     }
     * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
     body {
       background-color: var(--bg-deep);
       background-image:
-        radial-gradient(circle at 20% 15%, rgba(114, 58, 214, 0.35) 0%, transparent 45%),
-        radial-gradient(circle at 80% 30%, rgba(28, 78, 168, 0.32) 0%, transparent 50%),
-        radial-gradient(circle at 50% 85%, rgba(255, 215, 0, 0.14) 0%, transparent 55%),
-        linear-gradient(180deg, #090518 0%, #11092b 50%, #070412 100%);
+        radial-gradient(ellipse at 15% 15%, rgba(147, 51, 234, 0.55) 0%, transparent 50%),
+        radial-gradient(ellipse at 85% 25%, rgba(37, 99, 235, 0.48) 0%, transparent 52%),
+        radial-gradient(ellipse at 50% 80%, rgba(255, 215, 0, 0.25) 0%, transparent 55%),
+        radial-gradient(circle at 50% 45%, #221254 0%, #070414 100%);
       color: var(--text-light);
       min-height: 100vh;
-      padding: 24px 16px 60px;
+      padding: 28px 16px 60px;
       display: flex;
       justify-content: center;
       position: relative;
       overflow-x: hidden;
     }
-    .estrelas, .estrelas::after {
-      content: "";
+    .estrelas {
       position: fixed;
       inset: 0;
       pointer-events: none;
       z-index: 0;
       background-image:
-        radial-gradient(1.5px 1.5px at 12% 18%, #ffffff, transparent),
-        radial-gradient(2px 2px at 28% 42%, #FFD700, transparent),
-        radial-gradient(1.5px 1.5px at 45% 12%, #ffffff, transparent),
-        radial-gradient(2px 2px at 68% 24%, #e2c6ff, transparent),
-        radial-gradient(1.5px 1.5px at 84% 15%, #FFD700, transparent),
-        radial-gradient(1.5px 1.5px at 18% 72%, #ffffff, transparent),
-        radial-gradient(2px 2px at 36% 85%, #FFD700, transparent),
-        radial-gradient(1.5px 1.5px at 62% 68%, #ffffff, transparent),
-        radial-gradient(2px 2px at 88% 78%, #d4b8ff, transparent),
-        radial-gradient(1.5px 1.5px at 74% 52%, #FFD700, transparent);
-      animation: brilhar 5s ease-in-out infinite alternate;
+        radial-gradient(2px 2px at 8% 12%, #ffffff, transparent),
+        radial-gradient(3px 3px at 19% 28%, #FFD700, transparent),
+        radial-gradient(2px 2px at 31% 14%, #ffffff, transparent),
+        radial-gradient(2.5px 2.5px at 44% 33%, #e9d5ff, transparent),
+        radial-gradient(3px 3px at 58% 11%, #FFD700, transparent),
+        radial-gradient(2px 2px at 72% 26%, #ffffff, transparent),
+        radial-gradient(3px 3px at 86% 16%, #FFD700, transparent),
+        radial-gradient(2px 2px at 92% 41%, #ffffff, transparent),
+        radial-gradient(2.5px 2.5px at 14% 58%, #FFD700, transparent),
+        radial-gradient(2px 2px at 26% 76%, #ffffff, transparent),
+        radial-gradient(3px 3px at 41% 64%, #e9d5ff, transparent),
+        radial-gradient(2px 2px at 55% 88%, #FFD700, transparent),
+        radial-gradient(2.5px 2.5px at 69% 72%, #ffffff, transparent),
+        radial-gradient(3px 3px at 83% 84%, #FFD700, transparent),
+        radial-gradient(2px 2px at 94% 67%, #ffffff, transparent);
+      animation: piscarEstrelas 3s ease-in-out infinite alternate;
     }
-    .estrelas::after { transform: scale(1.15) rotate(8deg); opacity: 0.6; animation-delay: 2.5s; }
-    @keyframes brilhar { 0% { opacity: 0.45; } 100% { opacity: 1; } }
-    .container { width: 100%; max-width: 700px; position: relative; z-index: 1; }
-    header { text-align: center; margin-bottom: 32px; padding-top: 8px; }
-    .simbolo-topo { font-size: 34px; margin-bottom: 6px; filter: drop-shadow(0 0 12px rgba(255, 215, 0, 0.65)); }
+    @keyframes piscarEstrelas { 0% { opacity: 0.5; } 100% { opacity: 1; } }
+    .container { width: 100%; max-width: 700px; position: relative; z-index: 2; }
+    header { text-align: center; margin-bottom: 32px; }
+    .simbolo-topo { font-size: 38px; margin-bottom: 6px; color: var(--gold); text-shadow: 0 0 18px rgba(255, 215, 0, 0.85); }
     .badge {
-      display: inline-block; background: rgba(255, 215, 0, 0.12); border: 1px solid var(--gold);
+      display: inline-block; background: rgba(255, 215, 0, 0.16); border: 1px solid var(--gold);
       color: var(--gold); font-size: 11px; font-weight: 700; letter-spacing: 2px;
-      text-transform: uppercase; padding: 5px 14px; border-radius: 20px; margin-bottom: 12px;
+      text-transform: uppercase; padding: 5px 15px; border-radius: 20px; margin-bottom: 12px;
     }
     h1 {
-      font-size: 2.25rem;
-      background: linear-gradient(180deg, #FFF2A6 0%, #FFD700 55%, #E0A800 100%);
+      font-size: 2.35rem;
+      background: linear-gradient(180deg, #FFF7B2 0%, #FFD700 55%, #E0A800 100%);
       -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 2px 16px rgba(255, 215, 0, 0.35)); margin-bottom: 10px;
+      filter: drop-shadow(0 2px 18px rgba(255, 215, 0, 0.45)); margin-bottom: 10px;
     }
-    header p { color: var(--text-muted); font-size: 1.02rem; line-height: 1.5; max-width: 520px; margin: 0 auto; }
+    header p { color: var(--text-muted); font-size: 1.03rem; line-height: 1.5; max-width: 520px; margin: 0 auto; }
     .grid-modos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
     @media (max-width: 540px) { .grid-modos { grid-template-columns: 1fr; } }
     .card-modo {
-      background: var(--card-glass); backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 215, 0, 0.32); border-radius: 18px; padding: 22px;
-      cursor: pointer; transition: transform 0.25s ease, border-color 0.25s ease, box-shadow 0.25s ease;
-      text-align: left; position: relative;
+      background: var(--card-glass); backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 215, 0, 0.45); border-radius: 18px; padding: 22px;
+      cursor: pointer; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s; text-align: left;
     }
     .card-modo:hover {
       transform: translateY(-4px); border-color: var(--gold);
-      box-shadow: 0 10px 28px rgba(255, 215, 0, 0.2), 0 0 20px var(--violet-glow);
+      box-shadow: 0 10px 30px rgba(255, 215, 0, 0.3), 0 0 22px rgba(147, 51, 234, 0.5);
     }
     .card-modo .icone { font-size: 32px; margin-bottom: 12px; display: inline-block; }
     .card-modo h2 { color: var(--gold); font-size: 1.18rem; margin-bottom: 6px; }
     .card-modo p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.45; }
     .painel {
-      background: var(--card-glass); backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 215, 0, 0.38); border-radius: 20px; padding: 26px; display: none;
+      background: var(--card-glass); backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 215, 0, 0.45); border-radius: 20px; padding: 26px; display: none;
     }
-    .painel.ativo { display: block; animation: fadeIn 0.35s ease; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
     .btn-voltar {
-      background: rgba(255, 215, 0, 0.1); border: 1px solid rgba(255, 215, 0, 0.35); color: var(--gold);
-      cursor: pointer; font-size: 0.9rem; font-weight: 600; padding: 7px 14px; border-radius: 20px; margin-bottom: 18px;
+      background: rgba(255, 215, 0, 0.14); border: 1px solid rgba(255, 215, 0, 0.45); color: var(--gold);
+      cursor: pointer; font-size: 0.9rem; font-weight: 600; padding: 8px 15px; border-radius: 20px; margin-bottom: 18px;
     }
     .pergunta-bloco { margin-bottom: 18px; }
     .pergunta-bloco label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--text-light); }
     select, textarea, input[type="text"] {
-      width: 100%; background: rgba(10, 7, 24, 0.88); border: 1px solid rgba(255, 215, 0, 0.4);
+      width: 100%; background: rgba(9, 6, 24, 0.92); border: 1px solid rgba(255, 215, 0, 0.45);
       color: var(--text-light); padding: 13px; border-radius: 12px; font-size: 0.96rem;
     }
     textarea { min-height: 110px; resize: vertical; }
@@ -105,14 +104,14 @@
     }
     .loading { text-align: center; padding: 45px 20px; }
     .spinner {
-      width: 48px; height: 48px; border: 4px solid rgba(255, 215, 0, 0.2); border-top-color: var(--gold);
+      width: 48px; height: 48px; border: 4px solid rgba(255, 215, 0, 0.25); border-top-color: var(--gold);
       border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 18px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
     .resultado-texto h3 { color: var(--gold); font-size: 1.4rem; margin-bottom: 14px; }
     .resultado-texto p { line-height: 1.7; margin-bottom: 14px; color: var(--text-light); }
     .card-livro {
-      background: linear-gradient(135deg, rgba(255, 215, 0, 0.12) 0%, rgba(138, 79, 255, 0.14) 100%);
+      background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(147, 51, 234, 0.18) 100%);
       border: 1px solid var(--gold); border-radius: 16px; padding: 18px; margin-top: 22px;
       display: flex; gap: 16px; align-items: center;
     }
@@ -140,24 +139,23 @@
       <h1>Sinais do Invisível</h1>
       <p>Silencie por um instante, siga sua intuição e escolha uma experiência para receber uma resposta espiritual personalizada.</p>
     </header>
-
     <div id="tela-inicio" class="grid-modos">
-      <div class="card-modo" onclick="abrirModo('diagnostico')">
+      <div class="card-modo" data-alvo="modo-diagnostico">
         <span class="icone">🧭</span>
         <h2>Diagnóstico Espiritual</h2>
         <p>Responda 3 perguntas rápidas e descubra o momento atual da sua alma.</p>
       </div>
-      <div class="card-modo" onclick="abrirModo('oraculo')">
+      <div class="card-modo" data-alvo="modo-oraculo">
         <span class="icone">✨</span>
         <h2>Oráculo do Dia</h2>
         <p>Receba um conselho direto do plano espiritual para iluminar suas escolhas hoje.</p>
       </div>
-      <div class="card-modo" onclick="abrirModo('sonhos')">
+      <div class="card-modo" data-alvo="modo-sonhos">
         <span class="icone">🌙</span>
         <h2>Sinais e Sonhos</h2>
         <p>Conte um sonho, coincidência ou sinal que você viu e descubra seu significado.</p>
       </div>
-      <div class="card-modo" onclick="abrirModo('jornada')">
+      <div class="card-modo" data-alvo="modo-jornada">
         <span class="icone">📖</span>
         <h2>Jornada Interativa</h2>
         <p>Viva uma pequena experiência de escolhas entre o mundo físico e o espiritual.</p>
@@ -165,7 +163,7 @@
     </div>
 
     <div id="modo-diagnostico" class="painel">
-      <button type="button" class="btn-voltar" onclick="voltarInicio()">← Voltar aos 4 modos</button>
+      <button type="button" class="btn-voltar">← Voltar aos 4 modos</button>
       <h2 style="color: var(--gold); margin-bottom: 16px;">🧭 Diagnóstico Espiritual</h2>
       <div class="pergunta-bloco">
         <label>1. O que mais tem inquietado seu coração nos últimos dias?</label>
@@ -180,3 +178,186 @@
         <label>2. Você sente uma conexão especial com os animais?</label>
         <select id="diag-2">
           <option value="Sim, sinto que meus pets me protegem e entendem minhas emoções">Sim, sinto que meus pets me protegem e entendem minhas emoções</option>
+          <option value="Gosto muito, mas nunca pensei pelo lado espiritual">Gosto muito, mas nunca pensei pelo lado espiritual</option>
+          <option value="Não convivo com animais no momento">Não convivo com animais no momento</option>
+        </select>
+      </div>
+      <div class="pergunta-bloco">
+        <label>3. Com que frequência você percebe intuições ou sinais?</label>
+        <select id="diag-3">
+          <option value="Quase todos os dias, através de sonhos ou pensamentos repentinos">Quase todos os dias, através de sonhos ou pensamentos repentinos</option>
+          <option value="Às vezes, em momentos de muita necessidade">Às vezes, em momentos de muita necessidade</option>
+          <option value="Raramente, gostaria de desenvolver mais minha espiritualidade">Raramente, gostaria de desenvolver mais minha espiritualidade</option>
+        </select>
+      </div>
+      <button type="button" id="btn-enviar-diag" class="btn-principal">Revelar Meu Diagnóstico</button>
+    </div>
+
+    <div id="modo-oraculo" class="painel">
+      <button type="button" class="btn-voltar">← Voltar aos 4 modos</button>
+      <h2 style="color: var(--gold); margin-bottom: 16px;">✨ Oráculo do Dia</h2>
+      <div class="pergunta-bloco">
+        <label>Para qual área da sua vida você pede uma palavra de luz hoje?</label>
+        <select id="ora-area">
+          <option value="Paz interior e equilíbrio emocional">Paz interior e equilíbrio emocional</option>
+          <option value="Consolo espiritual e esperança">Consolo espiritual e esperança</option>
+          <option value="Propósito de vida e decisões importantes">Propósito de vida e decisões importantes</option>
+          <option value="Proteção espiritual para mim e minha família">Proteção espiritual para mim e minha família</option>
+        </select>
+      </div>
+      <div class="pergunta-bloco">
+        <label>Se quiser, escreva uma palavra ou sentimento que define seu dia:</label>
+        <input type="text" id="ora-sentimento" placeholder="Ex: ansiedade, gratidão, dúvida, recomeço..." />
+      </div>
+      <button type="button" id="btn-enviar-ora" class="btn-principal">Receber Mensagem do Oráculo</button>
+    </div>
+
+    <div id="modo-sonhos" class="painel">
+      <button type="button" class="btn-voltar">← Voltar aos 4 modos</button>
+      <h2 style="color: var(--gold); margin-bottom: 16px;">🌙 Intérprete de Sinais e Sonhos</h2>
+      <div class="pergunta-bloco">
+        <label>Descreva o sonho que você teve ou o sinal que chamou sua atenção:</label>
+        <textarea id="sonho-texto" placeholder="Escreva aqui com suas palavras..."></textarea>
+      </div>
+      <button type="button" id="btn-enviar-sonho" class="btn-principal">Interpretar Sinal Espiritual</button>
+    </div>
+
+    <div id="modo-jornada" class="painel">
+      <button type="button" class="btn-voltar">← Voltar aos 4 modos</button>
+      <h2 style="color: var(--gold); margin-bottom: 16px;">📖 Jornada Entre Mundos</h2>
+      <div class="pergunta-bloco">
+        <label>Imagine uma estrada silenciosa ao entardecer com uma bifurcação iluminada. Qual caminho sua intuição escolhe?</label>
+        <select id="jor-1">
+          <option value="O caminho da floresta antiga, onde se ouvem os sons da natureza e dos animais guardiões">O caminho da floresta antiga, onde se ouvem os sons da natureza e dos animais guardiões</option>
+          <option value="O caminho que leva a um hospital de luz, onde almas buscam cura e reencontro">O caminho que leva a um hospital de luz, onde almas buscam cura e reencontro</option>
+          <option value="O caminho do observatório, de onde se vê a Terra passando por uma grande transformação">O caminho do observatório, de onde se vê a Terra passando por uma grande transformação</option>
+        </select>
+      </div>
+      <div class="pergunta-bloco">
+        <label>Ao dar o primeiro passo, uma presença amiga se aproxima. O que você pergunta a ela?</label>
+        <select id="jor-2">
+          <option value="Quem eu fui antes desta vida e o que vim resgatar?">Quem eu fui antes desta vida e o que vim resgatar?</option>
+          <option value="Como posso ajudar as pessoas e os animais que amo?">Como posso ajudar as pessoas e os animais que amo?</option>
+          <option value="O que me espera quando eu atravessar para o outro lado?">O que me espera quando eu atravessar para o outro lado?</option>
+        </select>
+      </div>
+      <button type="button" id="btn-enviar-jor" class="btn-principal">Descobrir o Desfecho da Jornada</button>
+    </div>
+
+    <div id="tela-loading" class="painel loading">
+      <div class="spinner"></div>
+      <p style="color: var(--gold); font-weight: 600;">Sintonizando sua resposta espiritual...</p>
+      <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 6px;">Aguarde alguns instantes.</p>
+    </div>
+
+    <div id="tela-resultado" class="painel">
+      <button type="button" class="btn-voltar">← Fazer outra consulta</button>
+      <div class="resultado-texto">
+        <h3 id="res-titulo"></h3>
+        <div id="res-mensagem"></div>
+      </div>
+      <div class="card-livro">
+        <img id="res-capa" src="" alt="Capa do livro" />
+        <div>
+          <span style="font-size: 11px; text-transform: uppercase; color: var(--gold); letter-spacing: 1px; font-weight: 700;">Leitura Recomendada • Grátis no Kindle Unlimited</span>
+          <h4 id="res-livro-titulo"></h4>
+          <p id="res-livro-gancho"></p>
+          <a id="res-livro-link" href="#" target="_blank" class="btn-kindle">Ler no Kindle / Ver na Amazon →</a>
+        </div>
+      </div>
+      <button type="button" id="btn-whatsapp" class="btn-whatsapp">📲 Compartilhar minha mensagem no WhatsApp</button>
+    </div>
+
+    <footer>
+      Obras e reflexões de Edir Bertuccelli Novo • Disponíveis na Amazon & Kindle Unlimited
+    </footer>
+  </div>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      let ultimaMensagemShare = "";
+      const telaInicio = document.getElementById('tela-inicio');
+      const paineis = document.querySelectorAll('.painel');
+
+      function mostrarTela(idPainel) {
+        telaInicio.style.display = 'none';
+        paineis.forEach(p => p.style.display = 'none');
+        if (idPainel === 'tela-inicio') {
+          telaInicio.style.display = 'grid';
+        } else {
+          const alvo = document.getElementById(idPainel);
+          if (alvo) alvo.style.display = 'block';
+        }
+      }
+
+      document.querySelectorAll('.card-modo').forEach(card => {
+        card.addEventListener('click', function() {
+          mostrarTela(this.getAttribute('data-alvo'));
+        });
+      });
+
+      document.querySelectorAll('.btn-voltar').forEach(btn => {
+        btn.addEventListener('click', function() {
+          mostrarTela('tela-inicio');
+        });
+      });
+
+      async function consultarIA(modo, dadosUsuario) {
+        mostrarTela('tela-loading');
+        try {
+          const resposta = await fetch('/api/oraculo', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ modo, dadosUsuario })
+          });
+          const dados = await resposta.json();
+          document.getElementById('res-titulo').innerText = dados.tituloResposta;
+          document.getElementById('res-mensagem').innerHTML = dados.mensagem
+            .split('\n').filter(p => p.trim() !== '').map(p => `<p>${p}</p>`).join('');
+          document.getElementById('res-capa').src = dados.livro.capa;
+          document.getElementById('res-livro-titulo').innerText = dados.livro.titulo;
+          document.getElementById('res-livro-gancho').innerText = dados.ganchoLivro;
+          document.getElementById('res-livro-link').href = dados.livro.link;
+          ultimaMensagemShare = `✨ *Sinais do Invisível* ✨\n\n*${dados.tituloResposta}*\n\n${dados.mensagem}\n\n📖 Livro indicado para mim: *${dados.livro.titulo}*\nDescubra o seu sinal também: ${window.location.href}`;
+          mostrarTela('tela-resultado');
+        } catch (err) {
+          alert('Ocorreu uma instabilidade na conexão. Tente novamente em instantes.');
+          mostrarTela('tela-inicio');
+        }
+      }
+
+      document.getElementById('btn-enviar-diag').addEventListener('click', function() {
+        consultarIA('Diagnóstico Espiritual', {
+          inquietacao: document.getElementById('diag-1').value,
+          conexaoAnimais: document.getElementById('diag-2').value,
+          frequenciaSinais: document.getElementById('diag-3').value
+        });
+      });
+
+      document.getElementById('btn-enviar-ora').addEventListener('click', function() {
+        consultarIA('Oráculo do Dia', {
+          area: document.getElementById('ora-area').value,
+          sentimento: document.getElementById('ora-sentimento').value || 'Busca por luz'
+        });
+      });
+
+      document.getElementById('btn-enviar-sonho').addEventListener('click', function() {
+        const texto = document.getElementById('sonho-texto').value.trim();
+        if (!texto) { alert('Por favor, escreva brevemente o seu sonho ou sinal antes de continuar.'); return; }
+        consultarIA('Intérprete de Sinais e Sonhos', { relato: texto });
+      });
+
+      document.getElementById('btn-enviar-jor').addEventListener('click', function() {
+        consultarIA('Jornada Interativa', {
+          caminho: document.getElementById('jor-1').value,
+          pergunta: document.getElementById('jor-2').value
+        });
+      });
+
+      document.getElementById('btn-whatsapp').addEventListener('click', function() {
+        window.open(`https://whatsapp.com{encodeURIComponent(ultimaMensagemShare)}`, '_blank');
+      });
+    });
+  </script>
+</body>
+</html>
