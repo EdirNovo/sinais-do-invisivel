@@ -26,21 +26,22 @@ header p{color:#f8fafc;font-size:1.04rem;line-height:1.5}
 .card:hover{transform:translateY(-4px);background:rgba(30,41,59,.72);border-color:#FFD700;box-shadow:0 12px 32px rgba(255,215,0,.5)}
 .card h2{color:#FFD700;font-size:1.18rem;margin:10px 0 6px}
 .card p{color:#f1f5f9;font-size:.92rem;line-height:1.45}
-.secao{background:rgba(15,23,42,.62);backdrop-filter:blur(14px);border:1px solid rgba(255,215,0,.55);border-radius:20px;padding:24px;margin-top:24px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
-.secao h3{color:#FFD700;font-size:1.25rem;margin-bottom:8px}
-.secao-sub{color:#e2e8f0;font-size:.92rem;margin-bottom:16px;line-height:1.45}
-.lojas-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.secao{background:rgba(15,23,42,.36);backdrop-filter:blur(10px);border:1px solid rgba(255,215,0,.24);border-radius:14px;padding:15px 18px;margin-top:16px}
+.secao h3{color:#fde047;font-size:1.02rem;margin-bottom:4px;font-weight:700}
+.secao-sub{color:#cbd5e1;font-size:.82rem;margin-bottom:10px;line-height:1.35}
+.lojas-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 @media(max-width:540px){.lojas-grid{grid-template-columns:1fr}}
-.btn-loja{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;font-size:.95rem;padding:14px 16px;border-radius:12px;text-align:center;transition:.2s}
-.btn-amz{background:linear-gradient(135deg,#FFE44D,#FFD700);color:#140e00}
-.btn-uiclap{background:rgba(255,255,255,.14);border:1.5px solid #FFD700;color:#FFD700}
-.btn-loja:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(255,215,0,.35)}
+.btn-loja{display:flex;align-items:center;justify-content:center;gap:6px;text-decoration:none;font-weight:700;font-size:.84rem;padding:9px 12px;border-radius:10px;text-align:center;transition:.2s}
+.btn-amz{background:rgba(255,215,0,.88);color:#140e00}
+.btn-uiclap{background:rgba(255,255,255,.08);border:1px solid rgba(255,215,0,.45);color:#fde047}
+.btn-loja:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(255,215,0,.22)}
 .painel{background:rgba(15,23,42,.78);backdrop-filter:blur(16px);border:1.5px solid #FFD700;border-radius:20px;padding:26px;display:none}
 .voltar{background:rgba(255,215,0,.2);border:1px solid #FFD700;color:#FFD700;cursor:pointer;font-size:.9rem;font-weight:700;padding:8px 16px;border-radius:20px;margin-bottom:18px}
-label{display:block;font-weight:600;margin:12px 0 6px;color:#fff;font-size:.92rem}
-select,textarea,input{width:100%;background:rgba(15,23,42,.88);border:1px solid rgba(255,215,0,.6);color:#fff;padding:11px 12px;border-radius:12px;font-size:.95rem}
-textarea{min-height:90px;resize:vertical}
+label{display:block;font-weight:600;margin:8px 0 4px;color:#e2e8f0;font-size:.82rem}
+select,textarea,input{width:100%;background:rgba(15,23,42,.75);border:1px solid rgba(255,215,0,.32);color:#fff;padding:8px 10px;border-radius:10px;font-size:.86rem}
+textarea{min-height:52px;resize:vertical}
 .btn{width:100%;background:linear-gradient(135deg,#FFE44D,#FFD700,#F5B800);color:#140e00;font-weight:800;font-size:1rem;border:none;padding:14px;border-radius:12px;cursor:pointer;margin-top:14px}
+.secao .btn{padding:10px;font-size:.88rem;margin-top:10px;border-radius:10px}
 .spin{width:46px;height:46px;border:4px solid rgba(255,215,0,.25);border-top-color:#FFD700;border-radius:50%;animation:sp 1s linear infinite;margin:20px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
 .livro{background:rgba(255,215,0,.18);border:1px solid #FFD700;border-radius:16px;padding:18px;margin-top:22px;display:flex;gap:16px;align-items:center}
@@ -48,12 +49,12 @@ textarea{min-height:90px;resize:vertical}
 .livro img{width:95px;border-radius:8px}
 .kindle{display:inline-block;background:#FFD700;color:#140e00;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:10px;margin-top:10px}
 .zap{width:100%;background:#25D366;color:#fff;font-weight:700;border:none;padding:13px;border-radius:12px;margin-top:14px;cursor:pointer}
-.mural-lista{margin-top:18px;display:flex;flex-direction:column;gap:10px;max-height:320px;overflow-y:auto;padding-right:4px}
-.recado-item{background:rgba(30,41,59,.65);border-left:3px solid #FFD700;border-radius:10px;padding:12px 14px}
-.recado-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:.82rem}
-.recado-autor{font-weight:700;color:#FFD700}
-.recado-tag{background:rgba(255,215,0,.18);color:#fde047;padding:2px 8px;border-radius:10px;font-size:.75rem}
-.recado-texto{color:#f1f5f9;font-size:.92rem;line-height:1.45}
+.mural-lista{margin-top:12px;display:flex;flex-direction:column;gap:8px;max-height:200px;overflow-y:auto;padding-right:4px}
+.recado-item{background:rgba(30,41,59,.48);border-left:2px solid rgba(255,215,0,.65);border-radius:8px;padding:9px 12px}
+.recado-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;font-size:.76rem}
+.recado-autor{font-weight:700;color:#fde047}
+.recado-tag{background:rgba(255,215,0,.12);color:#fef08a;padding:1px 7px;border-radius:8px;font-size:.7rem}
+.recado-texto{color:#e2e8f0;font-size:.83rem;line-height:1.38}
 footer{text-align:center;margin-top:30px;font-size:.82rem;color:#e0f2fe}
 </style>
 </head>
@@ -73,19 +74,17 @@ footer{text-align:center;margin-top:30px;font-size:.82rem;color:#e0f2fe}
     <div class="card" onclick="tela('m3')"><div style="font-size:32px">🌙</div><h2>Sinais e Sonhos</h2><p>Conte um sonho, coincidência ou sinal que você viu e descubra seu significado.</p></div>
     <div class="card" onclick="tela('m4')"><div style="font-size:32px">📖</div><h2>Jornada Interativa</h2><p>Viva uma pequena experiência de escolhas entre o mundo físico e o espiritual.</p></div>
   </div>
-
   <div class="secao">
     <h3>📚 Obras do Autor Edir Bertuccelli Novo</h3>
-    <p class="secao-sub">Explore todos os títulos digitais gratuitos no Kindle Unlimited ou adquira as edições físicas impressas:</p>
+    <p class="secao-sub">Explore os títulos digitais no Kindle Unlimited ou adquira as edições físicas impressas:</p>
     <div class="lojas-grid">
       <a id="link-autor-amz" href="#" target="_blank" class="btn-loja btn-amz">📱 E-books na Amazon / Kindle</a>
       <a id="link-autor-uiclap" href="#" target="_blank" class="btn-loja btn-uiclap">📖 Livros Físicos na Uiclap</a>
     </div>
   </div>
-
   <div class="secao">
     <h3>🕊️ Mural dos Visitantes</h3>
-    <p class="secao-sub">Deixe uma reflexão, conte o que achou de um dos livros ou envie uma sugestão para inspirar outros leitores:</p>
+    <p class="secao-sub">Deixe uma reflexão, opine sobre os livros ou envie uma sugestão:</p>
     <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
       <div><label>Seu nome</label><input id="m-nome" placeholder="Ex: Maria S."></div>
       <div><label>Assunto</label><select id="m-tipo"><option>Reflexão Espiritual</option><option>Opinião sobre um Livro</option><option>Sugestão</option></select></div>
@@ -95,16 +94,14 @@ footer{text-align:center;margin-top:30px;font-size:.82rem;color:#e0f2fe}
     <button type="button" class="btn" id="btn-publicar" onclick="postarMural()">Publicar no Mural</button>
     <div id="mural-lista" class="mural-lista"></div>
   </div>
-
   <div class="secao">
     <h3>✉️ Contato Direto com o Autor</h3>
-    <p class="secao-sub">Deseja enviar um relato pessoal, dúvida ou convite diretamente para o e-mail de Edir Bertuccelli Novo?</p>
-    <input id="c-assunto" placeholder="Assunto da mensagem (ex: Dúvida sobre o livro...)">
-    <textarea id="c-corpo" style="margin-top:10px" placeholder="Escreva sua mensagem aqui..."></textarea>
-    <button type="button" class="btn" style="background:rgba(255,215,0,.22);color:#FFD700;border:1.5px solid #FFD700" onclick="enviarEmail()">Enviar E-mail para o Autor →</button>
+    <p class="secao-sub">Envie um relato pessoal, dúvida ou convite diretamente para o e-mail de Edir Bertuccelli Novo:</p>
+    <input id="c-assunto" placeholder="Assunto da mensagem...">
+    <textarea id="c-corpo" style="margin-top:8px" placeholder="Escreva sua mensagem aqui..."></textarea>
+    <button type="button" class="btn" style="background:rgba(255,215,0,.18);color:#fde047;border:1px solid rgba(255,215,0,.5)" onclick="enviarEmail()">Enviar E-mail para o Autor →</button>
   </div>
 </div>
-
 <div id="m1" class="painel">
 <button type="button" class="voltar" onclick="tela('inicio')">← Voltar</button>
 <h2 style="color:#FFD700">🧭 Diagnóstico Espiritual</h2>
@@ -116,7 +113,6 @@ footer{text-align:center;margin-top:30px;font-size:.82rem;color:#e0f2fe}
 <select id="d3"><option>Sim, frequentemente em sonhos ou pensamentos</option><option>Às vezes, nos momentos difíceis</option><option>Raramente, quero despertar mais</option></select>
 <button type="button" class="btn" onclick="enviar('m1')">Revelar Meu Diagnóstico</button>
 </div>
-
 <div id="m2" class="painel">
 <button type="button" class="voltar" onclick="tela('inicio')">← Voltar</button>
 <h2 style="color:#FFD700">✨ Oráculo do Dia</h2>
@@ -126,7 +122,6 @@ footer{text-align:center;margin-top:30px;font-size:.82rem;color:#e0f2fe}
 <input id="o2" placeholder="Ex: ansiedade, gratidão, dúvida, recomeço...">
 <button type="button" class="btn" onclick="enviar('m2')">Receber Mensagem</button>
 </div>
-
 <div id="m3" class="painel">
 <button type="button" class="voltar" onclick="tela('inicio')">← Voltar</button>
 <h2 style="color:#FFD700">🌙 Sinais e Sonhos</h2>
@@ -157,7 +152,6 @@ footer{text-align:center;margin-top:30px;font-size:.82rem;color:#e0f2fe}
 
 <footer>Obras de Edir Bertuccelli Novo • Amazon Kindle & Uiclap</footer>
 </div>
-
 <script>
 var f=String.fromCharCode;
 var proto=f(104,116,116,112,115,58,47,47);
@@ -236,4 +230,3 @@ function enviarEmail(){
 </script>
 </body>
 </html>
-
