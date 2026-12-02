@@ -12,38 +12,48 @@ body{
     radial-gradient(circle at 50% 50%, #2563eb 0%, transparent 65%),
     radial-gradient(circle at 75% 85%, #d946ef 0%, transparent 50%),
     linear-gradient(180deg, #0f172a 0%, #1e3a8a 45%, #312e81 100%);
-  color:#fff;
-  min-height:100vh;
-  padding:28px 16px 60px;
-  display:flex;
-  justify-content:center;
-  overflow-x:hidden;
+  color:#fff;min-height:100vh;padding:28px 16px 60px;display:flex;justify-content:center;overflow-x:hidden;
 }
 #ceu{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
-.box{width:100%;max-width:700px;position:relative;z-index:2}
-header{text-align:center;margin-bottom:30px}
-.badge{display:inline-block;background:rgba(255,215,0,.22);border:1px solid #FFD700;color:#FFD700;font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 15px;border-radius:20px;margin-bottom:10px;box-shadow:0 0 15px rgba(255,215,0,.35)}
+.box{width:100%;max-width:720px;position:relative;z-index:2}
+header{text-align:center;margin-bottom:28px}
+.badge{display:inline-block;background:rgba(255,215,0,.22);border:1px solid #FFD700;color:#FFD700;font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 15px;border-radius:20px;margin-bottom:10px}
 h1{font-size:2.45rem;color:#FFD700;text-shadow:0 0 28px rgba(255,215,0,.9),0 2px 10px rgba(0,0,0,.4);margin-bottom:8px}
-header p{color:#f8fafc;font-size:1.04rem;line-height:1.5;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+header p{color:#f8fafc;font-size:1.04rem;line-height:1.5}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:540px){.grid{grid-template-columns:1fr}}
-.card{background:rgba(15,23,42,.52);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1.5px solid rgba(255,215,0,.7);border-radius:18px;padding:22px;cursor:pointer;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.card:hover{transform:translateY(-4px);background:rgba(30,41,59,.68);border-color:#FFD700;box-shadow:0 12px 32px rgba(255,215,0,.5)}
+@media(max-width:560px){.grid{grid-template-columns:1fr}}
+.card{background:rgba(15,23,42,.55);backdrop-filter:blur(12px);border:1.5px solid rgba(255,215,0,.7);border-radius:18px;padding:22px;cursor:pointer;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.card:hover{transform:translateY(-4px);background:rgba(30,41,59,.72);border-color:#FFD700;box-shadow:0 12px 32px rgba(255,215,0,.5)}
 .card h2{color:#FFD700;font-size:1.18rem;margin:10px 0 6px}
 .card p{color:#f1f5f9;font-size:.92rem;line-height:1.45}
-.painel{background:rgba(15,23,42,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1.5px solid #FFD700;border-radius:20px;padding:26px;display:none;box-shadow:0 12px 36px rgba(0,0,0,.35)}
+.secao{background:rgba(15,23,42,.62);backdrop-filter:blur(14px);border:1px solid rgba(255,215,0,.55);border-radius:20px;padding:24px;margin-top:24px;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.secao h3{color:#FFD700;font-size:1.25rem;margin-bottom:8px}
+.secao-sub{color:#e2e8f0;font-size:.92rem;margin-bottom:16px;line-height:1.45}
+.lojas-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:540px){.lojas-grid{grid-template-columns:1fr}}
+.btn-loja{display:flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;font-weight:800;font-size:.95rem;padding:14px 16px;border-radius:12px;text-align:center;transition:.2s}
+.btn-amz{background:linear-gradient(135deg,#FFE44D,#FFD700);color:#140e00}
+.btn-uiclap{background:rgba(255,255,255,.14);border:1.5px solid #FFD700;color:#FFD700}
+.btn-loja:hover{transform:translateY(-2px);box-shadow:0 6px 18px rgba(255,215,0,.35)}
+.painel{background:rgba(15,23,42,.78);backdrop-filter:blur(16px);border:1.5px solid #FFD700;border-radius:20px;padding:26px;display:none}
 .voltar{background:rgba(255,215,0,.2);border:1px solid #FFD700;color:#FFD700;cursor:pointer;font-size:.9rem;font-weight:700;padding:8px 16px;border-radius:20px;margin-bottom:18px}
-label{display:block;font-weight:600;margin:14px 0 8px;color:#fff}
-select,textarea,input{width:100%;background:rgba(15,23,42,.85);border:1px solid rgba(255,215,0,.65);color:#fff;padding:12px;border-radius:12px;font-size:.96rem}
-textarea{min-height:100px}
-.btn{width:100%;background:linear-gradient(135deg,#FFE44D,#FFD700,#F5B800);color:#140e00;font-weight:800;font-size:1.02rem;border:none;padding:15px;border-radius:12px;cursor:pointer;margin-top:18px;box-shadow:0 6px 20px rgba(255,215,0,.4)}
+label{display:block;font-weight:600;margin:12px 0 6px;color:#fff;font-size:.92rem}
+select,textarea,input{width:100%;background:rgba(15,23,42,.88);border:1px solid rgba(255,215,0,.6);color:#fff;padding:11px 12px;border-radius:12px;font-size:.95rem}
+textarea{min-height:90px;resize:vertical}
+.btn{width:100%;background:linear-gradient(135deg,#FFE44D,#FFD700,#F5B800);color:#140e00;font-weight:800;font-size:1rem;border:none;padding:14px;border-radius:12px;cursor:pointer;margin-top:14px}
 .spin{width:46px;height:46px;border:4px solid rgba(255,215,0,.25);border-top-color:#FFD700;border-radius:50%;animation:sp 1s linear infinite;margin:20px auto}
 @keyframes sp{to{transform:rotate(360deg)}}
 .livro{background:rgba(255,215,0,.18);border:1px solid #FFD700;border-radius:16px;padding:18px;margin-top:22px;display:flex;gap:16px;align-items:center}
 @media(max-width:480px){.livro{flex-direction:column;text-align:center}}
-.livro img{width:95px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.livro img{width:95px;border-radius:8px}
 .kindle{display:inline-block;background:#FFD700;color:#140e00;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:10px;margin-top:10px}
 .zap{width:100%;background:#25D366;color:#fff;font-weight:700;border:none;padding:13px;border-radius:12px;margin-top:14px;cursor:pointer}
+.mural-lista{margin-top:18px;display:flex;flex-direction:column;gap:10px;max-height:320px;overflow-y:auto;padding-right:4px}
+.recado-item{background:rgba(30,41,59,.65);border-left:3px solid #FFD700;border-radius:10px;padding:12px 14px}
+.recado-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:5px;font-size:.82rem}
+.recado-autor{font-weight:700;color:#FFD700}
+.recado-tag{background:rgba(255,215,0,.18);color:#fde047;padding:2px 8px;border-radius:10px;font-size:.75rem}
+.recado-texto{color:#f1f5f9;font-size:.92rem;line-height:1.45}
 footer{text-align:center;margin-top:30px;font-size:.82rem;color:#e0f2fe}
 </style>
 </head>
@@ -56,12 +66,43 @@ footer{text-align:center;margin-top:30px;font-size:.82rem;color:#e0f2fe}
 <h1>Sinais do Invisível</h1>
 <p>Silencie por um instante, siga sua intuição e escolha uma experiência abaixo.</p>
 </header>
+<div id="bloco-principal">
+  <div id="inicio" class="grid">
+    <div class="card" onclick="tela('m1')"><div style="font-size:32px">🧭</div><h2>Diagnóstico Espiritual</h2><p>Responda 3 perguntas rápidas e descubra o momento atual da sua alma.</p></div>
+    <div class="card" onclick="tela('m2')"><div style="font-size:32px">✨</div><h2>Oráculo do Dia</h2><p>Receba um conselho direto do plano espiritual para iluminar suas escolhas hoje.</p></div>
+    <div class="card" onclick="tela('m3')"><div style="font-size:32px">🌙</div><h2>Sinais e Sonhos</h2><p>Conte um sonho, coincidência ou sinal que você viu e descubra seu significado.</p></div>
+    <div class="card" onclick="tela('m4')"><div style="font-size:32px">📖</div><h2>Jornada Interativa</h2><p>Viva uma pequena experiência de escolhas entre o mundo físico e o espiritual.</p></div>
+  </div>
 
-<div id="inicio" class="grid">
-<div class="card" onclick="tela('m1')"><div style="font-size:32px">🧭</div><h2>Diagnóstico Espiritual</h2><p>Responda 3 perguntas rápidas e descubra o momento atual da sua alma.</p></div>
-<div class="card" onclick="tela('m2')"><div style="font-size:32px">✨</div><h2>Oráculo do Dia</h2><p>Receba um conselho direto do plano espiritual para iluminar suas escolhas hoje.</p></div>
-<div class="card" onclick="tela('m3')"><div style="font-size:32px">🌙</div><h2>Sinais e Sonhos</h2><p>Conte um sonho, coincidência ou sinal que você viu e descubra seu significado.</p></div>
-<div class="card" onclick="tela('m4')"><div style="font-size:32px">📖</div><h2>Jornada Interativa</h2><p>Viva uma pequena experiência de escolhas entre o mundo físico e o espiritual.</p></div>
+  <div class="secao">
+    <h3>📚 Obras do Autor Edir Bertuccelli Novo</h3>
+    <p class="secao-sub">Explore todos os títulos digitais gratuitos no Kindle Unlimited ou adquira as edições físicas impressas:</p>
+    <div class="lojas-grid">
+      <a id="link-autor-amz" href="#" target="_blank" class="btn-loja btn-amz">📱 E-books na Amazon / Kindle</a>
+      <a id="link-autor-uiclap" href="#" target="_blank" class="btn-loja btn-uiclap">📖 Livros Físicos na Uiclap</a>
+    </div>
+  </div>
+
+  <div class="secao">
+    <h3>🕊️ Mural dos Visitantes</h3>
+    <p class="secao-sub">Deixe uma reflexão, conte o que achou de um dos livros ou envie uma sugestão para inspirar outros leitores:</p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+      <div><label>Seu nome</label><input id="m-nome" placeholder="Ex: Maria S."></div>
+      <div><label>Assunto</label><select id="m-tipo"><option>Reflexão Espiritual</option><option>Opinião sobre um Livro</option><option>Sugestão</option></select></div>
+    </div>
+    <label>Sua mensagem</label>
+    <textarea id="m-texto" placeholder="Escreva aqui sua mensagem para o mural..."></textarea>
+    <button type="button" class="btn" id="btn-publicar" onclick="postarMural()">Publicar no Mural</button>
+    <div id="mural-lista" class="mural-lista"></div>
+  </div>
+
+  <div class="secao">
+    <h3>✉️ Contato Direto com o Autor</h3>
+    <p class="secao-sub">Deseja enviar um relato pessoal, dúvida ou convite diretamente para o e-mail de Edir Bertuccelli Novo?</p>
+    <input id="c-assunto" placeholder="Assunto da mensagem (ex: Dúvida sobre o livro...)">
+    <textarea id="c-corpo" style="margin-top:10px" placeholder="Escreva sua mensagem aqui..."></textarea>
+    <button type="button" class="btn" style="background:rgba(255,215,0,.22);color:#FFD700;border:1.5px solid #FFD700" onclick="enviarEmail()">Enviar E-mail para o Autor →</button>
+  </div>
 </div>
 
 <div id="m1" class="painel">
@@ -114,97 +155,83 @@ footer{text-align:center;margin-top:30px;font-size:.82rem;color:#e0f2fe}
 <button type="button" class="zap" onclick="window.open('https://whatsapp.com')">📲 Compartilhar no WhatsApp</button>
 </div>
 
-<footer>Obras de Edir Bertuccelli Novo • Amazon & Kindle Unlimited</footer>
+<footer>Obras de Edir Bertuccelli Novo • Amazon Kindle & Uiclap</footer>
 </div>
 
 <script>
+var f=String.fromCharCode;
+var proto=f(104,116,116,112,115,58,47,47);
+document.getElementById('link-autor-amz').href=proto+f(119,119,119,46,97,109,97,122,111,110,46,99,111,109,46,98,114)+'/stores/Edir-Bertuccelli-Novo/author/B0B7TQCNP1';
+document.getElementById('link-autor-uiclap').href=proto+f(108,111,106,97,46,117,105,99,108,97,112,46,99,111,109)+'/pesquisa=EDIR%20BERTUCCELLI%20NOVO';
+
 var c=document.getElementById('ceu'),x=c.getContext('2d'),st=[],cadente=null;
 function rs(){c.width=innerWidth;c.height=innerHeight}onresize=rs;rs();
-for(var i=0;i<180;i++){
-  st.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2.8+1,a:Math.random(),v:Math.random()*.02+.006,cor:i%3==0?'#FFD700':(i%5==0?'#BAE6FD':'#FFFFFF')});
-}
+for(var i=0;i<180;i++)st.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2.8+1,a:Math.random(),v:Math.random()*.02+.006,cor:i%3==0?'#FFD700':(i%5==0?'#BAE6FD':'#FFFFFF')});
 (function loop(){
   x.clearRect(0,0,c.width,c.height);
-  for(var i=0;i<st.length;i++){
-    var s=st[i];s.a+=s.v;if(s.a>1||s.a<.2)s.v=-s.v;
-    x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fillStyle=s.cor;
-    x.shadowBlur=8;x.shadowColor=s.cor;
-    x.globalAlpha=Math.max(.2,Math.min(1,s.a));x.fill();
-  }
+  for(var i=0;i<st.length;i++){var s=st[i];s.a+=s.v;if(s.a>1||s.a<.2)s.v=-s.v;x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fillStyle=s.cor;x.shadowBlur=8;x.shadowColor=s.cor;x.globalAlpha=Math.max(.2,Math.min(1,s.a));x.fill()}
   x.shadowBlur=0;
-  if(!cadente&&Math.random()<.012){cadente={x:Math.random()*c.width*.8,y:Math.random()*c.height*.35,vx:9,vy:4.5,vida:1}}
-  if(cadente){
-    x.beginPath();x.moveTo(cadente.x,cadente.y);x.lineTo(cadente.x-cadente.vx*5,cadente.y-cadente.vy*5);
-    x.strokeStyle='rgba(255,245,180,'+cadente.vida+')';x.lineWidth=2.2;x.stroke();
-    cadente.x+=cadente.vx;cadente.y+=cadente.vy;cadente.vida-=.025;
-    if(cadente.vida<=0)cadente=null;
-  }
+  if(!cadente&&Math.random()<.012)cadente={x:Math.random()*c.width*.8,y:Math.random()*c.height*.35,vx:9,vy:4.5,vida:1};
+  if(cadente){x.beginPath();x.moveTo(cadente.x,cadente.y);x.lineTo(cadente.x-cadente.vx*5,cadente.y-cadente.vy*5);x.strokeStyle='rgba(255,245,180,'+cadente.vida+')';x.lineWidth=2.2;x.stroke();cadente.x+=cadente.vx;cadente.y+=cadente.vy;cadente.vida-=.025;if(cadente.vida<=0)cadente=null}
   requestAnimationFrame(loop);
 })();
 
 var msgZap="";
 function tela(id){
-  document.getElementById('inicio').style.display = (id === 'inicio') ? 'grid' : 'none';
-  ['m1','m2','m3','m4','load','res'].forEach(function(k){
-    document.getElementById(k).style.display = (k === id) ? 'block' : 'none';
-  });
+  document.getElementById('bloco-principal').style.display=id=='inicio'?'block':'none';
+  ['m1','m2','m3','m4','load','res'].forEach(function(k){document.getElementById(k).style.display=k==id?'block':'none'});
+}
+function enviar(m){
+  var d={},n='';
+  if(m=='m1'){n='Diagnóstico Espiritual';d={q1:document.getElementById('d1').value,q2:document.getElementById('d2').value,q3:document.getElementById('d3').value}}
+  if(m=='m2'){n='Oráculo do Dia';d={area:document.getElementById('o1').value,sentimento:document.getElementById('o2').value}}
+  if(m=='m3'){var t=document.getElementById('s1').value.trim();if(!t)return alert('Escreva seu sonho ou sinal.');n='Sinais e Sonhos';d={relato:t}}
+  if(m=='m4'){n='Jornada Interativa';d={caminho:document.getElementById('j1').value,pergunta:document.getElementById('j2').value}}
+  tela('load');
+  fetch('/api/oraculo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({modo:n,dadosUsuario:d})})
+  .then(function(r){return r.json()})
+  .then(function(j){
+    document.getElementById('rt').innerText=j.tituloResposta;
+    document.getElementById('rm').innerHTML=j.mensagem.split('\n').filter(Boolean).map(function(p){return'<p style="margin-bottom:12px">'+p+'</p>'}).join('');
+    document.getElementById('rc').src=j.livro.capa;
+    document.getElementById('rl').innerText=j.livro.titulo;
+    document.getElementById('rg').innerText=j.ganchoLivro;
+    document.getElementById('ra').href=j.livro.link;
+    msgZap='✨ *Sinais do Invisível* ✨\n\n*'+j.tituloResposta+'*\n\n'+j.mensagem+'\n\n📖 Livro: *'+j.livro.titulo+'*\nAcesse: '+location.href;
+    tela('res');
+  }).catch(function(){alert('Erro de conexão.');tela('inicio')});
 }
 
-function enviar(m){
-  var d = {}, n = '';
-  if(m === 'm1'){
-    n = 'Diagnóstico Espiritual';
-    d = {
-      q1: document.getElementById('d1').value,
-      q2: document.getElementById('d2').value,
-      q3: document.getElementById('d3').value
-    };
-  }
-  if(m === 'm2'){
-    n = 'Oráculo do Dia';
-    d = {
-      area: document.getElementById('o1').value,
-      sentimento: document.getElementById('o2').value
-    };
-  }
-  if(m === 'm3'){
-    var t = document.getElementById('s1').value.trim();
-    if(!t) return alert('Escreva seu sonho ou sinal.');
-    n = 'Sinais e Sonhos';
-    d = { relato: t };
-  }
-  if(m === 'm4'){
-    n = 'Jornada Interativa';
-    d = {
-      caminho: document.getElementById('j1').value,
-      pergunta: document.getElementById('j2').value
-    };
-  }
+function renderMural(lista){
+  var box=document.getElementById('mural-lista');
+  box.innerHTML=(lista||[]).map(function(item){
+    return '<div class="recado-item"><div class="recado-topo"><span class="recado-autor">'+item.nome+'</span><span class="recado-tag">'+item.tipo+' • '+item.data+'</span></div><div class="recado-texto">'+item.texto+'</div></div>';
+  }).join('');
+}
+fetch('/api/mural').then(function(r){return r.json()}).then(function(d){renderMural(d.mensagens)}).catch(function(){});
 
-  tela('load');
+function postarMural(){
+  var nome=document.getElementById('m-nome').value.trim()||'Visitante';
+  var tipo=document.getElementById('m-tipo').value;
+  var texto=document.getElementById('m-texto').value.trim();
+  if(texto.length<3)return alert('Escreva sua mensagem antes de publicar.');
+  var btn=document.getElementById('btn-publicar');
+  btn.disabled=true;btn.innerText='Publicando...';
+  fetch('/api/mural',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({nome:nome,tipo:tipo,texto:texto})})
+  .then(function(r){return r.json()})
+  .then(function(){
+    document.getElementById('m-texto').value='';
+    btn.disabled=false;btn.innerText='Publicar no Mural';
+    fetch('/api/mural').then(function(r){return r.json()}).then(function(d){renderMural(d.mensagens)});
+  }).catch(function(){btn.disabled=false;btn.innerText='Publicar no Mural'});
+}
 
-  fetch('/api/oraculo', {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json' },
-    body: JSON.stringify({ modo: n, dadosUsuario: d })
-  })
-  .then(function(r){ return r.json(); })
-  .then(function(j){
-    document.getElementById('rt').innerText = j.tituloResposta;
-    document.getElementById('rm').innerHTML = j.mensagem.split('\n').filter(Boolean).map(function(p){
-      return '<p style="margin-bottom:12px">' + p + '</p>';
-    }).join('');
-    document.getElementById('rc').src = j.livro.capa;
-    document.getElementById('rl').innerText = j.livro.titulo;
-    document.getElementById('rg').innerText = j.ganchoLivro;
-    document.getElementById('ra').href = j.livro.link;
-    msgZap = '✨ *Sinais do Invisível* ✨\n\n*' + j.tituloResposta + '*\n\n' + j.mensagem + '\n\n📖 Livro: *' + j.livro.titulo + '*\nAcesse: ' + location.href;
-    tela('res');
-  })
-  .catch(function(){
-    alert('Erro de conexão.');
-    tela('inicio');
-  });
+function enviarEmail(){
+  var dest='edirbertuccelli'+f(64)+'hotmail.com';
+  var ass=document.getElementById('c-assunto').value.trim()||'Contato pelo Portal Sinais do Invisível';
+  var cor=document.getElementById('c-corpo').value.trim();
+  if(!cor)return alert('Escreva sua mensagem antes de enviar.');
+  location.href='mailto:'+dest+'?subject='+encodeURIComponent(ass)+'&body='+encodeURIComponent(cor);
 }
 </script>
 </body>
