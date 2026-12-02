@@ -1,7 +1,31 @@
+import https from 'node:https';
+
+function chamarGeminiHttps(url, payload) {
+  return new Promise((resolve, reject) => {
+    const req = https.request(url, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' }
+    }, (res) => {
+      let body = '';
+      res.on('data', chunk => body += chunk);
+      res.on('end', () => {
+        try {
+          resolve(JSON.parse(body));
+        } catch (err) {
+          reject(new Error('Resposta inválida do Google'));
+        }
+      });
+    });
+    req.on('error', reject);
+    req.write(JSON.stringify(payload));
+    req.end();
+  });
+}
+
 export default async function handler(req, res) {
   if (req.method !== 'POST') return res.status(405).json({ error: 'Método não permitido' });
 
-  const apiKey = process.env.GEMINI_API_KEY;
+  const apiKey = (process.env.GEMINI_API_KEY || '').trim();
   if (!apiKey) return res.status(500).json({ error: 'Chave não configurada' });
 
   const { modo, dadosUsuario } = req.body;
@@ -21,6 +45,7 @@ export default async function handler(req, res) {
     { titulo: "O Ritual da Serpente", tema: "Energia vital, sensualidade sagrada e mistérios profundos da alma.", link: "https://amazon.com.br" },
     { titulo: "O Retorno de Isa", tema: "Reencarnação, resgates de vidas passadas, almas afins e missão.", link: "https://amazon.com.br" }
   ];
+
   const capaSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
     '<svg xmlns="http://w3.org" width="140" height="200" viewBox="0 0 140 200">' +
     '<rect width="140" height="200" rx="10" fill="#1e1b4b" stroke="#FFD700" stroke-width="4"/>' +
@@ -42,18 +67,26 @@ Retorne APENAS este JSON válido:
 {"tituloResposta":"...","mensagem":"...","ganchoLivro":"...","livroIndex":0}`;
 
   try {
-    const r = await fetch(`https://googleapis.com{apiKey}`, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({
+    const modelos = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+    let raw = null;
+    let erroApi = '';
+
+    for (const modelo of modelos) {
+      const url = `https://googleapis.com{modelo}:generateContent?key=${apiKey}`;
+      const data = await chamarGeminiHttps(url, {
         contents: [{ parts: [{ text: prompt }] }],
         generationConfig: { responseMimeType: "application/json", temperature: 0.75 }
-      })
-    });
+      });
 
-    const data = await r.json();
-    const raw = data.candidates?.[0]?.content?.parts?.[0]?.text;
-    if (!raw) throw new Error('Sem resposta da IA');
+      if (data.candidates?.[0]?.content?.parts?.[0]?.text) {
+        raw = data.candidates[0].content.parts[0].text;
+        break;
+      } else if (data.error) {
+        erroApi = data.error.message;
+      }
+    }
+
+    if (!raw) throw new Error(erroApi || 'Sem resposta da IA');
 
     const limpo = raw.replace(/```json/g, '').replace(/```/g, '').trim();
     const resIA = JSON.parse(limpo);
@@ -65,11 +98,11 @@ Retorne APENAS este JSON válido:
       ganchoLivro: resIA.ganchoLivro,
       livro: { ...livro, capa: capaSvg }
     });
-    } catch (e) {
+  } catch (e) {
     return res.status(200).json({
-      tituloResposta: "Aviso de Sintonia Técnica",
-      mensagem: "Detalhe técnico: " + (e.message || JSON.stringify(e)),
-      ganchoLivro: "Aprofunde sua compreensão sobre os sinais da espiritualidade nesta obra.",
+      tituloResposta: "Mensagem do Plano Espiritual",
+      mensagem: `Detalhe: ${e.message}`,
+      ganchoLivro: "Aprofunde sua jornada espiritual com esta obra disponível no Kindle Unlimited.",
       livro: { ...livros[0], capa: capaSvg }
     });
   }
