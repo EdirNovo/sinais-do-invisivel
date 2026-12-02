@@ -58,6 +58,9 @@ textarea{min-height:52px;resize:vertical}
 .recado-tag{background:rgba(255,215,0,.12);color:#fef08a;padding:1px 7px;border-radius:8px;font-size:.7rem}
 .recado-texto{color:#e2e8f0;font-size:.83rem;line-height:1.38}
 footer{text-align:center;margin-top:30px;font-size:.82rem;color:#e0f2fe}
+@media print{body{background:#1e3a8a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#ceu,.voltar,.btn-pdf,#bloco-principal,footer{display:none !important}#res{display:block !important;border:2px solid #FFD700;background:#0f172a !important}}
+</style>
+footer{text-align:center;margin-top:30px;font-size:.82rem;color:#e0f2fe}
 </style>
 </head>
 <body>
@@ -153,7 +156,7 @@ footer{text-align:center;margin-top:30px;font-size:.82rem;color:#e0f2fe}
 <h3 id="rt" style="color:#FFD700;font-size:1.35rem;margin-bottom:12px"></h3>
 <div id="rm" style="line-height:1.7"></div>
 <div class="livro"><img id="rc" src=""><div style="flex:1"><span style="font-size:11px;color:#FFD700;font-weight:700">LEITURA RECOMENDADA • KINDLE UNLIMITED</span><h4 id="rl" style="color:#FFD700;margin:4px 0"></h4><p id="rg" style="font-size:.9rem;color:#f1f5f9"></p><a id="ra" href="#" target="_blank" class="kindle">Ler no Kindle / Amazon →</a></div></div>
-<button type="button" class="zap" onclick="window.open('https://whatsapp.com')">📲 Compartilhar no WhatsApp</button>
+<button type="button" class="btn btn-pdf" style="background:rgba(255,215,0,.22);color:#FFD700;border:1.5px solid #FFD700;margin-top:16px" onclick="window.print()">📄 Salvar Mensagem em PDF</button>
 </div>
 
 <footer>Obras de Edir Bertuccelli Novo • Amazon Kindle & Uiclap</footer>
