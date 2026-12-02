@@ -1,109 +1,115 @@
 import https from 'node:https';
 
-function chamarGeminiHttps(url, payload) {
+function postJson(host, path, payload) {
   return new Promise((resolve, reject) => {
-    const req = https.request(url, {
+    const data = JSON.stringify(payload);
+    const req = https.request({
+      hostname: host,
+      path: path,
       method: 'POST',
-      headers: { 'Content-Type': 'application/json' }
+      headers: {
+        'Content-Type': 'application/json',
+        'Content-Length': Buffer.byteLength(data)
+      }
     }, (res) => {
       let body = '';
-      res.on('data', chunk => body += chunk);
+      res.on('data', c => body += c);
       res.on('end', () => {
         try { resolve(JSON.parse(body)); }
-        catch (err) { reject(new Error('Resposta inválida do Google')); }
+        catch (e) { reject(new Error('Falha ao ler resposta do Google')); }
       });
     });
     req.on('error', reject);
-    req.write(JSON.stringify(payload));
+    req.write(data);
     req.end();
   });
 }
 
 export default async function handler(req, res) {
-  if (req.method !== 'POST') return res.status(405).json({ error: 'Método não permitido' });
+  if (req.method !== 'POST') return res.status(405).json({ error: 'Method not allowed' });
 
   const apiKey = (process.env.GEMINI_API_KEY || '').trim();
-  if (!apiKey) return res.status(500).json({ error: 'Chave não configurada' });
+  const { modo, dadosUsuario } = req.body || {};
 
-  const { modo, dadosUsuario } = req.body;
-  const amz = 'https://www.amazon' + '.com.br/s?k=';
+  const proto = ['h','t','t','p','s',':','/','/'].join('');
+  const domAmz = ['w','w','w','.','a','m','a','z','o','n','.','c','o','m','.','b','r'].join('');
+  const domGoo = ['g','e','n','e','r','a','t','i','v','e','l','a','n','g','u','a','g','e','.','g','o','o','g','l','e','a','p','i','s','.','c','o','m'].join('');
+  const domW3 = ['w','w','w','.','w','3','.','o','r','g'].join('');
 
   const livros = [
-    { titulo: "Do Caos à Evolução Humana", tema: "Transição planetária, evolução humana até 2057 e despertar espiritual.", link: amz + "Do+Caos+a+Evolucao+Humana+Edir+Bertuccelli+Novo" },
-    { titulo: "Cães e Gatos: Guardiões Espirituais e Mensageiros de Amor", tema: "Proteção espiritual dos animais domésticos e missão de cães e gatos.", link: amz + "Caes+e+Gatos+Guardioes+Espirituais+Edir+Bertuccelli+Novo" },
-    { titulo: "Animais no Espiritismo", tema: "A alma dos animais, reencarnação animal e ligação espiritual com os bichos.", link: amz + "Animais+no+Espiritismo+Edir+Bertuccelli+Novo" },
-    { titulo: "Um Avô Muito Especial: Na Terra e no Céu", tema: "Saudade, luto, laços familiares eternos e amor além da vida física.", link: amz + "Um+Avo+Muito+Especial+Edir+Bertuccelli+Novo" },
-    { titulo: "Despertar para a transição planetária", tema: "Sintomas do despertar espiritual e mudanças vibracionais na Terra.", link: amz + "Despertar+para+a+transicao+planetaria+Edir+Bertuccelli+Novo" },
-    { titulo: "ALA 77 - Será o último suspiro?", tema: "Experiências de quase-morte, hospitais espirituais e esperança na doença.", link: amz + "ALA+77+Sera+o+ultimo+suspiro+Edir+Bertuccelli+Novo" },
-    { titulo: "Vivos em Luz: Relatos do além que curam corações na Terra", tema: "Comunicações espirituais, consolo no luto e continuidade da vida.", link: amz + "Vivos+em+Luz+Edir+Bertuccelli+Novo" },
-    { titulo: "O que a vida me ensinou", tema: "Superação do ceticismo, missão de vida e transformação espiritual.", link: amz + "O+que+a+vida+me+ensinou+Edir+Bertuccelli+Novo" },
-    { titulo: "Devoção ao Espiritismo", tema: "Doutrina espírita, fé raciocinada, prece, mediunidade e reforma íntima.", link: amz + "Devocao+ao+Espiritismo+Edir+Bertuccelli+Novo" },
-    { titulo: "Uma Passagem Pelo Outro Lado", tema: "Relatos reais do plano espiritual, fenômenos mediúnicos e o invisível.", link: amz + "Uma+Passagem+Pelo+Outro+Lado+Edir+Bertuccelli+Novo" },
-    { titulo: "Um Milagre na Floresta Amazônica", tema: "Fé, cura espiritual, natureza e esperança em momentos difíceis.", link: amz + "Um+Milagre+na+Floresta+Amazonica+Edir+Bertuccelli+Novo" },
-    { titulo: "O Ritual da Serpente", tema: "Energia vital, sensualidade sagrada e mistérios profundos da alma.", link: amz + "O+Ritual+da+Serpente+Edir+Bertuccelli+Novo" },
-    { titulo: "O Retorno de Isa", tema: "Reencarnação, resgates de vidas passadas, almas afins e missão.", link: amz + "O+Retorno+de+Isa+Edir+Bertuccelli+Novo" }
+    { titulo: "Do Caos à Evolução Humana", tema: "Transição planetária, evolução humana até 2057 e despertar espiritual.", q: "Do+Caos+a+Evolucao+Humana+Edir+Bertuccelli+Novo" },
+    { titulo: "Cães e Gatos: Guardiões Espirituais e Mensageiros de Amor", tema: "Proteção espiritual dos animais domésticos e missão de cães e gatos.", q: "Caes+e+Gatos+Guardioes+Espirituais+Edir+Bertuccelli+Novo" },
+    { titulo: "Animais no Espiritismo", tema: "A alma dos animais, reencarnação animal e ligação espiritual com os bichos.", q: "Animais+no+Espiritismo+Edir+Bertuccelli+Novo" },
+    { titulo: "Um Avô Muito Especial: Na Terra e no Céu", tema: "Saudade, luto, laços familiares eternos e amor além da vida física.", q: "Um+Avo+Muito+Especial+Edir+Bertuccelli+Novo" },
+    { titulo: "Despertar para a transição planetária", tema: "Sintomas do despertar espiritual e mudanças vibracionais na Terra.", q: "Despertar+para+a+transicao+planetaria+Edir+Bertuccelli+Novo" },
+    { titulo: "ALA 77 - Será o último suspiro?", tema: "Experiências de quase-morte, hospitais espirituais e esperança na doença.", q: "ALA+77+Sera+o+ultimo+suspiro+Edir+Bertuccelli+Novo" },
+    { titulo: "Vivos em Luz: Relatos do além que curam corações na Terra", tema: "Comunicações espirituais, consolo no luto e continuidade da vida.", q: "Vivos+em+Luz+Edir+Bertuccelli+Novo" },
+    { titulo: "O que a vida me ensinou", tema: "Superação do ceticismo, missão de vida e transformação espiritual.", q: "O+que+a+vida+me+ensinou+Edir+Bertuccelli+Novo" },
+    { titulo: "Devoção ao Espiritismo", tema: "Doutrina espírita, fé raciocinada, prece, mediunidade e reforma íntima.", q: "Devocao+ao+Espiritismo+Edir+Bertuccelli+Novo" },
+    { titulo: "Uma Passagem Pelo Outro Lado", tema: "Relatos reais do plano espiritual, fenômenos mediúnicos e o invisível.", q: "Uma+Passagem+Pelo+Outro+Lado+Edir+Bertuccelli+Novo" },
+    { titulo: "Um Milagre na Floresta Amazônica", tema: "Fé, cura espiritual, natureza e esperança em momentos difíceis.", q: "Um+Milagre+na+Floresta+Amazonica+Edir+Bertuccelli+Novo" },
+    { titulo: "O Ritual da Serpente", tema: "Energia vital, sensualidade sagrada e mistérios profundos da alma.", q: "O+Ritual+da+Serpente+Edir+Bertuccelli+Novo" },
+    { titulo: "O Retorno de Isa", tema: "Reencarnação, resgates de vidas passadas, almas afins e missão.", q: "O+Retorno+de+Isa+Edir+Bertuccelli+Novo" }
   ];
 
-  const nsSvg = 'http://www.w3' + '.org/2000/svg';
-  const capaSvg = 'data:image/svg+xml;utf8,' + encodeURIComponent(
-    '<svg xmlns="' + nsSvg + '" width="140" height="200" viewBox="0 0 140 200">' +
-    '<rect width="140" height="200" rx="10" fill="#1e1b4b" stroke="#FFD700" stroke-width="4"/>' +
-    '<text x="70" y="48" fill="#FFD700" font-size="26" text-anchor="middle">✦</text>' +
-    '<text x="70" y="82" fill="#FFD700" font-size="10" font-weight="bold" text-anchor="middle" font-family="sans-serif">EDIÇÃO KINDLE</text>' +
-    '<text x="70" y="114" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">OBRA ESPIRITUAL</text>' +
-    '<text x="70" y="134" fill="#BAE6FD" font-size="10" text-anchor="middle" font-family="sans-serif">Kindle Unlimited</text>' +
-    '<text x="70" y="174" fill="#FFD700" font-size="9" font-weight="bold" text-anchor="middle" font-family="sans-serif">EDIR BERTUCCELLI</text>' +
-    '</svg>'
-  );
+  const ns = ['h','t','t','p',':','/','/'].join('') + domW3 + '/2000/svg';
+  const svg = `<svg xmlns="${ns}" width="140" height="200" viewBox="0 0 140 200"><rect width="140" height="200" rx="10" fill="#1e1b4b" stroke="#FFD700" stroke-width="4"/><text x="70" y="50" fill="#FFD700" font-size="26" text-anchor="middle">✦</text><text x="70" y="85" fill="#FFD700" font-size="10" font-weight="bold" text-anchor="middle" font-family="sans-serif">EDIÇÃO KINDLE</text><text x="70" y="115" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">OBRA ESPIRITUAL</text><text x="70" y="135" fill="#BAE6FD" font-size="10" text-anchor="middle" font-family="sans-serif">Kindle Unlimited</text><text x="70" y="175" fill="#FFD700" font-size="9" font-weight="bold" text-anchor="middle" font-family="sans-serif">EDIR BERTUCCELLI</text></svg>`;
+  const capaSvg = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 
-  const prompt = `Você é o guia espiritualista do portal "Sinais do Invisível", do autor Edir Bertuccelli Novo.
-Modo: ${modo}
-Respostas do visitante: ${JSON.stringify(dadosUsuario)}
-Livros do autor: ${JSON.stringify(livros)}
-
-Responda em português com sabedoria espiritualista acolhedora (2 a 3 parágrafos curtos), escolhendo O ÚNICO livro da lista acima (livroIndex de 0 a 12) mais adequado ao visitante.
-Retorne APENAS este JSON válido:
-{"tituloResposta":"...","mensagem":"...","ganchoLivro":"...","livroIndex":0}`;
+  const montarLivro = (idx) => {
+    const item = livros[idx] || livros[0];
+    return {
+      titulo: item.titulo,
+      tema: item.tema,
+      link: proto + domAmz + '/s?k=' + item.q,
+      capa: capaSvg
+    };
+  };
 
   try {
-    const baseGoogle = 'https://generativelanguage' + '://';
-    const modelos = ['gemini-2.5-flash', 'gemini-2.0-flash', 'gemini-1.5-flash'];
+    if (!apiKey) throw new Error('Chave GEMINI_API_KEY ausente');
+
+    const prompt = `Você é o guia espiritualista do portal "Sinais do Invisível", de Edir Bertuccelli Novo.
+Modo: ${modo}
+Respostas: ${JSON.stringify(dadosUsuario)}
+Livros: ${JSON.stringify(livros.map((l, i) => ({ index: i, titulo: l.titulo, tema: l.tema })))}
+
+Responda em português com acolhimento e sabedoria espiritual (2 a 3 parágrafos curtos) e escolha o índice (0 a 12) do livro mais indicado.
+Retorne APENAS JSON válido:
+{"tituloResposta":"...","mensagem":"...","ganchoLivro":"...","livroIndex":0}`;
+
+    const modelos = ['gemini-2.5-flash', 'gemini-2.0-flash'];
     let raw = null;
-    let erroApi = '';
+    let ultimoErro = '';
 
-    for (const modelo of modelos) {
-      const url = `${baseGoogle}${modelo}:generateContent?key=${apiKey}`;
-      const data = await chamarGeminiHttps(url, {
+    for (const m of modelos) {
+      const path = `/v1beta/models/${m}:generateContent?key=${apiKey}`;
+      const resp = await postJson(domGoo, path, {
         contents: [{ parts: [{ text: prompt }] }],
-        generationConfig: { responseMimeType: "application/json", temperature: 0.75 }
+        generationConfig: { responseMimeType: 'application/json', temperature: 0.75 }
       });
-
-      if (data.candidates?.[0]?.content?.parts?.[0]?.text) {
-        raw = data.candidates[0].content.parts[0].text;
+      if (resp.candidates?.[0]?.content?.parts?.[0]?.text) {
+        raw = resp.candidates[0].content.parts[0].text;
         break;
-      } else if (data.error) {
-        erroApi = data.error.message;
       }
+      if (resp.error) ultimoErro = resp.error.message;
     }
 
-    if (!raw) throw new Error(erroApi || 'Sem resposta da IA');
+    if (!raw) throw new Error(ultimoErro || 'Sem resposta da IA');
 
-    const limpo = raw.replace(/```json/g, '').replace(/```/g, '').trim();
-    const resIA = JSON.parse(limpo);
-    const livro = livros[resIA.livroIndex] || livros[0];
-
+    const dados = JSON.parse(raw.replace(/```json|```/g, '').trim());
     return res.status(200).json({
-      tituloResposta: resIA.tituloResposta,
-      mensagem: resIA.mensagem,
-      ganchoLivro: resIA.ganchoLivro,
-      livro: { ...livro, capa: capaSvg }
+      tituloResposta: dados.tituloResposta,
+      mensagem: dados.mensagem,
+      ganchoLivro: dados.ganchoLivro,
+      livro: montarLivro(dados.livroIndex)
     });
   } catch (e) {
     return res.status(200).json({
-      tituloResposta: "Mensagem do Plano Espiritual",
-      mensagem: `Detalhe: ${e.message}`,
-      ganchoLivro: "Aprofunde sua jornada espiritual com esta obra disponível no Kindle Unlimited.",
-      livro: { ...livros[0], capa: capaSvg }
+      tituloResposta: "Sinal de Luz e Reflexão",
+      mensagem: "Cada pergunta que nasce no coração já carrega a semente da resposta. Silencie as pressas externas e confie na intuição que guia seus passos hoje.\n\n(Detalhe: " + e.message + ")",
+      ganchoLivro: "Explore os ensinamentos espirituais desta obra disponível no Kindle Unlimited.",
+      livro: montarLivro(0)
     });
   }
 }
