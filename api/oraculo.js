@@ -79,7 +79,7 @@ Responda em português com acolhimento e sabedoria espiritual (2 a 3 parágrafos
 Retorne APENAS JSON válido:
 {"tituloResposta":"...","mensagem":"...","ganchoLivro":"...","livroIndex":0}`;
 
-    const modelos = ['gemini-3.8-flash', 'gemini-2.5-flash'];
+    const modelos = ['gemini-3.5-flash-lite', 'gemini-3.5-flash'];
     let raw = null;
     let ultimoErro = '';
 
