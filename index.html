@@ -1,353 +1,212 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Sinais do Invisível • Portal Espiritual</title>
-  <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, sans-serif; }
-    body {
-      background:
-        radial-gradient(ellipse at 20% 10%, #3b1d7a 0%, transparent 55%),
-        radial-gradient(ellipse at 85% 20%, #1d4ed8 0%, transparent 55%),
-        radial-gradient(ellipse at 50% 85%, #4c1d95 0%, transparent 60%),
-        linear-gradient(180deg, #130b36 0%, #1e1252 50%, #0f172a 100%);
-      color: #ffffff;
-      min-height: 100vh;
-      padding: 28px 16px 60px;
-      display: flex;
-      justify-content: center;
-      position: relative;
-      overflow-x: hidden;
-    }
-    #ceu-estrelas {
-      position: fixed;
-      top: 0; left: 0;
-      width: 100%; height: 100%;
-      pointer-events: none;
-      z-index: 0;
-    }
-    .container { width: 100%; max-width: 700px; position: relative; z-index: 2; }
-    header { text-align: center; margin-bottom: 32px; }
-    .simbolo-topo { font-size: 40px; margin-bottom: 6px; color: #FFD700; text-shadow: 0 0 22px #FFD700; }
-    .badge {
-      display: inline-block; background: rgba(255, 215, 0, 0.2); border: 1px solid #FFD700;
-      color: #FFD700; font-size: 11px; font-weight: 700; letter-spacing: 2px;
-      text-transform: uppercase; padding: 5px 15px; border-radius: 20px; margin-bottom: 12px;
-    }
-    h1 {
-      font-size: 2.45rem; color: #FFD700;
-      text-shadow: 0 0 25px rgba(255, 215, 0, 0.75); margin-bottom: 10px;
-    }
-    header p { color: #ede9fe; font-size: 1.04rem; line-height: 1.5; max-width: 520px; margin: 0 auto; }
-    .grid-modos { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-    @media (max-width: 540px) { .grid-modos { grid-template-columns: 1fr; } }
-    .card-modo {
-      background: rgba(28, 18, 68, 0.65); backdrop-filter: blur(10px);
-      border: 1px solid rgba(255, 215, 0, 0.55); border-radius: 18px; padding: 22px;
-      cursor: pointer; transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
-    }
-    .card-modo:hover {
-      transform: translateY(-4px); border-color: #FFD700;
-      box-shadow: 0 10px 30px rgba(255, 215, 0, 0.4);
-    }
-    .card-modo .icone { font-size: 32px; margin-bottom: 12px; display: block; }
-    .card-modo h2 { color: #FFD700; font-size: 1.18rem; margin-bottom: 6px; }
-    .card-modo p { color: #e2dcf8; font-size: 0.92rem; line-height: 1.45; }
-    .painel {
-      background: rgba(24, 15, 60, 0.82); backdrop-filter: blur(14px);
-      border: 1px solid rgba(255, 215, 0, 0.55); border-radius: 20px; padding: 26px; display: none;
-    }
-    .btn-voltar {
-      background: rgba(255, 215, 0, 0.18); border: 1px solid #FFD700; color: #FFD700;
-      cursor: pointer; font-size: 0.9rem; font-weight: 600; padding: 8px 15px; border-radius: 20px; margin-bottom: 18px;
-    }
-    .pergunta-bloco { margin-bottom: 18px; }
-    .pergunta-bloco label { display: block; font-weight: 600; margin-bottom: 8px; }
-    select, textarea, input[type="text"] {
-      width: 100%; background: rgba(12, 8, 34, 0.9); border: 1px solid rgba(255, 215, 0, 0.55);
-      color: #fff; padding: 13px; border-radius: 12px; font-size: 0.96rem;
-    }
-    textarea { min-height: 110px; resize: vertical; }
-    .btn-principal {
-      width: 100%; background: linear-gradient(135deg, #FFE44D 0%, #FFD700 55%, #F5B800 100%);
-      color: #140e00; font-weight: 800; font-size: 1.02rem; border: none; padding: 15px;
-      border-radius: 12px; cursor: pointer; margin-top: 10px;
-    }
-    .loading { text-align: center; padding: 45px 20px; }
-    .spinner {
-      width: 48px; height: 48px; border: 4px solid rgba(255, 215, 0, 0.25); border-top-color: #FFD700;
-      border-radius: 50%; animation: spin 1s linear infinite; margin: 0 auto 18px;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-    .resultado-texto h3 { color: #FFD700; font-size: 1.4rem; margin-bottom: 14px; }
-    .resultado-texto p { line-height: 1.7; margin-bottom: 14px; }
-    .card-livro {
-      background: rgba(255, 215, 0, 0.16); border: 1px solid #FFD700; border-radius: 16px;
-      padding: 18px; margin-top: 22px; display: flex; gap: 16px; align-items: center;
-    }
-    @media (max-width: 480px) { .card-livro { flex-direction: column; text-align: center; } }
-    .card-livro img { width: 98px; border-radius: 8px; }
-    .card-livro h4 { color: #FFD700; font-size: 1.08rem; margin: 4px 0 6px; }
-    .card-livro p { font-size: 0.9rem; color: #e6e0f8; margin-bottom: 12px; }
-    .btn-kindle {
-      display: inline-block; background: #FFD700; color: #140e00; font-weight: 800;
-      text-decoration: none; padding: 11px 18px; border-radius: 10px; font-size: 0.92rem;
-    }
-    .btn-whatsapp {
-      width: 100%; background: #25D366; color: #fff; font-weight: 700; border: none;
-      padding: 13px; border-radius: 12px; margin-top: 14px; cursor: pointer; font-size: 0.96rem;
-    }
-    footer { text-align: center; margin-top: 32px; font-size: 0.82rem; color: #ddd6fe; }
-  </style>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1.0">
+<title>Sinais do Invisível • Portal Espiritual</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
+body{
+  background:
+    radial-gradient(circle at 18% 12%, #06b6d4 0%, transparent 45%),
+    radial-gradient(circle at 82% 18%, #8b5cf6 0%, transparent 50%),
+    radial-gradient(circle at 50% 50%, #2563eb 0%, transparent 65%),
+    radial-gradient(circle at 75% 85%, #d946ef 0%, transparent 50%),
+    linear-gradient(180deg, #0f172a 0%, #1e3a8a 45%, #312e81 100%);
+  color:#fff;
+  min-height:100vh;
+  padding:28px 16px 60px;
+  display:flex;
+  justify-content:center;
+  overflow-x:hidden;
+}
+#ceu{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+.box{width:100%;max-width:700px;position:relative;z-index:2}
+header{text-align:center;margin-bottom:30px}
+.badge{display:inline-block;background:rgba(255,215,0,.22);border:1px solid #FFD700;color:#FFD700;font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 15px;border-radius:20px;margin-bottom:10px;box-shadow:0 0 15px rgba(255,215,0,.35)}
+h1{font-size:2.45rem;color:#FFD700;text-shadow:0 0 28px rgba(255,215,0,.9),0 2px 10px rgba(0,0,0,.4);margin-bottom:8px}
+header p{color:#f8fafc;font-size:1.04rem;line-height:1.5;text-shadow:0 1px 6px rgba(0,0,0,.35)}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:540px){.grid{grid-template-columns:1fr}}
+.card{background:rgba(15,23,42,.52);backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);border:1.5px solid rgba(255,215,0,.7);border-radius:18px;padding:22px;cursor:pointer;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.card:hover{transform:translateY(-4px);background:rgba(30,41,59,.68);border-color:#FFD700;box-shadow:0 12px 32px rgba(255,215,0,.5)}
+.card h2{color:#FFD700;font-size:1.18rem;margin:10px 0 6px}
+.card p{color:#f1f5f9;font-size:.92rem;line-height:1.45}
+.painel{background:rgba(15,23,42,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1.5px solid #FFD700;border-radius:20px;padding:26px;display:none;box-shadow:0 12px 36px rgba(0,0,0,.35)}
+.voltar{background:rgba(255,215,0,.2);border:1px solid #FFD700;color:#FFD700;cursor:pointer;font-size:.9rem;font-weight:700;padding:8px 16px;border-radius:20px;margin-bottom:18px}
+label{display:block;font-weight:600;margin:14px 0 8px;color:#fff}
+select,textarea,input{width:100%;background:rgba(15,23,42,.85);border:1px solid rgba(255,215,0,.65);color:#fff;padding:12px;border-radius:12px;font-size:.96rem}
+textarea{min-height:100px}
+.btn{width:100%;background:linear-gradient(135deg,#FFE44D,#FFD700,#F5B800);color:#140e00;font-weight:800;font-size:1.02rem;border:none;padding:15px;border-radius:12px;cursor:pointer;margin-top:18px;box-shadow:0 6px 20px rgba(255,215,0,.4)}
+.spin{width:46px;height:46px;border:4px solid rgba(255,215,0,.25);border-top-color:#FFD700;border-radius:50%;animation:sp 1s linear infinite;margin:20px auto}
+@keyframes sp{to{transform:rotate(360deg)}}
+.livro{background:rgba(255,215,0,.18);border:1px solid #FFD700;border-radius:16px;padding:18px;margin-top:22px;display:flex;gap:16px;align-items:center}
+@media(max-width:480px){.livro{flex-direction:column;text-align:center}}
+.livro img{width:95px;border-radius:8px;box-shadow:0 4px 12px rgba(0,0,0,.4)}
+.kindle{display:inline-block;background:#FFD700;color:#140e00;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:10px;margin-top:10px}
+.zap{width:100%;background:#25D366;color:#fff;font-weight:700;border:none;padding:13px;border-radius:12px;margin-top:14px;cursor:pointer}
+footer{text-align:center;margin-top:30px;font-size:.82rem;color:#e0f2fe}
+</style>
 </head>
 <body>
-  <canvas id="ceu-estrelas"></canvas>
-  <div class="container">
-    <header>
-      <div class="simbolo-topo">✦</div>
-      <span class="badge">Portal Espiritualista</span>
-      <h1>Sinais do Invisível</h1>
-      <p>Silencie por um instante, siga sua intuição e escolha uma experiência para receber uma resposta espiritual personalizada.</p>
-    </header>
-    <div id="tela-inicio" class="grid-modos">
-      <div class="card-modo" onclick="abrir('modo-diagnostico')">
-        <span class="icone">🧭</span>
-        <h2>Diagnóstico Espiritual</h2>
-        <p>Responda 3 perguntas rápidas e descubra o momento atual da sua alma.</p>
-      </div>
-      <div class="card-modo" onclick="abrir('modo-oraculo')">
-        <span class="icone">✨</span>
-        <h2>Oráculo do Dia</h2>
-        <p>Receba um conselho direto do plano espiritual para iluminar suas escolhas hoje.</p>
-      </div>
-      <div class="card-modo" onclick="abrir('modo-sonhos')">
-        <span class="icone">🌙</span>
-        <h2>Sinais e Sonhos</h2>
-        <p>Conte um sonho, coincidência ou sinal que você viu e descubra seu significado.</p>
-      </div>
-      <div class="card-modo" onclick="abrir('modo-jornada')">
-        <span class="icone">📖</span>
-        <h2>Jornada Interativa</h2>
-        <p>Viva uma pequena experiência de escolhas entre o mundo físico e o espiritual.</p>
-      </div>
-    </div>
+<canvas id="ceu"></canvas>
+<div class="box">
+<header>
+<div style="font-size:40px;color:#FFD700;text-shadow:0 0 24px #FFD700">✦</div>
+<span class="badge">PORTAL ESPIRITUALISTA</span>
+<h1>Sinais do Invisível</h1>
+<p>Silencie por um instante, siga sua intuição e escolha uma experiência abaixo.</p>
+</header>
 
-    <div id="modo-diagnostico" class="painel">
-      <button type="button" class="btn-voltar" onclick="abrir('tela-inicio')">← Voltar aos 4 modos</button>
-      <h2 style="color: #FFD700; margin-bottom: 16px;">🧭 Diagnóstico Espiritual</h2>
-      <div class="pergunta-bloco">
-        <label>1. O que mais tem inquietado seu coração nos últimos dias?</label>
-        <select id="diag-1">
-          <option value="Saudade de alguém que já partiu">Saudade de alguém que já partiu</option>
-          <option value="Sensação de não saber qual é minha missão de vida">Sensação de não saber qual é minha missão de vida</option>
-          <option value="Cansaço emocional e sensibilidade às energias ao redor">Cansaço emocional e sensibilidade às energias ao redor</option>
-          <option value="Curiosidade sobre o futuro da humanidade e transição planetária">Curiosidade sobre o futuro da humanidade e transição planetária</option>
-        </select>
-      </div>
-      <div class="pergunta-bloco">
-        <label>2. Você sente uma conexão especial com os animais?</label>
-        <select id="diag-2">
-          <option value="Sim, sinto que meus pets me protegem e entendem minhas emoções">Sim, sinto que meus pets me protegem e entendem minhas emoções</option>
-          <option value="Gosto muito, mas nunca pensei pelo lado espiritual">Gosto muito, mas nunca pensei pelo lado espiritual</option>
-          <option value="Não convivo com animais no momento">Não convivo com animais no momento</option>
-        </select>
-      </div>
-      <div class="pergunta-bloco">
-        <label>3. Com que frequência você percebe intuições ou sinais?</label>
-        <select id="diag-3">
-          <option value="Quase todos os dias, através de sonhos ou pensamentos repentinos">Quase todos os dias, através de sonhos ou pensamentos repentinos</option>
-          <option value="Às vezes, em momentos de muita necessidade">Às vezes, em momentos de muita necessidade</option>
-          <option value="Raramente, gostaria de desenvolver mais minha espiritualidade">Raramente, gostaria de desenvolver mais minha espiritualidade</option>
-        </select>
-      </div>
-      <button type="button" class="btn-principal" onclick="enviar('diagnostico')">Revelar Meu Diagnóstico</button>
-    </div>
+<div id="inicio" class="grid">
+<div class="card" onclick="tela('m1')"><div style="font-size:32px">🧭</div><h2>Diagnóstico Espiritual</h2><p>Responda 3 perguntas rápidas e descubra o momento atual da sua alma.</p></div>
+<div class="card" onclick="tela('m2')"><div style="font-size:32px">✨</div><h2>Oráculo do Dia</h2><p>Receba um conselho direto do plano espiritual para iluminar suas escolhas hoje.</p></div>
+<div class="card" onclick="tela('m3')"><div style="font-size:32px">🌙</div><h2>Sinais e Sonhos</h2><p>Conte um sonho, coincidência ou sinal que você viu e descubra seu significado.</p></div>
+<div class="card" onclick="tela('m4')"><div style="font-size:32px">📖</div><h2>Jornada Interativa</h2><p>Viva uma pequena experiência de escolhas entre o mundo físico e o espiritual.</p></div>
+</div>
 
-    <div id="modo-oraculo" class="painel">
-      <button type="button" class="btn-voltar" onclick="abrir('tela-inicio')">← Voltar aos 4 modos</button>
-      <h2 style="color: #FFD700; margin-bottom: 16px;">✨ Oráculo do Dia</h2>
-      <div class="pergunta-bloco">
-        <label>Para qual área da sua vida você pede uma palavra de luz hoje?</label>
-        <select id="ora-area">
-          <option value="Paz interior e equilíbrio emocional">Paz interior e equilíbrio emocional</option>
-          <option value="Consolo espiritual e esperança">Consolo espiritual e esperança</option>
-          <option value="Propósito de vida e decisões importantes">Propósito de vida e decisões importantes</option>
-          <option value="Proteção espiritual para mim e minha família">Proteção espiritual para mim e minha família</option>
-        </select>
-      </div>
-      <div class="pergunta-bloco">
-        <label>Se quiser, escreva uma palavra ou sentimento que define seu dia:</label>
-        <input type="text" id="ora-sentimento" placeholder="Ex: ansiedade, gratidão, dúvida, recomeço..." />
-      </div>
-      <button type="button" class="btn-principal" onclick="enviar('oraculo')">Receber Mensagem do Oráculo</button>
-    </div>
+<div id="m1" class="painel">
+<button type="button" class="voltar" onclick="tela('inicio')">← Voltar</button>
+<h2 style="color:#FFD700">🧭 Diagnóstico Espiritual</h2>
+<label>1. O que mais inquieta seu coração hoje?</label>
+<select id="d1"><option>Saudade de alguém que já partiu</option><option>Dúvida sobre minha missão de vida</option><option>Cansaço emocional e sensibilidade espiritual</option><option>Curiosidade sobre a transição planetária</option></select>
+<label>2. Qual sua relação com os animais?</label>
+<select id="d2"><option>Sinto uma forte proteção espiritual nos meus pets</option><option>Amo animais, mas nunca pensei pelo lado espiritual</option><option>Não convivo com animais hoje</option></select>
+<label>3. Você costuma perceber sinais ou intuições?</label>
+<select id="d3"><option>Sim, frequentemente em sonhos ou pensamentos</option><option>Às vezes, nos momentos difíceis</option><option>Raramente, quero despertar mais</option></select>
+<button type="button" class="btn" onclick="enviar('m1')">Revelar Meu Diagnóstico</button>
+</div>
 
-    <div id="modo-sonhos" class="painel">
-      <button type="button" class="btn-voltar" onclick="abrir('tela-inicio')">← Voltar aos 4 modos</button>
-      <h2 style="color: #FFD700; margin-bottom: 16px;">🌙 Intérprete de Sinais e Sonhos</h2>
-      <div class="pergunta-bloco">
-        <label>Descreva o sonho que você teve ou o sinal que chamou sua atenção:</label>
-        <textarea id="sonho-texto" placeholder="Escreva aqui com suas palavras..."></textarea>
-      </div>
-      <button type="button" class="btn-principal" onclick="enviar('sonhos')">Interpretar Sinal Espiritual</button>
-    </div>
+<div id="m2" class="painel">
+<button type="button" class="voltar" onclick="tela('inicio')">← Voltar</button>
+<h2 style="color:#FFD700">✨ Oráculo do Dia</h2>
+<label>Para qual área você pede uma palavra de luz?</label>
+<select id="o1"><option>Paz interior e equilíbrio</option><option>Consolo e esperança</option><option>Propósito e decisões</option><option>Proteção espiritual</option></select>
+<label>Uma palavra que define seu dia:</label>
+<input id="o2" placeholder="Ex: ansiedade, gratidão, dúvida, recomeço...">
+<button type="button" class="btn" onclick="enviar('m2')">Receber Mensagem</button>
+</div>
 
-    <div id="modo-jornada" class="painel">
-      <button type="button" class="btn-voltar" onclick="abrir('tela-inicio')">← Voltar aos 4 modos</button>
-      <h2 style="color: #FFD700; margin-bottom: 16px;">📖 Jornada Entre Mundos</h2>
-      <div class="pergunta-bloco">
-        <label>Imagine uma estrada silenciosa ao entardecer com uma bifurcação iluminada. Qual caminho sua intuição escolhe?</label>
-        <select id="jor-1">
-          <option value="O caminho da floresta antiga, onde se ouvem os sons da natureza e dos animais guardiões">O caminho da floresta antiga, onde se ouvem os sons da natureza e dos animais guardiões</option>
-          <option value="O caminho que leva a um hospital de luz, onde almas buscam cura e reencontro">O caminho que leva a um hospital de luz, onde almas buscam cura e reencontro</option>
-          <option value="O caminho do observatório, de onde se vê a Terra passando por uma grande transformação">O caminho do observatório, de onde se vê a Terra passando por uma grande transformação</option>
-        </select>
-      </div>
-      <div class="pergunta-bloco">
-        <label>Ao dar o primeiro passo, uma presença amiga se aproxima. O que você pergunta a ela?</label>
-        <select id="jor-2">
-          <option value="Quem eu fui antes desta vida e o que vim resgatar?">Quem eu fui antes desta vida e o que vim resgatar?</option>
-          <option value="Como posso ajudar as pessoas e os animais que amo?">Como posso ajudar as pessoas e os animais que amo?</option>
-          <option value="O que me espera quando eu atravessar para o outro lado?">O que me espera quando eu atravessar para o outro lado?</option>
-        </select>
-      </div>
-      <button type="button" class="btn-principal" onclick="enviar('jornada')">Descobrir o Desfecho da Jornada</button>
-    </div>
+<div id="m3" class="painel">
+<button type="button" class="voltar" onclick="tela('inicio')">← Voltar</button>
+<h2 style="color:#FFD700">🌙 Sinais e Sonhos</h2>
+<label>Descreva o sonho ou sinal que chamou sua atenção:</label>
+<textarea id="s1" placeholder="Escreva aqui..."></textarea>
+<button type="button" class="btn" onclick="enviar('m3')">Interpretar Sinal</button>
+</div>
 
-    <div id="tela-loading" class="painel loading">
-      <div class="spinner"></div>
-      <p style="color: #FFD700; font-weight: 600;">Sintonizando sua resposta espiritual...</p>
-      <p style="color: #e2dcf8; font-size: 0.9rem; margin-top: 6px;">Aguarde alguns instantes.</p>
-    </div>
+<div id="m4" class="painel">
+<button type="button" class="voltar" onclick="tela('inicio')">← Voltar</button>
+<h2 style="color:#FFD700">📖 Jornada Interativa</h2>
+<label>Ao entardecer, você encontra uma bifurcação iluminada. Qual caminho escolhe?</label>
+<select id="j1"><option>A floresta antiga com animais guardiões</option><option>O caminho de um hospital espiritual de luz</option><option>O observatório que mostra o futuro da Terra</option></select>
+<label>Uma presença amiga se aproxima. O que você pergunta?</label>
+<select id="j2"><option>O que vim resgatar nesta vida?</option><option>Como ajudar quem eu amo?</option><option>O que me espera do outro lado?</option></select>
+<button type="button" class="btn" onclick="enviar('m4')">Descobrir Desfecho</button>
+</div>
 
-    <div id="tela-resultado" class="painel">
-      <button type="button" class="btn-voltar" onclick="abrir('tela-inicio')">← Fazer outra consulta</button>
-      <div class="resultado-texto">
-        <h3 id="res-titulo"></h3>
-        <div id="res-mensagem"></div>
-      </div>
-      <div class="card-livro">
-        <img id="res-capa" src="" alt="Capa do livro" />
-        <div>
-          <span style="font-size: 11px; text-transform: uppercase; color: #FFD700; letter-spacing: 1px; font-weight: 700;">Leitura Recomendada • Grátis no Kindle Unlimited</span>
-          <h4 id="res-livro-titulo"></h4>
-          <p id="res-livro-gancho"></p>
-          <a id="res-livro-link" href="#" target="_blank" class="btn-kindle">Ler no Kindle / Ver na Amazon →</a>
-        </div>
-      </div>
-      <button type="button" class="btn-whatsapp" onclick="zap()">📲 Compartilhar minha mensagem no WhatsApp</button>
-    </div>
+<div id="load" class="painel" style="text-align:center"><div class="spin"></div><p style="color:#FFD700;font-weight:700">Sintonizando sua resposta espiritual...</p></div>
 
-    <footer>Obras e reflexões de Edir Bertuccelli Novo • Disponíveis na Amazon & Kindle Unlimited</footer>
-  </div>
+<div id="res" class="painel">
+<button type="button" class="voltar" onclick="tela('inicio')">← Nova consulta</button>
+<h3 id="rt" style="color:#FFD700;font-size:1.35rem;margin-bottom:12px"></h3>
+<div id="rm" style="line-height:1.7"></div>
+<div class="livro"><img id="rc" src=""><div style="flex:1"><span style="font-size:11px;color:#FFD700;font-weight:700">LEITURA RECOMENDADA • KINDLE UNLIMITED</span><h4 id="rl" style="color:#FFD700;margin:4px 0"></h4><p id="rg" style="font-size:.9rem;color:#f1f5f9"></p><a id="ra" href="#" target="_blank" class="kindle">Ler no Kindle / Amazon →</a></div></div>
+<button type="button" class="zap" onclick="window.open('https://whatsapp.com')">📲 Compartilhar no WhatsApp</button>
+</div>
 
-  <script>
-    (function() {
-      var canvas = document.getElementById('ceu-estrelas');
-      var ctx = canvas.getContext('2d');
-      var estrelas = [];
-      function ajustar() {
-        canvas.width = window.innerWidth;
-        canvas.height = window.innerHeight;
-      }
-      window.addEventListener('resize', ajustar);
-      ajustar();
-      for (var i = 0; i < 140; i++) {
-        estrelas.push({
-          x: Math.random() * canvas.width,
-          y: Math.random() * canvas.height,
-          r: Math.random() * 2.2 + 0.6,
-          a: Math.random(),
-          v: (Math.random() * 0.025) + 0.008,
-          cor: Math.random() > 0.7 ? '#FFD700' : '#FFFFFF'
-        });
-      }
-      function animar() {
-        ctx.clearRect(0, 0, canvas.width, canvas.height);
-        for (var i = 0; i < estrelas.length; i++) {
-          var e = estrelas[i];
-          e.a += e.v;
-          if (e.a > 1 || e.a < 0.15) e.v = -e.v;
-          ctx.beginPath();
-          ctx.arc(e.x, e.y, e.r, 0, Math.PI * 2);
-          ctx.fillStyle = e.cor;
-          ctx.globalAlpha = Math.max(0.15, Math.min(1, e.a));
-          ctx.fill();
-        }
-        requestAnimationFrame(animar);
-      }
-      animar();
-    })();
+<footer>Obras de Edir Bertuccelli Novo • Amazon & Kindle Unlimited</footer>
+</div>
 
-    var textoZap = "";
+<script>
+var c=document.getElementById('ceu'),x=c.getContext('2d'),st=[],cadente=null;
+function rs(){c.width=innerWidth;c.height=innerHeight}onresize=rs;rs();
+for(var i=0;i<180;i++){
+  st.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2.8+1,a:Math.random(),v:Math.random()*.02+.006,cor:i%3==0?'#FFD700':(i%5==0?'#BAE6FD':'#FFFFFF')});
+}
+(function loop(){
+  x.clearRect(0,0,c.width,c.height);
+  for(var i=0;i<st.length;i++){
+    var s=st[i];s.a+=s.v;if(s.a>1||s.a<.2)s.v=-s.v;
+    x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fillStyle=s.cor;
+    x.shadowBlur=8;x.shadowColor=s.cor;
+    x.globalAlpha=Math.max(.2,Math.min(1,s.a));x.fill();
+  }
+  x.shadowBlur=0;
+  if(!cadente&&Math.random()<.012){cadente={x:Math.random()*c.width*.8,y:Math.random()*c.height*.35,vx:9,vy:4.5,vida:1}}
+  if(cadente){
+    x.beginPath();x.moveTo(cadente.x,cadente.y);x.lineTo(cadente.x-cadente.vx*5,cadente.y-cadente.vy*5);
+    x.strokeStyle='rgba(255,245,180,'+cadente.vida+')';x.lineWidth=2.2;x.stroke();
+    cadente.x+=cadente.vx;cadente.y+=cadente.vy;cadente.vida-=.025;
+    if(cadente.vida<=0)cadente=null;
+  }
+  requestAnimationFrame(loop);
+})();
 
-    function abrir(id) {
-      document.getElementById('tela-inicio').style.display = (id === 'tela-inicio') ? 'grid' : 'none';
-      var ids = ['modo-diagnostico', 'modo-oraculo', 'modo-sonhos', 'modo-jornada', 'tela-loading', 'tela-resultado'];
-      for (var i = 0; i < ids.length; i++) {
-        document.getElementById(ids[i]).style.display = (ids[i] === id) ? 'block' : 'none';
-      }
-    }
+var msgZap="";
+function tela(id){
+  document.getElementById('inicio').style.display = (id === 'inicio') ? 'grid' : 'none';
+  ['m1','m2','m3','m4','load','res'].forEach(function(k){
+    document.getElementById(k).style.display = (k === id) ? 'block' : 'none';
+  });
+}
 
-    function zap() {
-    function zap() {
-      window.open('https://whatsapp.com' + encodeURIComponent(textoZap), '_blank');
-    }
+function enviar(m){
+  var d = {}, n = '';
+  if(m === 'm1'){
+    n = 'Diagnóstico Espiritual';
+    d = {
+      q1: document.getElementById('d1').value,
+      q2: document.getElementById('d2').value,
+      q3: document.getElementById('d3').value
+    };
+  }
+  if(m === 'm2'){
+    n = 'Oráculo do Dia';
+    d = {
+      area: document.getElementById('o1').value,
+      sentimento: document.getElementById('o2').value
+    };
+  }
+  if(m === 'm3'){
+    var t = document.getElementById('s1').value.trim();
+    if(!t) return alert('Escreva seu sonho ou sinal.');
+    n = 'Sinais e Sonhos';
+    d = { relato: t };
+  }
+  if(m === 'm4'){
+    n = 'Jornada Interativa';
+    d = {
+      caminho: document.getElementById('j1').value,
+      pergunta: document.getElementById('j2').value
+    };
+  }
 
-    function enviar(tipo) {
-      var dadosUsuario = {};
-      var nomeModo = '';
-      if (tipo === 'diagnostico') {
-        nomeModo = 'Diagnóstico Espiritual';
-        dadosUsuario = {
-          inquietacao: document.getElementById('diag-1').value,
-          animais: document.getElementById('diag-2').value,
-          sinais: document.getElementById('diag-3').value
-        };
-      } else if (tipo === 'oraculo') {
-        nomeModo = 'Oráculo do Dia';
-        dadosUsuario = {
-          area: document.getElementById('ora-area').value,
-          sentimento: document.getElementById('ora-sentimento').value || 'Busca por luz'
-        };
-      } else if (tipo === 'sonhos') {
-        var relato = document.getElementById('sonho-texto').value.trim();
-        if (!relato) { alert('Escreva brevemente o seu sonho ou sinal antes de continuar.'); return; }
-        nomeModo = 'Intérprete de Sinais e Sonhos';
-        dadosUsuario = { relato: relato };
-      } else if (tipo === 'jornada') {
-        nomeModo = 'Jornada Interativa';
-        dadosUsuario = {
-          caminho: document.getElementById('jor-1').value,
-          pergunta: document.getElementById('jor-2').value
-        };
-      }
+  tela('load');
 
-      abrir('tela-loading');
-
-      fetch('/api/oraculo', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ modo: nomeModo, dadosUsuario: dadosUsuario })
-      })
-      .then(function(r) { return r.json(); })
-      .then(function(dados) {
-        document.getElementById('res-titulo').innerText = dados.tituloResposta;
-        var paragrafos = dados.mensagem.split('\n').filter(function(p) { return p.trim() !== ''; });
-        document.getElementById('res-mensagem').innerHTML = paragrafos.map(function(p) { return '<p>' + p + '</p>'; }).join('');
-        document.getElementById('res-capa').src = dados.livro.capa;
-        document.getElementById('res-livro-titulo').innerText = dados.livro.titulo;
-        document.getElementById('res-livro-gancho').innerText = dados.ganchoLivro;
-        document.getElementById('res-livro-link').href = dados.livro.link;
-        textoZap = '✨ *Sinais do Invisível* ✨\n\n*' + dados.tituloResposta + '*\n\n' + dados.mensagem + '\n\n📖 Livro indicado: *' + dados.livro.titulo + '*\nDescubra o seu sinal: ' + window.location.href;
-        abrir('tela-resultado');
-      })
-      .catch(function() {
-        alert('Instabilidade na conexão. Tente novamente em instantes.');
-        abrir('tela-inicio');
-      });
-    }
-  </script>
+  fetch('/api/oraculo', {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    body: JSON.stringify({ modo: n, dadosUsuario: d })
+  })
+  .then(function(r){ return r.json(); })
+  .then(function(j){
+    document.getElementById('rt').innerText = j.tituloResposta;
+    document.getElementById('rm').innerHTML = j.mensagem.split('\n').filter(Boolean).map(function(p){
+      return '<p style="margin-bottom:12px">' + p + '</p>';
+    }).join('');
+    document.getElementById('rc').src = j.livro.capa;
+    document.getElementById('rl').innerText = j.livro.titulo;
+    document.getElementById('rg').innerText = j.ganchoLivro;
+    document.getElementById('ra').href = j.livro.link;
+    msgZap = '✨ *Sinais do Invisível* ✨\n\n*' + j.tituloResposta + '*\n\n' + j.mensagem + '\n\n📖 Livro: *' + j.livro.titulo + '*\nAcesse: ' + location.href;
+    tela('res');
+  })
+  .catch(function(){
+    alert('Erro de conexão.');
+    tela('inicio');
+  });
+}
+</script>
 </body>
 </html>
+
