@@ -16,7 +16,7 @@ function postJson(host, path, payload) {
       res.on('data', c => body += c);
       res.on('end', () => {
         try { resolve(JSON.parse(body)); }
-        catch (e) { reject(new Error('Resposta inválida: ' + body.slice(0, 120))); }
+        catch (e) { reject(new Error('Resposta inválida do Google')); }
       });
     });
     req.on('error', reject);
@@ -31,10 +31,12 @@ export default async function handler(req, res) {
   const apiKey = (process.env.GEMINI_API_KEY || '').trim();
   const { modo, dadosUsuario } = req.body || {};
 
-  const proto = ['h','t','t','p','s',':','/','/'].join('');
-  const domAmz = ['w','w','w','.','a','m','a','z','o','n','.','c','o','m','.','b','r'].join('');
-  const domGoo = ['g','e','n','e','r','a','t','i','v','e','l','a','n','g','u','a','g','e','.','g','o','o','g','l','e','a','p','i','s','.','c','o','m'].join('');
-  const domW3 = ['w','w','w','.','w','3','.','o','r','g'].join('');
+  // Monta os endereços por código ASCII puro (impossível de ser alterado na cópia)
+  const f = String.fromCharCode;
+  const proto = f(104,116,116,112,115,58,47,47);
+  const domAmz = f(119,119,119,46,97,109,97,122,111,110,46,99,111,109,46,98,114);
+  const domGoo = f(103,101,110,101,114,97,116,105,118,101,108,97,110,103,117,97,103,101,46,103,111,111,103,108,101,97,112,105,115,46,99,111,109);
+  const nsSvg = f(104,116,116,112,58,47,47,119,119,119,46,119,51,46,111,114,103,47,50,48,48,48,47,115,118,103);
 
   const livros = [
     { titulo: "Do Caos à Evolução Humana", tema: "Transição planetária, evolução humana até 2057 e despertar espiritual.", q: "Do+Caos+a+Evolucao+Humana+Edir+Bertuccelli+Novo" },
@@ -52,8 +54,7 @@ export default async function handler(req, res) {
     { titulo: "O Retorno de Isa", tema: "Reencarnação, resgates de vidas passadas, almas afins e missão.", q: "O+Retorno+de+Isa+Edir+Bertuccelli+Novo" }
   ];
 
-  const ns = ['h','t','t','p',':','/','/'].join('') + domW3 + '/2000/svg';
-  const svg = `<svg xmlns="${ns}" width="140" height="200" viewBox="0 0 140 200"><rect width="140" height="200" rx="10" fill="#1e1b4b" stroke="#FFD700" stroke-width="4"/><text x="70" y="50" fill="#FFD700" font-size="26" text-anchor="middle">✦</text><text x="70" y="85" fill="#FFD700" font-size="10" font-weight="bold" text-anchor="middle" font-family="sans-serif">EDIÇÃO KINDLE</text><text x="70" y="115" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">OBRA ESPIRITUAL</text><text x="70" y="135" fill="#BAE6FD" font-size="10" text-anchor="middle" font-family="sans-serif">Kindle Unlimited</text><text x="70" y="175" fill="#FFD700" font-size="9" font-weight="bold" text-anchor="middle" font-family="sans-serif">EDIR BERTUCCELLI</text></svg>`;
+  const svg = `<svg xmlns="${nsSvg}" width="140" height="200" viewBox="0 0 140 200"><rect width="140" height="200" rx="10" fill="#1e1b4b" stroke="#FFD700" stroke-width="4"/><text x="70" y="50" fill="#FFD700" font-size="26" text-anchor="middle">✦</text><text x="70" y="85" fill="#FFD700" font-size="10" font-weight="bold" text-anchor="middle" font-family="sans-serif">EDIÇÃO KINDLE</text><text x="70" y="115" fill="#FFFFFF" font-size="12" font-weight="bold" text-anchor="middle" font-family="sans-serif">OBRA ESPIRITUAL</text><text x="70" y="135" fill="#BAE6FD" font-size="10" text-anchor="middle" font-family="sans-serif">Kindle Unlimited</text><text x="70" y="175" fill="#FFD700" font-size="9" font-weight="bold" text-anchor="middle" font-family="sans-serif">EDIR BERTUCCELLI</text></svg>`;
   const capaSvg = 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
 
   const montarLivro = (idx) => {
