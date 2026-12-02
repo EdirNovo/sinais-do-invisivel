@@ -65,11 +65,11 @@ Retorne APENAS este JSON válido:
       ganchoLivro: resIA.ganchoLivro,
       livro: { ...livro, capa: capaSvg }
     });
-  } catch (e) {
+    } catch (e) {
     return res.status(200).json({
-      tituloResposta: "Uma Mensagem de Luz para o Seu Caminho",
-      mensagem: "Neste momento, o plano espiritual convida você a silenciar a mente e observar os sinais sutis ao seu redor. Cada inquietação é um chamado para o despertar da sua consciência e fortalecimento da sua fé.",
-      ganchoLivro: "Aprofunde sua compreensão sobre os sinais da espiritualidade e o propósito da sua jornada nesta obra.",
+      tituloResposta: "Aviso de Sintonia Técnica",
+      mensagem: "Detalhe técnico: " + (e.message || JSON.stringify(e)),
+      ganchoLivro: "Aprofunde sua compreensão sobre os sinais da espiritualidade nesta obra.",
       livro: { ...livros[0], capa: capaSvg }
     });
   }
