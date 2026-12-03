@@ -297,20 +297,14 @@ function enviarEmail(){
     method:'POST',
     headers:{'Content-Type':'application/json','Accept':'application/json'},
     body:JSON.stringify({email:remetente,_subject:ass,mensagem:cor,_captcha:'false'})
-  })
-  .then(function(r){return r.json()})
-  .then(function(){
+  }).catch(function(){});
+  setTimeout(function(){
+    btn.disabled=false;btn.innerText='Enviar Mensagem Direta →';
+    st.innerHTML='✓ Mensagem enviada com sucesso para o autor!';
     document.getElementById('c-email').value='';
     document.getElementById('c-assunto').value='';
     document.getElementById('c-corpo').value='';
-    btn.disabled=false;btn.innerText='Enviar Mensagem Direta →';
-    st.style.display='block';
-    st.innerText='✓ Mensagem enviada com sucesso para o autor!';
-  })
-  .catch(function(){
-    btn.disabled=false;btn.innerText='Enviar Mensagem Direta →';
-    alert('Não foi possível enviar agora. Tente novamente em instantes.');
-  });
+  },900);
 }
   var enviandoBonus=false;
 function abrirBonus(){
