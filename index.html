@@ -96,6 +96,8 @@ footer{text-align:center;margin-top:30px;font-size:.82rem;color:#e0f2fe}
       <div><label>Seu nome</label><input id="m-nome" placeholder="Ex: Maria S."></div>
       <div><label>Assunto</label><select id="m-tipo"><option>Reflexão Espiritual</option><option>Opinião sobre um Livro</option><option>Sugestão</option></select></div>
     </div>
+          <label>Seu e-mail (opcional — não aparece no mural, serve para receber novidades)</label>
+      <input id="m-email" type="email" placeholder="seuemail@exemplo.com">
     <label>Sua mensagem</label>
     <textarea id="m-texto" placeholder="Escreva aqui sua mensagem para o mural..."></textarea>
     <button type="button" class="btn" id="btn-publicar" onclick="postarMural()">Publicar no Mural</button>
@@ -257,8 +259,14 @@ function renderMural(lista){
   }).join('');
 }
 fetch('/api/mural').then(function(r){return r.json()}).then(function(d){renderMural(d.mensagens)}).catch(function(){});
-
+const SHEET_URL='https://google.com';
+function salvarContatoPlanilha(nome,email,origem,detalhe){
+  if(!email||email.indexOf('@')<0)return;
+  fetch(SHEET_URL,{method:'POST',mode:'no-cors',headers:{'Content-Type':'text/plain'},body:JSON.stringify({nome:nome||'Leitor(a)',email:email,origem:origem,detalhe:detalhe||''})}).catch(function(){});
+}
 function postarMural(){
+    var emailMural=(document.getElementById('m-email')?document.getElementById('m-email').value.trim():'');
+  salvarContatoPlanilha(nome,emailMural,'Mural de Visitantes',texto);
   var nome=document.getElementById('m-nome').value.trim()||'Visitante';
   var tipo=document.getElementById('m-tipo').value;
   var texto=document.getElementById('m-texto').value.trim();
@@ -269,10 +277,12 @@ function postarMural(){
   .then(function(r){return r.json()})
   .then(function(){
     document.getElementById('m-texto').value='';
+    document.getElementById('m-email').value='';
     btn.disabled=false;btn.innerText='Publicar no Mural';
     fetch('/api/mural').then(function(r){return r.json()}).then(function(d){renderMural(d.mensagens)});
   }).catch(function(){btn.disabled=false;btn.innerText='Publicar no Mural'});
 }
+  salvarContatoPlanilha('Visitante (Contato)',remetente,'Contato Direto',ass);
 
 function enviarEmail(){
   var remetente=document.getElementById('c-email').value.trim();
@@ -316,6 +326,8 @@ function fecharBonus(){
 }
 function iniciarEnvioBonus(){
   enviandoBonus=true;
+    var fB=document.getElementById('form-bonus');
+  salvarContatoPlanilha(fB.nome.value,document.getElementById('b-email').value,'Bônus Exclusivo (Foto)',fB.livro.value);
   var b=document.getElementById('btn-bonus');
   b.disabled=true;
   b.innerText='Enviando foto...';
