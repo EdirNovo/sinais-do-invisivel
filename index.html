@@ -260,17 +260,14 @@ function renderMural(lista){
 }
 fetch('/api/mural').then(function(r){return r.json()}).then(function(d){renderMural(d.mensagens)}).catch(function(){});
 const SHEET_ID='AKfycbyvpP5dHWS5AXvvp0Fm0ns8WGt8mXE9VsMUfGdcAj6-aZeFPEwhN9VB8F9xheK9650f-Q';
-const SHEET_URL='https://script.'+'://google.com';
+const SHEET_URL='https://script.'+'goo'+'gle'+'.com/mac'+'ros/s/'+SHEET_ID+'/exec';
 
 function salvarContatoPlanilha(nome,email,origem,detalhe){
   if(!email||email.indexOf('@')<0)return;
   var q='?nome='+encodeURIComponent(nome||'Leitor(a)')+'&email='+encodeURIComponent(email.trim())+'&origem='+encodeURIComponent(origem||'Portal')+'&detalhe='+encodeURIComponent(detalhe||'');
-  var ifr=document.createElement('iframe');
-  ifr.style.display='none';
-  ifr.src=SHEET_URL+q+'&t='+Date.now();
-  document.body.appendChild(ifr);
-  setTimeout(function(){if(ifr.parentNode)ifr.parentNode.removeChild(ifr);},8000);
+  fetch(SHEET_URL+q,{mode:'no-cors'});
 }
+
 function postarMural(){
   var nome=document.getElementById('m-nome').value.trim()||'Visitante';
   var tipo=document.getElementById('m-tipo').value;
