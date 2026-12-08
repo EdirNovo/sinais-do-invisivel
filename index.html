@@ -636,8 +636,18 @@ function concluirCadastroMembro(e){
   salvarContatoPlanilha(nome,email,'Cadastro TV Reluz','Liberou acesso aos episódios');
   fecharModalCadastro();
   atualizarStatusMembro();
-  document.getElementById('bloqueio-tv').style.display='none';
-  alert('✨ Bem-vindo(a), '+nome+'! Seu acesso gratuito aos episódios da TV Reluz foi liberado.');
+  
+  var blk=document.getElementById('bloqueio-tv');
+  if(!serieAtual.episodios[1]){
+    blk.innerHTML='<span class="destaque-tag">✨ ACESSO LIBERADO • TV RELUZ</span>'+
+      '<h3>Obrigado por se cadastrar, '+nome.split(' ')[0]+'!</h3>'+
+      '<p>A <strong>Parte 2</strong> de <em>'+serieAtual.titulo+'</em> está em fase final de produção e será disponibilizada <strong>em breve</strong> aqui na TV Reluz. Você receberá o aviso exclusivo no seu e-mail!</p>'+
+      '<button type="button" class="btn" style="width:auto;margin:0;padding:12px 22px" onclick="reverParte1()">↺ Assistir Parte 1 Novamente</button>';
+    blk.style.display='flex';
+  }else{
+    blk.style.display='none';
+    selecionarEpisodio(2);
+  }
 }
 
 function enviar(m){
