@@ -587,10 +587,11 @@ atualizarStatusMembro();
 function onYouTubeIframeAPIReady(){
   ytPlayer=new YT.Player('yt-player-tv',{
     videoId:serieAtual.episodios[0],
-    playerVars:{rel:0,modestbranding:1,playsinline:1,cc_load_policy:0},
+        playerVars:{rel:0,modestbranding:1,playsinline:1,cc_load_policy:0,hl:'en'},
     events:{
       onReady:function(e){try{e.target.unloadModule('captions');e.target.unloadModule('cc');}catch(err){}},
       onStateChange:function(e){
+        if(e.data===YT.PlayerState.PLAYING){try{e.target.unloadModule('captions');e.target.unloadModule('cc');}catch(err){}}
         if(e.data===YT.PlayerState.ENDED && parteAtual===1 && !usuarioLogado()){
           document.getElementById('bloqueio-tv').style.display='flex';
         }
