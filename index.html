@@ -7,18 +7,18 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
 body{
   background:
-    radial-gradient(circle at 50% 22%, rgba(251,191,36,.34) 0%, rgba(217,119,6,.14) 26%, transparent 55%),
-    radial-gradient(circle at 18% 18%, rgba(56,189,248,.28) 0%, transparent 48%),
-    radial-gradient(circle at 82% 22%, rgba(139,92,246,.28) 0%, transparent 50%),
-    radial-gradient(circle at 50% 85%, rgba(30,58,138,.65) 0%, transparent 65%),
-    linear-gradient(180deg, #070b19 0%, #0f172a 48%, #17203d 100%);
+    radial-gradient(ellipse 68% 42% at 50% 24%, rgba(251,191,36,0.45) 0%, rgba(217,119,6,0.18) 38%, transparent 72%),
+    radial-gradient(circle at 18% 16%, rgba(56,189,248,0.38) 0%, transparent 52%),
+    radial-gradient(circle at 82% 20%, rgba(139,92,246,0.38) 0%, transparent 52%),
+    radial-gradient(circle at 50% 88%, rgba(30,58,138,0.75) 0%, transparent 65%),
+    linear-gradient(180deg, #060918 0%, #0d1633 48%, #161d42 100%);
   color:#fff;min-height:100vh;padding:0 16px 60px;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;
 }
-#ceu{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+#ceu{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:1}
 
 .navbar{
   position:sticky;top:14px;z-index:50;width:100%;max-width:1040px;
-  background:rgba(15,23,42,.80);backdrop-filter:blur(16px);
+  background:rgba(15,23,42,.82);backdrop-filter:blur(16px);
   border:1px solid rgba(255,215,0,.38);border-radius:16px;
   padding:11px 20px;margin:14px 0 30px;
   display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
@@ -32,18 +32,18 @@ body{
   background:transparent;border:1px solid transparent;color:#cbd5e1;
   font-size:.86rem;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer;transition:.2s;
 }
-.nav-btn:hover{background:rgba(255,215,0,.12);color:#FFD700}
-.nav-btn.ativo{background:rgba(255,215,0,.18);border-color:rgba(255,215,0,.55);color:#FFD700;font-weight:700}
+.nav-btn:hover{background:rgba(255,215,0,.14);color:#FFD700}
+.nav-btn.ativo{background:rgba(255,215,0,.22);border-color:rgba(255,215,0,.6);color:#FFD700;font-weight:700}
 .btn-membro{
   background:linear-gradient(135deg,#FDE047,#EAB308);color:#140e00;
   border:none;font-size:.84rem;font-weight:800;padding:9px 16px;border-radius:10px;cursor:pointer;transition:.2s;
 }
 .btn-membro:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(255,215,0,.4)}
 
-.box{width:100%;max-width:980px;position:relative;z-index:2}
+.box{width:100%;max-width:980px;position:relative;z-index:5}
 header{text-align:center;margin-bottom:32px}
 .sub-topo{color:#fde047;font-size:.76rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;opacity:.95}
-h1{font-size:2.7rem;color:#f8fafc;text-shadow:0 0 32px rgba(251,191,36,.8),0 2px 12px rgba(0,0,0,.6);margin-bottom:8px;font-weight:800}
+h1{font-size:2.75rem;color:#ffffff;text-shadow:0 0 38px rgba(251,191,36,.95),0 0 16px rgba(255,215,0,.7),0 2px 12px rgba(0,0,0,.6);margin-bottom:8px;font-weight:800}
 header p{color:#e2e8f0;font-size:1.05rem;line-height:1.5}
 
 .aba-conteudo{display:none;animation:fadeIn .25s ease}
@@ -58,9 +58,9 @@ header p{color:#e2e8f0;font-size:1.05rem;line-height:1.5}
   cursor:pointer;transition:.25s;box-shadow:0 10px 28px rgba(0,0,0,.35);
   display:flex;align-items:center;justify-content:space-between;gap:14px;
 }
-.card:hover{transform:translateY(-3px);background:rgba(30,41,59,.80);border-color:#FFD700;box-shadow:0 14px 34px rgba(251,191,36,.32)}
+.card:hover{transform:translateY(-3px);background:rgba(30,41,59,.8);border-color:#FFD700;box-shadow:0 14px 34px rgba(251,191,36,.35)}
 .card-esq{display:flex;align-items:center;gap:14px;flex:1}
-.card-ico{font-size:30px;min-width:46px;height:46px;border-radius:12px;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.35);display:flex;align-items:center;justify-content:center}
+.card-ico{font-size:30px;min-width:46px;height:46px;border-radius:12px;background:rgba(255,215,0,.14);border:1px solid rgba(255,215,0,.4);display:flex;align-items:center;justify-content:center}
 .card h2{color:#f8fafc;font-size:1.08rem;margin-bottom:4px}
 .card p{color:#cbd5e1;font-size:.84rem;line-height:1.4}
 .card-cta{
@@ -69,20 +69,20 @@ header p{color:#e2e8f0;font-size:1.05rem;line-height:1.5}
 }
 
 .destaque-tv{
-  margin-top:24px;background:linear-gradient(135deg,rgba(15,23,42,.84),rgba(30,27,75,.84));
+  margin-top:24px;background:linear-gradient(135deg,rgba(15,23,42,.82),rgba(30,27,75,.82));
   backdrop-filter:blur(16px);border:1.5px solid rgba(255,215,0,.68);border-radius:20px;
   padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
   box-shadow:0 14px 34px rgba(0,0,0,.45);
 }
 .destaque-tv-info{flex:1;min-width:220px}
-.destaque-tag{display:inline-block;background:rgba(255,215,0,.18);border:1px solid #FFD700;color:#FFD700;font-size:10px;font-weight:800;padding:3px 10px;border-radius:99px;letter-spacing:1px;margin-bottom:8px}
+.destaque-tag{display:inline-block;background:rgba(255,215,0,.2);border:1px solid #FFD700;color:#FFD700;font-size:10px;font-weight:800;padding:3px 10px;border-radius:99px;letter-spacing:1px;margin-bottom:8px}
 .destaque-tv h3{color:#fff;font-size:1.28rem;margin-bottom:4px}
 .destaque-tv p{color:#cbd5e1;font-size:.88rem;line-height:1.4}
-.destaque-thumb{position:relative;width:190px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid rgba(255,215,0,.5);cursor:pointer}
+.destaque-thumb{position:relative;width:190px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid rgba(255,215,0,.55);cursor:pointer}
 .destaque-thumb img{width:100%;height:100%;object-fit:cover}
 .destaque-play{position:absolute;inset:0;background:rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;font-size:28px;color:#FFD700}
 
-.tv-box{background:rgba(15,23,42,.78);backdrop-filter:blur(16px);border:1.5px solid rgba(255,215,0,.6);border-radius:22px;padding:22px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
+.tv-box{background:rgba(15,23,42,.8);backdrop-filter:blur(16px);border:1.5px solid rgba(255,215,0,.65);border-radius:22px;padding:22px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
 .tv-topo{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid rgba(255,215,0,.2)}
 .ep-botoes{display:flex;gap:8px;flex-wrap:wrap}
 .ep-btn{padding:8px 14px;border-radius:10px;border:1px solid rgba(255,215,0,.45);background:rgba(255,255,255,.06);color:#f8fafc;font-weight:700;font-size:.83rem;cursor:pointer;transition:.2s}
@@ -102,7 +102,7 @@ header p{color:#e2e8f0;font-size:1.05rem;line-height:1.5}
 @media(max-width:680px){.vitrine-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:440px){.vitrine-grid{grid-template-columns:1fr}}
 .serie-card{
-  background:rgba(15,23,42,.68);border:1.5px solid rgba(255,215,0,.32);border-radius:16px;
+  background:rgba(15,23,42,.7);border:1.5px solid rgba(255,215,0,.35);border-radius:16px;
   overflow:hidden;cursor:pointer;transition:.25s;display:flex;flex-direction:column;
 }
 .serie-card:hover,.serie-card.selecionada{transform:translateY(-4px);border-color:#FFD700;box-shadow:0 10px 24px rgba(255,215,0,.3)}
@@ -114,7 +114,7 @@ header p{color:#e2e8f0;font-size:1.05rem;line-height:1.5}
 .serie-body h4{color:#FFD700;font-size:.98rem;margin-bottom:4px}
 .serie-body p{color:#cbd5e1;font-size:.8rem;line-height:1.35}
 
-.secao{position:relative;background:rgba(15,23,42,.58);backdrop-filter:blur(12px);border:1px solid rgba(255,215,0,.35);border-radius:16px;padding:20px 22px;margin-bottom:22px}
+.secao{position:relative;background:rgba(15,23,42,.62);backdrop-filter:blur(12px);border:1px solid rgba(255,215,0,.38);border-radius:16px;padding:20px 22px;margin-bottom:22px}
 .secao h3{color:#fde047;font-size:1.08rem;margin-bottom:5px;font-weight:700}
 .secao-sub{color:#cbd5e1;font-size:.85rem;margin-bottom:12px;line-height:1.4}
 .lojas-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -124,10 +124,10 @@ header p{color:#e2e8f0;font-size:1.05rem;line-height:1.5}
 .btn-uiclap{background:rgba(255,255,255,.08);border:1px solid rgba(255,215,0,.45);color:#fde047}
 .btn-loja:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(255,215,0,.25)}
 
-.painel{background:rgba(15,23,42,.85);backdrop-filter:blur(16px);border:1.5px solid #FFD700;border-radius:20px;padding:26px;display:none}
+.painel{background:rgba(15,23,42,.86);backdrop-filter:blur(16px);border:1.5px solid #FFD700;border-radius:20px;padding:26px;display:none}
 .voltar{background:rgba(255,215,0,.2);border:1px solid #FFD700;color:#FFD700;cursor:pointer;font-size:.9rem;font-weight:700;padding:8px 16px;border-radius:20px;margin-bottom:18px}
 label{display:block;font-weight:600;margin:8px 0 4px;color:#e2e8f0;font-size:.82rem}
-select,textarea,input{width:100%;background:rgba(15,23,42,.82);border:1px solid rgba(255,215,0,.35);color:#fff;padding:9px 11px;border-radius:10px;font-size:.88rem}
+select,textarea,input{width:100%;background:rgba(15,23,42,.85);border:1px solid rgba(255,215,0,.38);color:#fff;padding:9px 11px;border-radius:10px;font-size:.88rem}
 textarea{min-height:58px;resize:vertical}
 .btn{width:100%;background:linear-gradient(135deg,#FFE44D,#FFD700,#F5B800);color:#140e00;font-weight:800;font-size:.95rem;border:none;padding:13px;border-radius:12px;cursor:pointer;margin-top:14px;transition:.2s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,215,0,.35)}
@@ -144,7 +144,7 @@ textarea{min-height:58px;resize:vertical}
 .recado-autor{font-weight:700;color:#fde047}
 .recado-tag{background:rgba(255,215,0,.12);color:#fef08a;padding:1px 7px;border-radius:8px;font-size:.7rem}
 .recado-texto{color:#e2e8f0;font-size:.84rem;line-height:1.4}
-footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position:relative;z-index:2}
+footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position:relative;z-index:5}
 @media print{body{background:#1e3a8a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#ceu,.navbar,.voltar,.btn-pdf,#abas-wrapper,footer{display:none !important}#res{display:block !important;border:2px solid #FFD700;background:#0f172a !important}}
 </style>
 </head>
@@ -176,19 +176,34 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
     <div id="aba-inicio" class="aba-conteudo ativa">
       <div class="grid">
         <div class="card" onclick="tela('m1')">
-          <div class="card-esq"><div class="card-ico">🧭</div><div><h2>Diagnóstico Espiritual</h2><p>Avalie sua energia e encontre equilíbrio espiritual</p></div></div>
+          <div class="card-esq">
+            <div class="card-ico">🧭</div>
+            <div><h2>Diagnóstico Espiritual</h2><p>Avalie sua energia e encontre equilíbrio espiritual</p></div>
+          </div>
           <span class="card-cta">Iniciar Avaliação →</span>
         </div>
+
         <div class="card" onclick="tela('m2')">
-          <div class="card-esq"><div class="card-ico">✨</div><div><h2>Oráculo Gratuito</h2><p>Consulte os sinais e receba orientação diária</p></div></div>
+          <div class="card-esq">
+            <div class="card-ico">✨</div>
+            <div><h2>Oráculo Gratuito</h2><p>Consulte os sinais e receba orientação diária</p></div>
+          </div>
           <span class="card-cta">Tirar uma Carta →</span>
         </div>
+
         <div class="card" onclick="tela('m3')">
-          <div class="card-esq"><div class="card-ico">🌙</div><div><h2>Interpretação de Sonhos</h2><p>Desvende os mistérios e mensagens do seu inconsciente</p></div></div>
+          <div class="card-esq">
+            <div class="card-ico">🌙</div>
+            <div><h2>Interpretação de Sonhos</h2><p>Desvende os mistérios e mensagens do seu inconsciente</p></div>
+          </div>
           <span class="card-cta">Interpretar Sonho →</span>
         </div>
+
         <div class="card" onclick="tela('m4')">
-          <div class="card-esq"><div class="card-ico">📖</div><div><h2>Jornada Espiritual</h2><p>Trilhe um caminho de evolução e autoconhecimento</p></div></div>
+          <div class="card-esq">
+            <div class="card-ico">📖</div>
+            <div><h2>Jornada Espiritual</h2><p>Trilhe um caminho de evolução e autoconhecimento</p></div>
+          </div>
           <span class="card-cta">Iniciar Jornada →</span>
         </div>
       </div>
@@ -200,7 +215,7 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
           <p>Assista ao novo microdrama de fé, família e mistério</p>
         </div>
         <div class="destaque-thumb" onclick="mudarAba('aba-tv')">
-          <img src="https://i.ytimg.com/vi/W7MTfM85XZE/hqdefault.jpg" alt="O Tesouro do Riacho">
+          <img src="https://i.ytimg.com/vi/W7MTfM85XZE/maxresdefault.jpg" alt="O Tesouro do Riacho">
           <div class="destaque-play">▶</div>
         </div>
         <button type="button" class="btn" style="width:auto;margin:0;padding:12px 22px" onclick="mudarAba('aba-tv')">Assistir Agora</button>
@@ -408,39 +423,78 @@ document.getElementById('link-autor-amz').href=proto+f(119,119,119,46,97,109,97,
 document.getElementById('link-autor-uiclap').href=proto+f(108,111,106,97,46,117,105,99,108,97,112,46,99,111,109)+'/pesquisa=EDIR%20BERTUCCELLI%20NOVO';
 
 var c=document.getElementById('ceu'),x=c.getContext('2d'),st=[],raios=[];
-function rs(){c.width=innerWidth;c.height=innerHeight}onresize=rs;rs();
-for(var i=0;i<240;i++)st.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2.6+.8,a:Math.random(),v:Math.random()*.028+.008,cor:i%3==0?'#FFD700':(i%5==0?'#BAE6FD':'#FFFFFF')});
+function rs(){c.width=window.innerWidth;c.height=window.innerHeight}window.addEventListener('resize',rs);rs();
+for(var i=0;i<240;i++){
+  st.push({
+    x:Math.random()*c.width,
+    y:Math.random()*c.height,
+    r:Math.random()*2.6+0.8,
+    a:Math.random(),
+    v:(Math.random()*0.03+0.008)*(Math.random()<0.5?1:-1),
+    cor:i%3===0?'#FFD700':(i%5===0?'#BAE6FD':'#FFFFFF')
+  });
+}
+function criarRaio(){
+  raios.push({
+    x:Math.random()*c.width*0.9,
+    y:Math.random()*c.height*0.45,
+    vx:10+Math.random()*5,
+    vy:4+Math.random()*3,
+    len:95+Math.random()*65,
+    vida:1
+  });
+}
+criarRaio();
 (function loop(){
   x.clearRect(0,0,c.width,c.height);
   for(var i=0;i<st.length;i++){
-    var s=st[i];s.a+=s.v;if(s.a>1||s.a<.15)s.v=-s.v;
-    x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fillStyle=s.cor;
-    x.shadowBlur=10;x.shadowColor=s.cor;x.globalAlpha=Math.max(.15,Math.min(1,s.a));x.fill();
+    var s=st[i];
+    s.a+=s.v;
+    if(s.a>1){s.a=1;s.v=-Math.abs(s.v)}
+    if(s.a<0.15){s.a=0.15;s.v=Math.abs(s.v)}
+    x.beginPath();
+    x.arc(s.x,s.y,s.r,0,6.283);
+    x.fillStyle=s.cor;
+    x.shadowBlur=10;
+    x.shadowColor=s.cor;
+    x.globalAlpha=s.a;
+    x.fill();
   }
   x.shadowBlur=0;
-  if(raios.length<2 && Math.random()<.03){
-    raios.push({x:Math.random()*c.width*.85,y:Math.random()*c.height*.45,vx:11,vy:5.2,vida:1,cor:Math.random()>.5?'255,225,130':'186,230,253'});
-  }
+  x.globalAlpha=1;
+  if(raios.length<2 && Math.random()<0.035)criarRaio();
   for(var j=raios.length-1;j>=0;j--){
     var r=raios[j];
-    var grad=x.createLinearGradient(r.x,r.y,r.x-r.vx*9,r.y-r.vy*9);
-    grad.addColorStop(0,'rgba('+r.cor+','+r.vida+')');
-    grad.addColorStop(1,'rgba('+r.cor+',0)');
-    x.beginPath();x.moveTo(r.x,r.y);x.lineTo(r.x-r.vx*9,r.y-r.vy*9);
-    x.strokeStyle=grad;x.lineWidth=2.4;x.stroke();
-    r.x+=r.vx;r.y+=r.vy;r.vida-=.018;
-    if(r.vida<=0)raios.splice(j,1);
+    var grad=x.createLinearGradient(r.x,r.y,r.x-r.len,r.y-r.len*(r.vy/r.vx));
+    grad.addColorStop(0,'rgba(255,248,200,'+r.vida+')');
+    grad.addColorStop(0.4,'rgba(255,215,0,'+(r.vida*0.6)+')');
+    grad.addColorStop(1,'rgba(255,215,0,0)');
+    x.beginPath();
+    x.moveTo(r.x,r.y);
+    x.lineTo(r.x-r.len,r.y-r.len*(r.vy/r.vx));
+    x.strokeStyle=grad;
+    x.lineWidth=2.4;
+    x.stroke();
+    r.x+=r.vx;
+    r.y+=r.vy;
+    r.vida-=0.018;
+    if(r.vida<=0||r.x>c.width+150||r.y>c.height+150)raios.splice(j,1);
   }
   requestAnimationFrame(loop);
 })();
 
 function mudarAba(abaId){
-  ['m1','m2','m3','m4','load','res'].forEach(function(k){document.getElementById(k).style.display='none'});
-  document.getElementById('abas-wrapper').style.display='block';
-  document.getElementById('cabecalho-portal').style.display=(abaId==='aba-inicio')?'block':'none';
+  ['m1','m2','m3','m4','load','res'].forEach(function(k){
+    var el=document.getElementById(k);if(el)el.style.display='none';
+  });
+  var wrap=document.getElementById('abas-wrapper');
+  if(wrap)wrap.style.display='block';
+  var cab=document.getElementById('cabecalho-portal');
+  if(cab)cab.style.display=(abaId==='aba-inicio')?'block':'none';
   document.querySelectorAll('.aba-conteudo').forEach(function(el){el.classList.remove('ativa')});
   document.querySelectorAll('.nav-btn').forEach(function(el){el.classList.remove('ativo')});
-  document.getElementById(abaId).classList.add('ativa');
+  var alvo=document.getElementById(abaId);
+  if(alvo)alvo.classList.add('ativa');
   var navBtn=document.getElementById('nav-'+abaId);
   if(navBtn)navBtn.classList.add('ativo');
   window.scrollTo({top:0,behavior:'smooth'});
@@ -448,9 +502,13 @@ function mudarAba(abaId){
 
 function tela(id){
   if(id==='inicio'){mudarAba('aba-inicio');return;}
-  document.getElementById('abas-wrapper').style.display='none';
-  document.getElementById('cabecalho-portal').style.display='none';
-  ['m1','m2','m3','m4','load','res'].forEach(function(k){document.getElementById(k).style.display=k==id?'block':'none'});
+  var wrap=document.getElementById('abas-wrapper');
+  if(wrap)wrap.style.display='none';
+  var cab=document.getElementById('cabecalho-portal');
+  if(cab)cab.style.display='none';
+  ['m1','m2','m3','m4','load','res'].forEach(function(k){
+    var el=document.getElementById(k);if(el)el.style.display=(k===id)?'block':'none';
+  });
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
@@ -460,7 +518,7 @@ var CATALOGO_TV=[
     titulo:'O Tesouro do Riacho',
     selo:'EM EXIBIÇÃO • 3 PARTES',
     sinopse:'Na fazenda do rigoroso Coronel Artur, o jovem Lucas desafia uma tempestade em busca de ouro para salvar sua família — sem imaginar o perigo nas pedras.',
-    capa:'https://i.ytimg.com/vi/W7MTfM85XZE/hqdefault.jpg',
+    capa:'https://i.ytimg.com/vi/W7MTfM85XZE/maxresdefault.jpg',
     episodios:['W7MTfM85XZE','','']
   },
   {
@@ -487,6 +545,7 @@ var ytPlayer=null;
 
 function renderVitrine(){
   var grid=document.getElementById('vitrine-microdramas');
+  if(!grid)return;
   grid.innerHTML=CATALOGO_TV.map(function(s,idx){
     var sel=(s.id===serieAtual.id)?' selecionada':'';
     return '<div class="serie-card'+sel+'" onclick="escolherSerie('+idx+')">'+
@@ -517,7 +576,7 @@ function usuarioLogado(){
 function atualizarStatusMembro(){
   var nome=localStorage.getItem('membro_sinais_nome');
   var btn=document.getElementById('btn-area-membro');
-  if(nome){
+  if(nome&&btn){
     btn.innerText='✦ Olá, '+nome.split(' ')[0];
     document.getElementById('btn-ep-2').innerText='▶ Parte 2';
     document.getElementById('btn-ep-3').innerText='▶ Parte 3';
@@ -564,12 +623,8 @@ function reverParte1(){
   if(ytPlayer&&ytPlayer.seekTo){ytPlayer.seekTo(0);ytPlayer.playVideo();}
 }
 
-function abrirModalCadastro(){
-  document.getElementById('modal-cadastro').style.display='flex';
-}
-function fecharModalCadastro(){
-  document.getElementById('modal-cadastro').style.display='none';
-}
+function abrirModalCadastro(){document.getElementById('modal-cadastro').style.display='flex'}
+function fecharModalCadastro(){document.getElementById('modal-cadastro').style.display='none'}
 function concluirCadastroMembro(e){
   e.preventDefault();
   var nome=document.getElementById('cad-nome').value.trim();
@@ -594,8 +649,7 @@ function enviar(m){
   .then(function(r){return r.json()})
   .then(function(j){
     document.getElementById('rt').innerText=j.tituloResposta;
-    document.getElementById('rm').innerHTML=j.mensagem.split('
-').filter(Boolean).map(function(p){return'<p style="margin-bottom:12px">'+p+'</p>'}).join('');
+    document.getElementById('rm').innerHTML=j.mensagem.split('\n').filter(Boolean).map(function(p){return'<p style="margin-bottom:12px">'+p+'</p>'}).join('');
     document.getElementById('rc').src=j.livro.capa;
     document.getElementById('rl').innerText=j.livro.titulo;
     document.getElementById('rg').innerText=j.ganchoLivro;
@@ -606,6 +660,7 @@ function enviar(m){
 
 function renderMural(lista){
   var box=document.getElementById('mural-lista');
+  if(!box)return;
   box.innerHTML=(lista||[]).map(function(item){
     return '<div class="recado-item"><div class="recado-topo"><span class="recado-autor">'+item.nome+'</span><span class="recado-tag">'+item.tipo+' • '+item.data+'</span></div><div class="recado-texto">'+item.texto+'</div></div>';
   }).join('');
