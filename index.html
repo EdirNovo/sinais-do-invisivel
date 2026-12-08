@@ -7,71 +7,82 @@
 *{box-sizing:border-box;margin:0;padding:0;font-family:'Segoe UI',sans-serif}
 body{
   background:
-    radial-gradient(ellipse at 50% 18%, rgba(251,191,36,.24) 0%, transparent 46%),
-    radial-gradient(circle at 22% 28%, rgba(56,189,248,.22) 0%, transparent 48%),
-    radial-gradient(circle at 78% 35%, rgba(168,85,247,.25) 0%, transparent 52%),
-    radial-gradient(ellipse at 50% 85%, rgba(30,58,138,.65) 0%, transparent 65%),
-    linear-gradient(180deg, #050914 0%, #0b142c 38%, #162146 72%, #070b19 100%);
+    radial-gradient(circle at 50% 22%, rgba(251,191,36,.34) 0%, rgba(217,119,6,.14) 26%, transparent 55%),
+    radial-gradient(circle at 18% 18%, rgba(56,189,248,.28) 0%, transparent 48%),
+    radial-gradient(circle at 82% 22%, rgba(139,92,246,.28) 0%, transparent 50%),
+    radial-gradient(circle at 50% 85%, rgba(30,58,138,.65) 0%, transparent 65%),
+    linear-gradient(180deg, #070b19 0%, #0f172a 48%, #17203d 100%);
   color:#fff;min-height:100vh;padding:0 16px 60px;display:flex;flex-direction:column;align-items:center;overflow-x:hidden;
 }
 #ceu{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 
-/* MENU SUPERIOR FIXO */
 .navbar{
-  position:sticky;top:12px;z-index:50;width:100%;max-width:960px;
-  background:rgba(9,14,28,.82);backdrop-filter:blur(16px);
-  border:1px solid rgba(255,215,0,.38);border-radius:18px;
-  padding:10px 16px;margin:14px 0 26px;
-  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px;
-  box-shadow:0 10px 30px rgba(0,0,0,.48);
+  position:sticky;top:14px;z-index:50;width:100%;max-width:1040px;
+  background:rgba(15,23,42,.80);backdrop-filter:blur(16px);
+  border:1px solid rgba(255,215,0,.38);border-radius:16px;
+  padding:11px 20px;margin:14px 0 30px;
+  display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px;
+  box-shadow:0 12px 32px rgba(0,0,0,.45);
 }
-.brand{display:flex;align-items:center;gap:8px;cursor:pointer;text-decoration:none}
+.brand{display:flex;align-items:center;gap:10px;cursor:pointer;text-decoration:none}
 .brand-star{font-size:22px;color:#FFD700;text-shadow:0 0 14px #FFD700}
-.brand-name{font-weight:800;font-size:1.05rem;color:#FFD700;letter-spacing:.3px}
+.brand-name{font-weight:800;font-size:1.08rem;color:#f8fafc;letter-spacing:.3px}
 .nav-links{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .nav-btn{
-  background:transparent;border:1px solid transparent;color:#e2e8f0;
-  font-size:.86rem;font-weight:600;padding:8px 13px;border-radius:12px;cursor:pointer;transition:.2s;
+  background:transparent;border:1px solid transparent;color:#cbd5e1;
+  font-size:.86rem;font-weight:600;padding:8px 14px;border-radius:10px;cursor:pointer;transition:.2s;
 }
 .nav-btn:hover{background:rgba(255,215,0,.12);color:#FFD700}
-.nav-btn.ativo{background:rgba(255,215,0,.22);border-color:rgba(255,215,0,.65);color:#FFD700;font-weight:700}
+.nav-btn.ativo{background:rgba(255,215,0,.18);border-color:rgba(255,215,0,.55);color:#FFD700;font-weight:700}
 .btn-membro{
-  background:linear-gradient(135deg,#FFE44D,#FFD700,#F5B800);color:#140e00;
-  border:none;font-size:.82rem;font-weight:800;padding:8px 14px;border-radius:12px;cursor:pointer;transition:.2s;
+  background:linear-gradient(135deg,#FDE047,#EAB308);color:#140e00;
+  border:none;font-size:.84rem;font-weight:800;padding:9px 16px;border-radius:10px;cursor:pointer;transition:.2s;
 }
 .btn-membro:hover{transform:translateY(-1px);box-shadow:0 4px 14px rgba(255,215,0,.4)}
 
-.box{width:100%;max-width:860px;position:relative;z-index:2}
-header{text-align:center;margin-bottom:26px}
-.badge{display:inline-block;background:rgba(255,215,0,.16);border:1px solid rgba(255,215,0,.75);color:#FFD700;font-size:11px;font-weight:700;letter-spacing:2px;padding:5px 15px;border-radius:20px;margin-bottom:10px}
-h1{font-size:2.4rem;color:#FFD700;text-shadow:0 0 32px rgba(255,215,0,.85),0 2px 12px rgba(0,0,0,.6);margin-bottom:8px}
-header p{color:#f8fafc;font-size:1.02rem;line-height:1.5}
+.box{width:100%;max-width:980px;position:relative;z-index:2}
+header{text-align:center;margin-bottom:32px}
+.sub-topo{color:#fde047;font-size:.76rem;font-weight:700;letter-spacing:3px;text-transform:uppercase;margin-bottom:8px;opacity:.95}
+h1{font-size:2.7rem;color:#f8fafc;text-shadow:0 0 32px rgba(251,191,36,.8),0 2px 12px rgba(0,0,0,.6);margin-bottom:8px;font-weight:800}
+header p{color:#e2e8f0;font-size:1.05rem;line-height:1.5}
 
-.aba-conteudo{display:none;animation:fadeIn .28s ease}
+.aba-conteudo{display:none;animation:fadeIn .25s ease}
 .aba-conteudo.ativa{display:block}
 @keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-@media(max-width:580px){.grid{grid-template-columns:1fr}}
-.card{background:rgba(10,16,32,.66);backdrop-filter:blur(14px);border:1.5px solid rgba(255,215,0,.55);border-radius:18px;padding:22px;cursor:pointer;transition:.25s;box-shadow:0 8px 24px rgba(0,0,0,.35)}
-.card:hover{transform:translateY(-4px);background:rgba(20,30,58,.82);border-color:#FFD700;box-shadow:0 12px 32px rgba(255,215,0,.4)}
-.card h2{color:#FFD700;font-size:1.18rem;margin:10px 0 6px}
-.card p{color:#f1f5f9;font-size:.92rem;line-height:1.45}
-
-/* DESTAQUE TV RELUZ NA HOME */
-.destaque-tv{
-  margin-top:24px;background:linear-gradient(135deg,rgba(10,16,32,.86),rgba(24,22,64,.86));
-  backdrop-filter:blur(14px);border:1.5px solid rgba(255,215,0,.75);border-radius:20px;
-  padding:20px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
-  box-shadow:0 12px 30px rgba(0,0,0,.45);
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+@media(max-width:760px){.grid{grid-template-columns:1fr}}
+.card{
+  background:rgba(15,23,42,.64);backdrop-filter:blur(14px);
+  border:1px solid rgba(255,215,0,.45);border-radius:18px;padding:20px 22px;
+  cursor:pointer;transition:.25s;box-shadow:0 10px 28px rgba(0,0,0,.35);
+  display:flex;align-items:center;justify-content:space-between;gap:14px;
 }
-.destaque-tv-info{flex:1;min-width:240px}
-.destaque-tag{display:inline-block;background:#FFD700;color:#140e00;font-size:10px;font-weight:800;padding:3px 10px;border-radius:99px;letter-spacing:1px;margin-bottom:8px}
-.destaque-tv h3{color:#fff;font-size:1.3rem;margin-bottom:6px}
-.destaque-tv p{color:#cbd5e1;font-size:.88rem;line-height:1.4}
+.card:hover{transform:translateY(-3px);background:rgba(30,41,59,.80);border-color:#FFD700;box-shadow:0 14px 34px rgba(251,191,36,.32)}
+.card-esq{display:flex;align-items:center;gap:14px;flex:1}
+.card-ico{font-size:30px;min-width:46px;height:46px;border-radius:12px;background:rgba(255,215,0,.12);border:1px solid rgba(255,215,0,.35);display:flex;align-items:center;justify-content:center}
+.card h2{color:#f8fafc;font-size:1.08rem;margin-bottom:4px}
+.card p{color:#cbd5e1;font-size:.84rem;line-height:1.4}
+.card-cta{
+  background:linear-gradient(135deg,#FDE047,#EAB308);color:#140e00;
+  font-weight:800;font-size:.78rem;padding:9px 13px;border-radius:10px;white-space:nowrap;
+}
 
-/* SEÇÃO TV RELUZ - PLAYER + VITRINE NETFLIX */
-.tv-box{background:rgba(10,16,32,.82);backdrop-filter:blur(16px);border:1.5px solid rgba(255,215,0,.65);border-radius:22px;padding:22px;box-shadow:0 16px 40px rgba(0,0,0,.5)}
+.destaque-tv{
+  margin-top:24px;background:linear-gradient(135deg,rgba(15,23,42,.84),rgba(30,27,75,.84));
+  backdrop-filter:blur(16px);border:1.5px solid rgba(255,215,0,.68);border-radius:20px;
+  padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+  box-shadow:0 14px 34px rgba(0,0,0,.45);
+}
+.destaque-tv-info{flex:1;min-width:220px}
+.destaque-tag{display:inline-block;background:rgba(255,215,0,.18);border:1px solid #FFD700;color:#FFD700;font-size:10px;font-weight:800;padding:3px 10px;border-radius:99px;letter-spacing:1px;margin-bottom:8px}
+.destaque-tv h3{color:#fff;font-size:1.28rem;margin-bottom:4px}
+.destaque-tv p{color:#cbd5e1;font-size:.88rem;line-height:1.4}
+.destaque-thumb{position:relative;width:190px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid rgba(255,215,0,.5);cursor:pointer}
+.destaque-thumb img{width:100%;height:100%;object-fit:cover}
+.destaque-play{position:absolute;inset:0;background:rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;font-size:28px;color:#FFD700}
+
+.tv-box{background:rgba(15,23,42,.78);backdrop-filter:blur(16px);border:1.5px solid rgba(255,215,0,.6);border-radius:22px;padding:22px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
 .tv-topo{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid rgba(255,215,0,.2)}
 .ep-botoes{display:flex;gap:8px;flex-wrap:wrap}
 .ep-btn{padding:8px 14px;border-radius:10px;border:1px solid rgba(255,215,0,.45);background:rgba(255,255,255,.06);color:#f8fafc;font-weight:700;font-size:.83rem;cursor:pointer;transition:.2s}
@@ -79,33 +90,31 @@ header p{color:#f8fafc;font-size:1.02rem;line-height:1.5}
 .player-wrap{position:relative;width:100%;padding-bottom:56.25%;background:#000;border-radius:14px;overflow:hidden;border:1px solid rgba(255,215,0,.3)}
 .player-wrap iframe,#yt-player-tv{position:absolute;inset:0;width:100%;height:100%}
 
-/* TELA DE BLOQUEIO AO FIM DA PARTE 1 */
 .bloqueio-overlay{
-  display:none;position:absolute;inset:0;background:rgba(7,11,25,.95);backdrop-filter:blur(8px);
+  display:none;position:absolute;inset:0;background:rgba(10,15,28,.95);backdrop-filter:blur(8px);
   flex-direction:column;justify-content:center;align-items:center;text-align:center;padding:22px;z-index:10;
 }
 .bloqueio-overlay h3{color:#FFD700;font-size:1.35rem;margin-bottom:8px}
 .bloqueio-overlay p{color:#e2e8f0;font-size:.92rem;max-width:460px;line-height:1.45;margin-bottom:18px}
 
-/* VITRINE ESTILO NETFLIX */
 .vitrine-titulo{color:#FFD700;font-size:1.15rem;margin:28px 0 14px;display:flex;align-items:center;justify-content:space-between}
 .vitrine-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
 @media(max-width:680px){.vitrine-grid{grid-template-columns:1fr 1fr}}
 @media(max-width:440px){.vitrine-grid{grid-template-columns:1fr}}
 .serie-card{
-  background:rgba(10,16,32,.74);border:1.5px solid rgba(255,215,0,.32);border-radius:16px;
+  background:rgba(15,23,42,.68);border:1.5px solid rgba(255,215,0,.32);border-radius:16px;
   overflow:hidden;cursor:pointer;transition:.25s;display:flex;flex-direction:column;
 }
 .serie-card:hover,.serie-card.selecionada{transform:translateY(-4px);border-color:#FFD700;box-shadow:0 10px 24px rgba(255,215,0,.3)}
-.serie-capa{position:relative;width:100%;aspect-ratio:16/9;background:#090e1c;overflow:hidden}
+.serie-capa{position:relative;width:100%;aspect-ratio:16/9;background:#0f172a;overflow:hidden}
 .serie-capa img{width:100%;height:100%;object-fit:cover;transition:.3s}
 .serie-card:hover .serie-capa img{transform:scale(1.05)}
-.serie-selo{position:absolute;top:8px;left:8px;background:rgba(9,14,28,.88);border:1px solid #FFD700;color:#FFD700;font-size:10px;font-weight:800;padding:3px 8px;border-radius:8px}
+.serie-selo{position:absolute;top:8px;left:8px;background:rgba(15,23,42,.88);border:1px solid #FFD700;color:#FFD700;font-size:10px;font-weight:800;padding:3px 8px;border-radius:8px}
 .serie-body{padding:12px 14px;flex:1;display:flex;flex-direction:column;justify-content:space-between}
 .serie-body h4{color:#FFD700;font-size:.98rem;margin-bottom:4px}
 .serie-body p{color:#cbd5e1;font-size:.8rem;line-height:1.35}
 
-.secao{position:relative;background:rgba(10,16,32,.58);backdrop-filter:blur(12px);border:1px solid rgba(255,215,0,.32);border-radius:16px;padding:20px 22px;margin-bottom:22px}
+.secao{position:relative;background:rgba(15,23,42,.58);backdrop-filter:blur(12px);border:1px solid rgba(255,215,0,.35);border-radius:16px;padding:20px 22px;margin-bottom:22px}
 .secao h3{color:#fde047;font-size:1.08rem;margin-bottom:5px;font-weight:700}
 .secao-sub{color:#cbd5e1;font-size:.85rem;margin-bottom:12px;line-height:1.4}
 .lojas-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -115,12 +124,12 @@ header p{color:#f8fafc;font-size:1.02rem;line-height:1.5}
 .btn-uiclap{background:rgba(255,255,255,.08);border:1px solid rgba(255,215,0,.45);color:#fde047}
 .btn-loja:hover{transform:translateY(-1px);box-shadow:0 4px 12px rgba(255,215,0,.25)}
 
-.painel{background:rgba(10,16,32,.86);backdrop-filter:blur(16px);border:1.5px solid #FFD700;border-radius:20px;padding:26px;display:none}
+.painel{background:rgba(15,23,42,.85);backdrop-filter:blur(16px);border:1.5px solid #FFD700;border-radius:20px;padding:26px;display:none}
 .voltar{background:rgba(255,215,0,.2);border:1px solid #FFD700;color:#FFD700;cursor:pointer;font-size:.9rem;font-weight:700;padding:8px 16px;border-radius:20px;margin-bottom:18px}
 label{display:block;font-weight:600;margin:8px 0 4px;color:#e2e8f0;font-size:.82rem}
-select,textarea,input{width:100%;background:rgba(9,14,28,.82);border:1px solid rgba(255,215,0,.35);color:#fff;padding:9px 11px;border-radius:10px;font-size:.88rem}
+select,textarea,input{width:100%;background:rgba(15,23,42,.82);border:1px solid rgba(255,215,0,.35);color:#fff;padding:9px 11px;border-radius:10px;font-size:.88rem}
 textarea{min-height:58px;resize:vertical}
-.btn{width:100%;background:linear-gradient(135deg,#FFE44D,#FFD700,#F5B800);color:#140e00;font-weight:800;font-size:.98rem;border:none;padding:13px;border-radius:12px;cursor:pointer;margin-top:14px;transition:.2s}
+.btn{width:100%;background:linear-gradient(135deg,#FFE44D,#FFD700,#F5B800);color:#140e00;font-weight:800;font-size:.95rem;border:none;padding:13px;border-radius:12px;cursor:pointer;margin-top:14px;transition:.2s}
 .btn:hover{transform:translateY(-1px);box-shadow:0 6px 18px rgba(255,215,0,.35)}
 .secao .btn{padding:10px;font-size:.88rem;margin-top:10px;border-radius:10px}
 .spin{width:46px;height:46px;border:4px solid rgba(255,215,0,.25);border-top-color:#FFD700;border-radius:50%;animation:sp 1s linear infinite;margin:20px auto}
@@ -130,70 +139,83 @@ textarea{min-height:58px;resize:vertical}
 .livro img{width:95px;border-radius:8px}
 .kindle{display:inline-block;background:#FFD700;color:#140e00;font-weight:800;text-decoration:none;padding:10px 16px;border-radius:10px;margin-top:10px}
 .mural-lista{margin-top:14px;display:flex;flex-direction:column;gap:8px;max-height:240px;overflow-y:auto;padding-right:4px}
-.recado-item{background:rgba(20,30,58,.65);border-left:3px solid rgba(255,215,0,.7);border-radius:8px;padding:10px 12px}
+.recado-item{background:rgba(30,41,59,.55);border-left:3px solid rgba(255,215,0,.7);border-radius:8px;padding:10px 12px}
 .recado-topo{display:flex;justify-content:space-between;align-items:center;margin-bottom:3px;font-size:.76rem}
 .recado-autor{font-weight:700;color:#fde047}
 .recado-tag{background:rgba(255,215,0,.12);color:#fef08a;padding:1px 7px;border-radius:8px;font-size:.7rem}
 .recado-texto{color:#e2e8f0;font-size:.84rem;line-height:1.4}
 footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position:relative;z-index:2}
-@media print{body{background:#0b142c !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#ceu,.navbar,.voltar,.btn-pdf,#abas-wrapper,footer{display:none !important}#res{display:block !important;border:2px solid #FFD700;background:#090e1c !important}}
+@media print{body{background:#1e3a8a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#ceu,.navbar,.voltar,.btn-pdf,#abas-wrapper,footer{display:none !important}#res{display:block !important;border:2px solid #FFD700;background:#0f172a !important}}
 </style>
 </head>
 <body>
 <canvas id="ceu"></canvas>
 
-<!-- BARRA DE MENU SUPERIOR -->
 <nav class="navbar">
   <a class="brand" onclick="mudarAba('aba-inicio')">
     <span class="brand-star">✦</span>
     <span class="brand-name">Sinais do Invisível</span>
   </a>
   <div class="nav-links">
-    <button type="button" class="nav-btn ativo" id="nav-aba-inicio" onclick="mudarAba('aba-inicio')">✨ Início (Oráculos)</button>
-    <button type="button" class="nav-btn" id="nav-aba-tv" onclick="mudarAba('aba-tv')">📺 TV Reluz</button>
-    <button type="button" class="nav-btn" id="nav-aba-livros" onclick="mudarAba('aba-livros')">📚 Livros & Bônus</button>
-    <button type="button" class="nav-btn" id="nav-aba-mural" onclick="mudarAba('aba-mural')">🕊️ Mural & Contato</button>
+    <button type="button" class="nav-btn ativo" id="nav-aba-inicio" onclick="mudarAba('aba-inicio')">Início (Oráculos)</button>
+    <button type="button" class="nav-btn" id="nav-aba-tv" onclick="mudarAba('aba-tv')">TV Reluz</button>
+    <button type="button" class="nav-btn" id="nav-aba-livros" onclick="mudarAba('aba-livros')">Livros & Meditações</button>
+    <button type="button" class="nav-btn" id="nav-aba-mural" onclick="mudarAba('aba-mural')">Mural & Contato</button>
   </div>
   <button type="button" class="btn-membro" id="btn-area-membro" onclick="abrirModalCadastro()">Entrar / Cadastrar</button>
 </nav>
 
 <div class="box">
-  <header id="cabecalho-portal">
-    <span class="badge">PORTAL ESPIRITUALISTA • TV RELUZ</span>
-    <h1>Sinais do Invisível</h1>
-    <p>Silencie por um instante, siga sua intuição e escolha uma experiência abaixo.</p>
-  </header>
-
   <div id="abas-wrapper">
-    <!-- ABA 1: INÍCIO (4 ORÁCULOS + DESTAQUE TV RELUZ) -->
+    <header id="cabecalho-portal">
+      <div class="sub-topo">CONEXÃO • SABEDORIA • ESPIRITUALIDADE</div>
+      <h1>Sinais do Invisível</h1>
+      <p>Descubra as respostas que a vida reserva para você</p>
+    </header>
+
     <div id="aba-inicio" class="aba-conteudo ativa">
       <div class="grid">
-        <div class="card" onclick="tela('m1')"><div style="font-size:32px">🧭</div><h2>Diagnóstico Espiritual</h2><p>Responda 3 perguntas rápidas e descubra o momento atual da sua alma.</p></div>
-        <div class="card" onclick="tela('m2')"><div style="font-size:32px">✨</div><h2>Oráculo do Dia</h2><p>Receba um conselho direto do plano espiritual para iluminar suas escolhas hoje.</p></div>
-        <div class="card" onclick="tela('m3')"><div style="font-size:32px">🌙</div><h2>Sinais e Sonhos</h2><p>Conte um sonho, coincidência ou sinal que você viu e descubra seu significado.</p></div>
-        <div class="card" onclick="tela('m4')"><div style="font-size:32px">📖</div><h2>Jornada Interativa</h2><p>Viva uma pequena experiência de escolhas entre o mundo físico e o espiritual.</p></div>
+        <div class="card" onclick="tela('m1')">
+          <div class="card-esq"><div class="card-ico">🧭</div><div><h2>Diagnóstico Espiritual</h2><p>Avalie sua energia e encontre equilíbrio espiritual</p></div></div>
+          <span class="card-cta">Iniciar Avaliação →</span>
+        </div>
+        <div class="card" onclick="tela('m2')">
+          <div class="card-esq"><div class="card-ico">✨</div><div><h2>Oráculo Gratuito</h2><p>Consulte os sinais e receba orientação diária</p></div></div>
+          <span class="card-cta">Tirar uma Carta →</span>
+        </div>
+        <div class="card" onclick="tela('m3')">
+          <div class="card-esq"><div class="card-ico">🌙</div><div><h2>Interpretação de Sonhos</h2><p>Desvende os mistérios e mensagens do seu inconsciente</p></div></div>
+          <span class="card-cta">Interpretar Sonho →</span>
+        </div>
+        <div class="card" onclick="tela('m4')">
+          <div class="card-esq"><div class="card-ico">📖</div><div><h2>Jornada Espiritual</h2><p>Trilhe um caminho de evolução e autoconhecimento</p></div></div>
+          <span class="card-cta">Iniciar Jornada →</span>
+        </div>
       </div>
 
       <div class="destaque-tv">
         <div class="destaque-tv-info">
-          <span class="destaque-tag">📺 TV RELUZ • ESTREIA EXCLUSIVA</span>
+          <span class="destaque-tag">TV RELUZ • ESTREIA EXCLUSIVA</span>
           <h3>O Tesouro do Riacho — Parte 1</h3>
-          <p>Histórias que tocam a alma. Assista agora ao primeiro microdrama original da TV Reluz.</p>
+          <p>Assista ao novo microdrama de fé, família e mistério</p>
         </div>
-        <button type="button" class="btn" style="width:auto;margin:0;padding:12px 22px" onclick="mudarAba('aba-tv')">▶ Assistir na TV Reluz</button>
+        <div class="destaque-thumb" onclick="mudarAba('aba-tv')">
+          <img src="https://i.ytimg.com/vi/W7MTfM85XZE/hqdefault.jpg" alt="O Tesouro do Riacho">
+          <div class="destaque-play">▶</div>
+        </div>
+        <button type="button" class="btn" style="width:auto;margin:0;padding:12px 22px" onclick="mudarAba('aba-tv')">Assistir Agora</button>
       </div>
     </div>
 
-    <!-- ABA 2: TV RELUZ (PLAYER + CATÁLOGO ESTILO NETFLIX) -->
     <div id="aba-tv" class="aba-conteudo">
       <div class="tv-box">
         <div class="tv-topo">
           <div>
             <span class="destaque-tag" id="tv-serie-selo">TV RELUZ • EM EXIBIÇÃO</span>
-            <h2 style="color:#FFD700;font-size:1.45rem;margin-top:4px" id="tv-serie-titulo">O Tesouro do Riacho</h2>
-            <p style="color:#cbd5e1;font-size:.84rem" id="tv-ep-info">Parte 1 de 3 • Gratuito para todos os visitantes</p>
+            <h2 style="color:#FFD700;font-size:1.45rem;margin-bottom:2px" id="tv-serie-titulo">O Tesouro do Riacho</h2>
+            <p style="color:#cbd5e1;font-size:.86rem" id="tv-ep-info">Parte 1 de 3 • Gratuito para todos os visitantes</p>
           </div>
-          <div class="ep-botoes">
+          <div class="ep-botoes" id="tv-ep-botoes">
             <button type="button" class="ep-btn ativo" id="btn-ep-1" onclick="selecionarEpisodio(1)">▶ Parte 1 (Grátis)</button>
             <button type="button" class="ep-btn" id="btn-ep-2" onclick="selecionarEpisodio(2)">🔒 Parte 2</button>
             <button type="button" class="ep-btn" id="btn-ep-3" onclick="selecionarEpisodio(3)">🔒 Parte 3</button>
@@ -202,8 +224,8 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
 
         <div class="player-wrap">
           <div id="yt-player-tv"></div>
-          <div class="bloqueio-overlay" id="bloqueio-tv">
-            <span style="color:#FFD700;font-size:12px;font-weight:800;letter-spacing:1.5px;margin-bottom:6px">CONTINUA NA PARTE 2</span>
+          <div id="bloqueio-tv" class="bloqueio-overlay">
+            <span class="destaque-tag">CONTINUA NA PARTE 2</span>
             <h3>O que vai acontecer com Lucas no hospital?</h3>
             <p>Crie sua conta <strong>100% gratuita</strong> no portal <em>Sinais do Invisível</em> para desbloquear imediatamente a <strong>Parte 2</strong> e assistir a todos os microdramas da <strong>TV Reluz</strong>.</p>
             <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
@@ -215,13 +237,12 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
 
         <div class="vitrine-titulo">
           <span>🎬 Catálogo de Microdramas — TV Reluz</span>
-          <span style="font-size:.8rem;color:#cbd5e1;font-weight:400">Escolha uma história abaixo</span>
+          <span style="font-size:.78rem;color:#cbd5e1;font-weight:400">Escolha uma história abaixo</span>
         </div>
         <div class="vitrine-grid" id="vitrine-microdramas"></div>
       </div>
     </div>
 
-    <!-- ABA 3: LIVROS & BÔNUS -->
     <div id="aba-livros" class="aba-conteudo">
       <div class="secao">
         <h3>📚 Obras do Autor Edir Bertuccelli Novo</h3>
@@ -230,14 +251,13 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
           <a id="link-autor-amz" href="#" target="_blank" class="btn-loja btn-amz">📱 E-books na Amazon / Kindle</a>
           <a id="link-autor-uiclap" href="#" target="_blank" class="btn-loja btn-uiclap">📖 Livros Físicos na Uiclap</a>
         </div>
-        <div style="margin-top:14px;background:rgba(255,215,0,.1);border:1px dashed rgba(255,215,0,.55);border-radius:12px;padding:13px 15px">
+        <div style="margin-top:16px;background:rgba(255,215,0,.1);border:1px dashed rgba(255,215,0,.55);border-radius:12px;padding:14px">
           <p style="font-size:.88rem;line-height:1.45;color:#fde047"><span style="font-size:16px">🎁</span> <strong style="color:#ff5555">BÔNUS EXCLUSIVO:</strong> Garanta seu exemplar (e-book ou físico) e receba uma <strong>Meditação Guiada especial</strong> para acalmar o coração. Para ganhar, envie uma foto segurando o livro ou ao lado da tela clicando no botão abaixo:</p>
           <button type="button" class="btn" style="background:rgba(255,215,0,.22);color:#FFD700;border:1px solid #FFD700;margin-top:10px;padding:10px;font-size:.86rem" onclick="abrirBonus()">📸 Enviar Foto e Resgatar Meditação →</button>
         </div>
       </div>
     </div>
 
-    <!-- ABA 4: MURAL & CONTATO -->
     <div id="aba-mural" class="aba-conteudo">
       <div class="secao">
         <h3>🕊️ Mural dos Visitantes</h3>
@@ -268,7 +288,6 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
     </div>
   </div>
 
-  <!-- PAINÉIS INTERATIVOS DOS ORÁCULOS -->
   <div id="m1" class="painel">
     <button type="button" class="voltar" onclick="tela('inicio')">← Voltar</button>
     <h2 style="color:#FFD700">🧭 Diagnóstico Espiritual</h2>
@@ -322,17 +341,16 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
     </div>
     <button type="button" class="btn btn-pdf" style="background:rgba(255,215,0,.22);color:#FFD700;border:1.5px solid #FFD700;margin-top:16px" onclick="window.print()">📄 Salvar Mensagem em PDF</button>
   </div>
-
-  <footer>Obras de Edir Bertuccelli Novo • Portal Sinais do Invisível & TV Reluz</footer>
 </div>
 
-<!-- MODAL DE CADASTRO GRATUITO PARA DESBLOQUEAR A TV RELUZ -->
-<div id="modal-cadastro" style="display:none;position:fixed;inset:0;background:rgba(5,9,20,.88);backdrop-filter:blur(8px);z-index:100;align-items:center;justify-content:center;padding:16px">
-  <div style="background:#0f172a;border:2px solid #FFD700;border-radius:20px;max-width:420px;width:100%;padding:24px;position:relative;box-shadow:0 15px 40px rgba(0,0,0,.65)">
+<footer>Obras de Edir Bertuccelli Novo • Portal Sinais do Invisível & TV Reluz</footer>
+
+<div id="modal-cadastro" style="display:none;position:fixed;inset:0;background:rgba(10,15,30,.88);backdrop-filter:blur(8px);z-index:99;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#1e1b4b;border:2px solid #FFD700;border-radius:20px;max-width:420px;width:100%;padding:24px;position:relative;box-shadow:0 15px 40px rgba(0,0,0,.65)">
     <button type="button" onclick="fecharModalCadastro()" style="position:absolute;top:14px;right:14px;background:rgba(255,215,0,.2);border:1px solid #FFD700;color:#FFD700;border-radius:50%;width:30px;height:30px;cursor:pointer;font-weight:700">✕</button>
-    <span style="color:#FFD700;font-size:11px;font-weight:800;letter-spacing:1.5px">ACESSO GRATUITO • TV RELUZ</span>
-    <h3 style="color:#fff;font-size:1.25rem;margin:6px 0">Desbloqueie os Episódios Completos</h3>
-    <p style="color:#cbd5e1;font-size:.85rem;line-height:1.4;margin-bottom:14px">Cadastre-se gratuitamente para liberar as continuações dos microdramas da <strong>TV Reluz</strong> e receber novidades do portal:</p>
+    <span class="destaque-tag">ACESSO GRATUITO • TV RELUZ</span>
+    <h3 style="color:#FFD700;font-size:1.25rem;margin-bottom:6px">Desbloqueie os Episódios Completos</h3>
+    <p style="color:#e2e8f0;font-size:.86rem;line-height:1.45;margin-bottom:14px">Cadastre-se gratuitamente para liberar as continuações dos microdramas da <strong>TV Reluz</strong> e receber novidades do portal:</p>
     <form onsubmit="concluirCadastroMembro(event)">
       <label>Seu nome:</label>
       <input id="cad-nome" type="text" required placeholder="Digite seu nome...">
@@ -343,9 +361,8 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
   </div>
 </div>
 
-<!-- MODAL DE BÔNUS COM FOTO -->
-<div id="modal-bonus" style="display:none;position:fixed;inset:0;background:rgba(5,9,20,.88);backdrop-filter:blur(8px);z-index:99;align-items:center;justify-content:center;padding:16px">
-  <div style="background:#0f172a;border:2px solid #FFD700;border-radius:20px;max-width:440px;width:100%;padding:24px;position:relative;box-shadow:0 15px 40px rgba(0,0,0,.65)">
+<div id="modal-bonus" style="display:none;position:fixed;inset:0;background:rgba(10,15,30,.85);backdrop-filter:blur(8px);z-index:99;align-items:center;justify-content:center;padding:16px">
+  <div style="background:#1e1b4b;border:2px solid #FFD700;border-radius:20px;max-width:440px;width:100%;padding:24px;position:relative;box-shadow:0 15px 40px rgba(0,0,0,.6)">
     <button type="button" onclick="fecharBonus()" style="position:absolute;top:14px;right:14px;background:rgba(255,215,0,.2);border:1px solid #FFD700;color:#FFD700;border-radius:50%;width:30px;height:30px;cursor:pointer;font-weight:700">✕</button>
     <h3 style="color:#FFD700;font-size:1.2rem;margin-bottom:6px">🎁 Resgatar Meditação Guiada</h3>
     <p style="color:#e2e8f0;font-size:.85rem;line-height:1.4;margin-bottom:14px">Envie uma foto segurando o livro físico ou ao lado da tela com o e-book para receber a meditação <strong>"Vivos em Luz"</strong> no seu e-mail:</p>
@@ -390,20 +407,33 @@ var proto=f(104,116,116,112,115,58,47,47);
 document.getElementById('link-autor-amz').href=proto+f(119,119,119,46,97,109,97,122,111,110,46,99,111,109,46,98,114)+'/stores/Edir-Bertuccelli-Novo/author/B0B7TQCNP1';
 document.getElementById('link-autor-uiclap').href=proto+f(108,111,106,97,46,117,105,99,108,97,112,46,99,111,109)+'/pesquisa=EDIR%20BERTUCCELLI%20NOVO';
 
-/* CÉU ESTRELADO COM BRILHO DOURADO E NEBULOSA NOTURNA */
-var c=document.getElementById('ceu'),x=c.getContext('2d'),st=[],cadente=null;
+var c=document.getElementById('ceu'),x=c.getContext('2d'),st=[],raios=[];
 function rs(){c.width=innerWidth;c.height=innerHeight}onresize=rs;rs();
-for(var i=0;i<220;i++)st.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2.6+0.8,a:Math.random(),v:Math.random()*.018+.005,cor:i%3==0?'#FFD700':(i%5==0?'#BAE6FD':'#FFFFFF')});
+for(var i=0;i<240;i++)st.push({x:Math.random()*c.width,y:Math.random()*c.height,r:Math.random()*2.6+.8,a:Math.random(),v:Math.random()*.028+.008,cor:i%3==0?'#FFD700':(i%5==0?'#BAE6FD':'#FFFFFF')});
 (function loop(){
   x.clearRect(0,0,c.width,c.height);
-  for(var i=0;i<st.length;i++){var s=st[i];s.a+=s.v;if(s.a>1||s.a<.15)s.v=-s.v;x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fillStyle=s.cor;x.shadowBlur=10;x.shadowColor=s.cor;x.globalAlpha=Math.max(.15,Math.min(1,s.a));x.fill()}
+  for(var i=0;i<st.length;i++){
+    var s=st[i];s.a+=s.v;if(s.a>1||s.a<.15)s.v=-s.v;
+    x.beginPath();x.arc(s.x,s.y,s.r,0,6.28);x.fillStyle=s.cor;
+    x.shadowBlur=10;x.shadowColor=s.cor;x.globalAlpha=Math.max(.15,Math.min(1,s.a));x.fill();
+  }
   x.shadowBlur=0;
-  if(!cadente&&Math.random()<.012)cadente={x:Math.random()*c.width*.8,y:Math.random()*c.height*.35,vx:9,vy:4.5,vida:1};
-  if(cadente){x.beginPath();x.moveTo(cadente.x,cadente.y);x.lineTo(cadente.x-cadente.vx*5,cadente.y-cadente.vy*5);x.strokeStyle='rgba(255,245,180,'+cadente.vida+')';x.lineWidth=2.2;x.stroke();cadente.x+=cadente.vx;cadente.y+=cadente.vy;cadente.vida-=.025;if(cadente.vida<=0)cadente=null}
+  if(raios.length<2 && Math.random()<.03){
+    raios.push({x:Math.random()*c.width*.85,y:Math.random()*c.height*.45,vx:11,vy:5.2,vida:1,cor:Math.random()>.5?'255,225,130':'186,230,253'});
+  }
+  for(var j=raios.length-1;j>=0;j--){
+    var r=raios[j];
+    var grad=x.createLinearGradient(r.x,r.y,r.x-r.vx*9,r.y-r.vy*9);
+    grad.addColorStop(0,'rgba('+r.cor+','+r.vida+')');
+    grad.addColorStop(1,'rgba('+r.cor+',0)');
+    x.beginPath();x.moveTo(r.x,r.y);x.lineTo(r.x-r.vx*9,r.y-r.vy*9);
+    x.strokeStyle=grad;x.lineWidth=2.4;x.stroke();
+    r.x+=r.vx;r.y+=r.vy;r.vida-=.018;
+    if(r.vida<=0)raios.splice(j,1);
+  }
   requestAnimationFrame(loop);
 })();
 
-/* NAVEGAÇÃO POR ABAS DO MENU */
 function mudarAba(abaId){
   ['m1','m2','m3','m4','load','res'].forEach(function(k){document.getElementById(k).style.display='none'});
   document.getElementById('abas-wrapper').style.display='block';
@@ -424,14 +454,13 @@ function tela(id){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-/* CATÁLOGO DA TV RELUZ (ADICIONE NOVOS MICRODRAMAS AQUI NO FUTURO) */
 var CATALOGO_TV=[
   {
     id:'tesouro-riacho',
     titulo:'O Tesouro do Riacho',
     selo:'EM EXIBIÇÃO • 3 PARTES',
     sinopse:'Na fazenda do rigoroso Coronel Artur, o jovem Lucas desafia uma tempestade em busca de ouro para salvar sua família — sem imaginar o perigo nas pedras.',
-    capa:'https://i.ytimg.com/vi/W7MTfM85XZE/maxresdefault.jpg',
+    capa:'https://i.ytimg.com/vi/W7MTfM85XZE/hqdefault.jpg',
     episodios:['W7MTfM85XZE','','']
   },
   {
@@ -554,8 +583,6 @@ function concluirCadastroMembro(e){
   alert('✨ Bem-vindo(a), '+nome+'! Seu acesso gratuito aos episódios da TV Reluz foi liberado.');
 }
 
-/* ORÁCULO / API */
-var msgZap="";
 function enviar(m){
   var d={},n='';
   if(m=='m1'){n='Diagnóstico Espiritual';d={q1:document.getElementById('d1').value,q2:document.getElementById('d2').value,q3:document.getElementById('d3').value}}
@@ -577,7 +604,6 @@ function enviar(m){
   }).catch(function(){alert('Erro de conexão.');tela('inicio')});
 }
 
-/* MURAL, PLANILHA E CONTATO */
 function renderMural(lista){
   var box=document.getElementById('mural-lista');
   box.innerHTML=(lista||[]).map(function(item){
