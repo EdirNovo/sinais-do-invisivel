@@ -146,6 +146,36 @@ textarea{min-height:58px;resize:vertical}
 .recado-texto{color:#e2e8f0;font-size:.84rem;line-height:1.4}
 footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position:relative;z-index:5}
 @media print{body{background:#1e3a8a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#ceu,.navbar,.voltar,.btn-pdf,#abas-wrapper,footer{display:none !important}#res{display:block !important;border:2px solid #FFD700;background:#0f172a !important}}
+
+.tv-player-shell{width:100%;max-width:720px;margin:18px auto 0}
+.player-wrap{width:100%;padding-bottom:56.25%;margin:0 auto}
+.catalog-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:28px 0 12px}
+.catalog-head h3,.catalog-section-title h3{color:#fff;font-size:1.08rem;margin-top:5px}
+.catalog-search{width:min(100%,280px)}
+.catalog-tabs{display:flex;gap:8px;overflow-x:auto;padding:4px 2px 12px;scrollbar-width:thin}
+.catalog-tab{flex:0 0 auto;padding:9px 13px;border:1px solid rgba(255,215,0,.35);border-radius:999px;background:rgba(255,255,255,.06);color:#e2e8f0;font-weight:700;cursor:pointer}
+.catalog-tab.active{background:#FFD700;color:#140e00;border-color:#FFD700}
+.catalog-section-title{display:flex;justify-content:space-between;align-items:center;margin:6px 0 12px;color:#cbd5e1}
+.catalog-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:14px}
+.catalog-card{background:rgba(15,23,42,.82);border:1px solid rgba(255,215,0,.3);border-radius:14px;overflow:hidden;cursor:pointer;transition:.2s;min-width:0}
+.catalog-card:hover,.catalog-card.selected{transform:translateY(-3px);border-color:#FFD700;box-shadow:0 8px 22px rgba(255,215,0,.22)}
+.catalog-cover{aspect-ratio:16/9;background:#070b18;position:relative;overflow:hidden}
+.catalog-cover img{width:100%;height:100%;object-fit:cover;display:block}
+.catalog-cover .catalog-play{position:absolute;inset:0;display:grid;place-items:center;background:rgba(0,0,0,.15);font-size:30px;color:#FFD700;text-shadow:0 2px 8px #000}
+.catalog-card-body{padding:11px 12px}
+.catalog-card-title{color:#fff;font-size:.9rem;font-weight:800;line-height:1.3;margin-bottom:5px}
+.catalog-card-meta{color:#cbd5e1;font-size:.76rem;line-height:1.4}
+.catalog-badge{position:absolute;top:7px;left:7px;background:rgba(12,18,35,.92);color:#FFD700;border:1px solid rgba(255,215,0,.7);padding:3px 7px;border-radius:7px;font-size:.68rem;font-weight:800}
+.catalog-status{min-height:20px;margin-top:10px;color:#cbd5e1;font-size:.84rem}
+.admin-modal{display:none;position:fixed;inset:0;background:rgba(5,9,20,.88);z-index:120;align-items:center;justify-content:center;padding:16px;overflow:auto}
+.admin-dialog{width:min(100%,600px);max-height:92vh;overflow:auto;background:#111a32;border:1.5px solid #FFD700;border-radius:18px;padding:22px;box-shadow:0 18px 50px #000}
+.admin-dialog h2{color:#FFD700;margin-bottom:7px}
+.admin-note{color:#cbd5e1;font-size:.83rem;line-height:1.45;margin:0 0 12px}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.admin-checkbox{display:flex;align-items:center;gap:9px;margin-top:12px}.admin-checkbox input{width:auto;accent-color:#FFD700}
+.admin-close{float:right;background:transparent;border:1px solid rgba(255,215,0,.5);color:#FFD700;border-radius:8px;padding:5px 10px;cursor:pointer}
+@media(max-width:560px){.admin-grid{grid-template-columns:1fr}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-box{padding:15px}}
+
 </style>
 </head>
 <body>
@@ -161,6 +191,7 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
     <button type="button" class="nav-btn" id="nav-aba-tv" onclick="mudarAba('aba-tv')">TV Reluz</button>
     <button type="button" class="nav-btn" id="nav-aba-livros" onclick="mudarAba('aba-livros')">Livros & Meditações</button>
     <button type="button" class="nav-btn" id="nav-aba-mural" onclick="mudarAba('aba-mural')">Mural & Contato</button>
+    <button type="button" class="nav-btn" onclick="abrirAdmin()">⚙️ Admin</button>
   </div>
   <button type="button" class="btn-membro" id="btn-area-membro" onclick="abrirModalCadastro()">Entrar / Cadastrar</button>
 </nav>
@@ -226,35 +257,34 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
       <div class="tv-box">
         <div class="tv-topo">
           <div>
-            <span class="destaque-tag" id="tv-serie-selo">TV RELUZ • EM EXIBIÇÃO</span>
-            <h2 style="color:#FFD700;font-size:1.45rem;margin-bottom:2px" id="tv-serie-titulo">O Tesouro do Riacho</h2>
-            <p style="color:#cbd5e1;font-size:.86rem" id="tv-ep-info">Parte 1 de 3 • Gratuito para todos os visitantes</p>
+            <span class="destaque-tag" id="tv-serie-selo">TV RELUZ • CATÁLOGO</span>
+            <h2 style="color:#FFD700;font-size:1.45rem;margin-bottom:2px" id="tv-serie-titulo">Escolha um título para assistir</h2>
+            <p style="color:#cbd5e1;font-size:.86rem" id="tv-ep-info">Filmes, trailers, animações e documentários</p>
           </div>
-          <div class="ep-botoes" id="tv-ep-botoes">
-            <button type="button" class="ep-btn ativo" id="btn-ep-1" onclick="selecionarEpisodio(1)">▶ Parte 1 (Grátis)</button>
-            <button type="button" class="ep-btn" id="btn-ep-2" onclick="selecionarEpisodio(2)">🔒 Parte 2</button>
-            <button type="button" class="ep-btn" id="btn-ep-3" onclick="selecionarEpisodio(3)">🔒 Parte 3</button>
-          </div>
+          <div class="ep-botoes" id="tv-ep-botoes" style="display:none"></div>
         </div>
-
-        <div class="player-wrap">
-          <div id="yt-player-tv"></div>
-          <div id="bloqueio-tv" class="bloqueio-overlay">
-            <span class="destaque-tag">CONTINUA NA PARTE 2</span>
-            <h3>O que vai acontecer com Lucas no hospital?</h3>
-            <p>Crie sua conta <strong>100% gratuita</strong> no portal <em>Sinais do Invisível</em> para desbloquear imediatamente a <strong>Parte 2</strong> e assistir a todos os microdramas da <strong>TV Reluz</strong>.</p>
-            <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
-              <button type="button" class="btn" style="width:auto;margin:0;padding:12px 22px" onclick="abrirModalCadastro()">✨ Criar Conta Gratuita Agora</button>
-              <button type="button" class="ep-btn" onclick="reverParte1()">↺ Rever Parte 1</button>
+        <div class="tv-player-shell">
+          <div class="player-wrap">
+            <div id="yt-player-tv"></div>
+            <div id="bloqueio-tv" class="bloqueio-overlay">
+              <span class="destaque-tag">CONTINUAÇÃO DO MICRODRAMA</span>
+              <h3>Esta parte é liberada com cadastro gratuito</h3>
+              <p>Cadastre-se para assistir à Parte 2 em diante dos microdramas da TV Reluz.</p>
+              <div style="display:flex;gap:10px;flex-wrap:wrap;justify-content:center">
+                <button type="button" class="btn" style="width:auto;margin:0;padding:12px 22px" onclick="abrirModalCadastro()">✨ Fazer cadastro gratuito</button>
+                <button type="button" class="ep-btn" onclick="reverParte1()">↺ Voltar à Parte 1</button>
+              </div>
             </div>
           </div>
         </div>
-
-        <div class="vitrine-titulo">
-          <span>🎬 Catálogo de Microdramas — TV Reluz</span>
-          <span style="font-size:.78rem;color:#cbd5e1;font-weight:400">Escolha uma história abaixo</span>
+        <div class="catalog-head">
+          <div><span class="destaque-tag">TV RELUZ • CATÁLOGO</span><h3>Escolha uma categoria</h3></div>
+          <input id="catalog-search" class="catalog-search" type="search" placeholder="Buscar um título..." aria-label="Buscar no catálogo" oninput="renderCatalogo()">
         </div>
-        <div class="vitrine-grid" id="vitrine-microdramas"></div>
+        <div id="catalog-tabs" class="catalog-tabs" role="tablist" aria-label="Categorias do catálogo"></div>
+        <div class="catalog-section-title"><h3 id="catalog-category-title">Carregando catálogo…</h3><span id="catalog-count"></span></div>
+        <div id="catalog-grid" class="catalog-grid"></div>
+        <p id="catalog-status" class="catalog-status" aria-live="polite"></p>
       </div>
     </div>
 
@@ -359,6 +389,32 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
 </div>
 
 <footer>Obras de Edir Bertuccelli Novo • Portal Sinais do Invisível & TV Reluz</footer>
+
+<div id="modal-admin" class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
+  <div class="admin-dialog">
+    <button type="button" class="admin-close" onclick="fecharAdmin()">Fechar</button>
+    <h2 id="admin-title">⚙️ Painel administrativo</h2>
+    <p class="admin-note">Todos os títulos são cadastrados neste mesmo formulário com link do YouTube. Série, número da parte e exigência de cadastro são campos opcionais. Uma categoria nova digitada aqui vira uma nova aba do catálogo.</p>
+    <form id="form-admin" onsubmit="salvarTituloAdmin(event)">
+      <label>Senha administrativa</label><input id="admin-password" type="password" autocomplete="current-password" required>
+      <div class="admin-grid">
+        <div><label>Categoria</label><input id="admin-category" list="admin-category-options" required maxlength="80" placeholder="Escolha ou digite uma categoria"><datalist id="admin-category-options"></datalist></div>
+        <div><label>Número da parte (opcional)</label><input id="admin-part" type="number" min="1" max="99" placeholder="Ex.: 1"></div>
+      </div>
+      <label>Título ou nome da série</label><input id="admin-title-input" required maxlength="160" placeholder="Nome do filme ou da série">
+      <label>Link do YouTube</label><input id="admin-url" type="url" required placeholder="https://www.youtube.com/watch?v=...">
+      <div class="admin-grid">
+        <div><label>Subcategoria (opcional)</label><input id="admin-subtitle" maxlength="120"></div>
+        <div><label>Duração (opcional)</label><input id="admin-duration" maxlength="30" placeholder="Ex.: 45 min"></div>
+      </div>
+      <label>Série ou coleção (opcional; use o mesmo nome para agrupar partes)</label><input id="admin-series" maxlength="160" placeholder="Ex.: O Tesouro do Riacho">
+      <label>Sinopse (opcional)</label><textarea id="admin-synopsis" maxlength="700" placeholder="Breve descrição"></textarea>
+      <label class="admin-checkbox"><input id="admin-requires-signup" type="checkbox"> Exigir cadastro gratuito para assistir a este título</label>
+      <button type="submit" class="btn" id="admin-save">Salvar título no catálogo</button>
+      <p id="admin-status" class="catalog-status" aria-live="polite"></p>
+    </form>
+  </div>
+</div>
 
 <div id="modal-cadastro" style="display:none;position:fixed;inset:0;background:rgba(10,15,30,.88);backdrop-filter:blur(8px);z-index:99;align-items:center;justify-content:center;padding:16px">
   <div style="background:#1e1b4b;border:2px solid #FFD700;border-radius:20px;max-width:420px;width:100%;padding:24px;position:relative;box-shadow:0 15px 40px rgba(0,0,0,.65)">
@@ -512,118 +568,111 @@ function tela(id){
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
-var CATALOGO_TV=[
-  {
-    id:'tesouro-riacho',
-    titulo:'O Tesouro do Riacho',
-    selo:'EM EXIBIÇÃO • 3 PARTES',
-    sinopse:'Na fazenda do rigoroso Coronel Artur, o jovem Lucas desafia uma tempestade em busca de ouro para salvar sua família — sem imaginar o perigo nas pedras.',
-    capa:'https://i.ytimg.com/vi/W7MTfM85XZE/maxresdefault.jpg',
-    episodios:['W7MTfM85XZE','','']
-  },
-  {
-    id:'ala-77',
-    titulo:'ALA 77 — O Último Suspiro?',
-    selo:'EM BREVE • NOVO DRAMA',
-    sinopse:'Baseado na obra do autor: entre a vida e o plano espiritual, um paciente descobre que o amor nunca morre.',
-    capa:'https://images.unsplash.com/photo-1519494026892-80bbd2d6fd0d?auto=format&fit=crop&w=800&q=80',
-    episodios:[]
-  },
-  {
-    id:'avo-especial',
-    titulo:'Um Avô Muito Especial',
-    selo:'EM BREVE • FAMÍLIA & FÉ',
-    sinopse:'Os laços invisíveis entre um neto e seu avô que continuam guiando cada passo mesmo após a partida.',
-    capa:'https://images.unsplash.com/photo-1516589178581-6cd7833ae3b2?auto=format&fit=crop&w=800&q=80',
-    episodios:[]
-  }
-];
-
-var serieAtual=CATALOGO_TV[0];
-var parteAtual=1;
+var CATALOGO=[];
+var CATEGORIAS=[];
+var categoriaAtual='';
+var grupoAtual=null;
+var episodioSolicitado=1;
 var ytPlayer=null;
-
-function renderVitrine(){
-  var grid=document.getElementById('vitrine-microdramas');
-  if(!grid)return;
-  grid.innerHTML=CATALOGO_TV.map(function(s,idx){
-    var sel=(s.id===serieAtual.id)?' selecionada':'';
-    return '<div class="serie-card'+sel+'" onclick="escolherSerie('+idx+')">'+
-      '<div class="serie-capa"><img src="'+s.capa+'" alt="'+s.titulo+'"><span class="serie-selo">'+s.selo+'</span></div>'+
-      '<div class="serie-body"><h4>'+s.titulo+'</h4><p>'+s.sinopse+'</p></div>'+
-    '</div>';
+var videoPendente='W7MTfM85XZE';
+var tituloAssistindo=null;
+var ROTULOS_CATEGORIAS={'Book Trailers do Autor':'Trailers de Livros','Filmes Espíritas':'Filmes','Histórias Narradas (IA)':'Animações e Histórias'};
+function esc(v){return String(v||'').replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
+function youtubeId(url){try{var u=new URL(url);if(!['youtube.com','www.youtube.com','m.youtube.com','youtu.be'].includes(u.hostname.toLowerCase()))return '';if(u.hostname.toLowerCase()==='youtu.be')return u.pathname.split('/').filter(Boolean)[0]||'';var seg=u.pathname.split('/').filter(Boolean);if(seg[0]==='watch')return u.searchParams.get('v')||'';if(['embed','shorts','live'].includes(seg[0]))return seg[1]||'';return ''}catch(e){return ''}}
+function preencherCategoriasAdmin(){
+  var list=document.getElementById('admin-category-options');
+  if(list)list.innerHTML=CATEGORIAS.map(function(c){return '<option value="'+esc(c)+'"></option>'}).join('');
+}
+function gruposCatalogo(lista){
+  var out=[],lookup={};
+  (lista||[]).forEach(function(item){
+    var series=String(item.series||'').trim();
+    if(series){
+      var key=item.category+'::'+series;
+      if(!lookup[key]){lookup[key]={key:key,title:series,category:item.category,episodes:[],synopsis:item.synopsis||''};out.push(lookup[key])}
+      lookup[key].episodes.push(item);
+      if(!lookup[key].synopsis&&item.synopsis)lookup[key].synopsis=item.synopsis;
+    }else out.push({key:item.category+'::'+item.title+'::'+item.url,title:item.title,category:item.category,episodes:[item],synopsis:item.synopsis||item.subtitle||''});
+  });
+  out.forEach(function(g){g.episodes.sort(function(a,b){return (Number(a.part)||1)-(Number(b.part)||1)})});
+  return out;
+}
+function carregarCatalogo(){
+  fetch('/catalogo.json?v='+Date.now()).then(function(r){if(!r.ok)throw new Error('Não foi possível carregar o catálogo');return r.json()}).then(function(d){
+    CATALOGO=Array.isArray(d)?d:[];
+    CATEGORIAS=Array.from(new Set(CATALOGO.map(function(x){return String(x.category||'').trim()}).filter(Boolean)));
+    categoriaAtual=CATEGORIAS[0]||'';
+    preencherCategoriasAdmin();renderCatalogo();
+    var first=gruposCatalogo(CATALOGO.filter(function(x){return x.category===categoriaAtual}))[0];
+    if(first)selecionarGrupo(first,false);
+  }).catch(function(){document.getElementById('catalog-status').innerText='Não foi possível carregar o catálogo. Atualize a página ou tente novamente.'});
+}
+function renderCatalogo(){
+  var tabs=document.getElementById('catalog-tabs'),grid=document.getElementById('catalog-grid');
+  if(!tabs||!grid)return;
+  tabs.innerHTML=CATEGORIAS.map(function(c){return '<button type="button" role="tab" aria-selected="'+(c===categoriaAtual)+'" class="catalog-tab '+(c===categoriaAtual?'active':'')+'" data-category="'+esc(c)+'">'+esc(ROTULOS_CATEGORIAS[c]||c)+'</button>'}).join('');
+  tabs.querySelectorAll('.catalog-tab').forEach(function(button){button.addEventListener('click',function(){mudarCategoria(button.dataset.category)})});
+  var busca=(document.getElementById('catalog-search').value||'').trim().toLocaleLowerCase('pt-BR');
+  var itens=gruposCatalogo(CATALOGO.filter(function(x){return x.category===categoriaAtual}));
+  if(busca)itens=itens.filter(function(g){return (g.title+' '+g.synopsis+' '+g.episodes.map(function(e){return e.title+' '+e.subtitle}).join(' ')).toLocaleLowerCase('pt-BR').includes(busca)});
+  document.getElementById('catalog-category-title').innerText=ROTULOS_CATEGORIAS[categoriaAtual]||categoriaAtual;
+  document.getElementById('catalog-count').innerText=itens.length+' título(s)';
+  grid.innerHTML=itens.map(function(g,i){
+    var item=g.episodes[0],id=youtubeId(item.url),cover=item.cover||(id?'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg':'');
+    var badge=g.episodes.length>1?g.episodes.length+' partes':(item.rating||'YouTube');
+    return '<article class="catalog-card '+(grupoAtual&&grupoAtual.key===g.key?'selected':'')+'" tabindex="0" role="button" aria-label="Assistir '+esc(g.title)+'" onclick="selecionarGrupoPorIndice('+i+')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();selecionarGrupoPorIndice('+i+')}"><div class="catalog-cover">'+(cover?'<img loading="lazy" src="'+esc(cover)+'" alt="Capa de '+esc(g.title)+'">':'')+'<span class="catalog-badge">'+esc(badge)+'</span><span class="catalog-play">▶</span></div><div class="catalog-card-body"><div class="catalog-card-title">'+esc(g.title)+'</div><div class="catalog-card-meta">'+esc(g.synopsis||item.subtitle||item.duration||'Assista pelo YouTube')+'</div></div></article>';
   }).join('');
+  if(!itens.length)grid.innerHTML='<p style="color:#cbd5e1">Nenhum título encontrado nesta categoria.</p>';
+  window.catalogGroupsShown=itens;
 }
-renderVitrine();
-
-function escolherSerie(idx){
-  var s=CATALOGO_TV[idx];
-  if(!s.episodios||!s.episodios.length||!s.episodios[0]){
-    alert('✨ "'+s.titulo+'" estreia em breve na TV Reluz! Cadastre-se gratuitamente para ser avisado no lançamento.');
-    return;
-  }
-  serieAtual=s;
-  renderVitrine();
-  document.getElementById('tv-serie-titulo').innerText=s.titulo;
-  document.getElementById('tv-serie-selo').innerText=s.selo;
-  selecionarEpisodio(1);
-}
-
-function usuarioLogado(){
-  return Boolean(localStorage.getItem('membro_sinais_email'));
+function mudarCategoria(c){categoriaAtual=c;renderCatalogo()}
+function selecionarGrupoPorIndice(i){var g=(window.catalogGroupsShown||[])[i];if(g)selecionarGrupo(g,true)}
+function selecionarGrupo(g,play){
+  grupoAtual=g;renderCatalogo();
+  document.getElementById('tv-serie-titulo').innerText=g.title;
+  document.getElementById('tv-serie-selo').innerText=ROTULOS_CATEGORIAS[g.category]||g.category;
+  var controls=document.getElementById('tv-ep-botoes');
+  var hasParts=g.episodes.length>1||g.episodes.some(function(ep){return Number(ep.part)>0});
+  controls.style.display=hasParts?'flex':'none';
+  if(hasParts)controls.innerHTML=g.episodes.map(function(ep,i){var label=ep.part?'Parte '+ep.part:ep.title;return '<button type="button" class="ep-btn" id="btn-ep-'+i+'" onclick="selecionarEpisodio('+i+')">'+(ep.requiresSignup?'🔒 ':'▶ ')+esc(label)+(ep.requiresSignup?'':' (Grátis)')+'</button>'}).join('');
+  selecionarEpisodio(0,play);
 }
 
-function atualizarStatusMembro(){
-  var nome=localStorage.getItem('membro_sinais_nome');
-  var btn=document.getElementById('btn-area-membro');
-  if(nome&&btn){
-    btn.innerText='✦ Olá, '+nome.split(' ')[0];
-    document.getElementById('btn-ep-2').innerText='▶ Parte 2';
-    document.getElementById('btn-ep-3').innerText='▶ Parte 3';
-  }
-}
+function usuarioLogado(){return Boolean(localStorage.getItem('membro_sinais_email'))}
+function atualizarStatusMembro(){var nome=localStorage.getItem('membro_sinais_nome');var btn=document.getElementById('btn-area-membro');if(nome&&btn)btn.innerText='✦ Olá, '+nome.split(' ')[0]}
 atualizarStatusMembro();
-
-function onYouTubeIframeAPIReady(){
-  ytPlayer=new YT.Player('yt-player-tv',{
-    videoId:serieAtual.episodios[0],
-        playerVars:{rel:0,modestbranding:1,playsinline:1,cc_load_policy:0,hl:'en'},
-    events:{
-      onReady:function(e){try{e.target.unloadModule('captions');e.target.unloadModule('cc');}catch(err){}},
-      onStateChange:function(e){
-        if(e.data===YT.PlayerState.PLAYING){try{e.target.unloadModule('captions');e.target.unloadModule('cc');}catch(err){}}
-        if(e.data===YT.PlayerState.ENDED && parteAtual===1 && !usuarioLogado()){
-          document.getElementById('bloqueio-tv').style.display='flex';
-        }
-      }
-    }
-  });
-}
-
-function selecionarEpisodio(num){
+function onYouTubeIframeAPIReady(){ytPlayer=new YT.Player('yt-player-tv',{videoId:videoPendente,playerVars:{rel:0,modestbranding:1,playsinline:1,cc_load_policy:0,hl:'pt-BR'},events:{onReady:function(e){try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch(err){}if(videoPendente)e.target.cueVideoById(videoPendente)},onStateChange:function(e){if(e.data===YT.PlayerState.PLAYING){try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch(err){}}}}})}
+function selecionarEpisodio(index,play){
+  if(!grupoAtual)return;
+  episodioSolicitado=index;
+  var ep=grupoAtual.episodes[index];if(!ep)return;
+  if(ep.requiresSignup&&!usuarioLogado()){document.getElementById('bloqueio-tv').style.display='flex';return}
   document.getElementById('bloqueio-tv').style.display='none';
-  if(num>1 && !usuarioLogado()){
-    document.getElementById('bloqueio-tv').style.display='flex';
-    return;
-  }
-  var vid=serieAtual.episodios[num-1];
-  if(!vid){
-    alert('🎬 A Parte '+num+' de "'+serieAtual.titulo+'" está em fase final de produção e estreia em breve na TV Reluz!');
-    return;
-  }
-  parteAtual=num;
-  [1,2,3].forEach(function(n){
-    var b=document.getElementById('btn-ep-'+n);
-    if(b)b.classList.toggle('ativo',n===num);
-  });
-  document.getElementById('tv-ep-info').innerText='Parte '+num+' de 3 • '+(num===1?'Gratuito para todos':'Exclusivo para membros cadastrados');
-  if(ytPlayer&&ytPlayer.loadVideoById)ytPlayer.loadVideoById(vid);
+  document.querySelectorAll('#tv-ep-botoes .ep-btn').forEach(function(b){b.classList.remove('ativo')});
+  var active=document.getElementById('btn-ep-'+index);if(active)active.classList.add('ativo');
+  var total=grupoAtual.episodes.length;
+  document.getElementById('tv-ep-info').innerText=ep.part?'Parte '+ep.part+(total>1?' de '+total:'')+' • '+(ep.requiresSignup?'Acesso após cadastro gratuito':'Grátis para todos'):[ep.duration,ep.language,ep.rating].filter(Boolean).join(' • ')||'Reprodução pelo YouTube';
+  videoPendente=youtubeId(ep.url);
+  if(ytPlayer&&videoPendente){if(play===false)ytPlayer.cueVideoById(videoPendente);else ytPlayer.loadVideoById(videoPendente)}
+}
+function reverParte1(){document.getElementById('bloqueio-tv').style.display='none';if(grupoAtual)selecionarEpisodio(0,true)}
+function abrirAdmin(){document.getElementById('modal-admin').style.display='flex';document.getElementById('admin-status').innerText='';document.getElementById('admin-password').focus()}
+function fecharAdmin(){document.getElementById('modal-admin').style.display='none'}
+function salvarTituloAdmin(e){
+  e.preventDefault();
+  var status=document.getElementById('admin-status'),btn=document.getElementById('admin-save');
+  var item={category:document.getElementById('admin-category').value.trim(),title:document.getElementById('admin-title-input').value.trim(),url:document.getElementById('admin-url').value.trim(),subtitle:document.getElementById('admin-subtitle').value.trim(),duration:document.getElementById('admin-duration').value.trim(),synopsis:document.getElementById('admin-synopsis').value.trim(),part:document.getElementById('admin-part').value?Number(document.getElementById('admin-part').value):null,series:document.getElementById('admin-series').value.trim(),requiresSignup:document.getElementById('admin-requires-signup').checked};
+  if(!item.category)return status.innerText='Informe ou escolha uma categoria.';
+  if(!youtubeId(item.url))return status.innerText='Informe um link válido do YouTube.';
+  btn.disabled=true;btn.innerText='Salvando…';status.innerText='';
+  fetch('/api/catalogo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('admin-password').value,item:item})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Não foi possível salvar');return d})})
+    .then(function(){status.innerText='Título salvo no GitHub. Ele aparecerá no catálogo após a publicação automática do Vercel.';document.getElementById('form-admin').reset();preencherCategoriasAdmin()})
+    .catch(function(err){status.innerText=err.message||'Erro ao salvar. Confira a senha e as configurações do Vercel.'})
+    .finally(function(){btn.disabled=false;btn.innerText='Salvar título no catálogo'});
 }
 
-function reverParte1(){
-  document.getElementById('bloqueio-tv').style.display='none';
-  if(ytPlayer&&ytPlayer.seekTo){ytPlayer.seekTo(0);ytPlayer.playVideo();}
-}
+carregarCatalogo();
 
 function abrirModalCadastro(){document.getElementById('modal-cadastro').style.display='flex'}
 function fecharModalCadastro(){document.getElementById('modal-cadastro').style.display='none'}
@@ -636,18 +685,8 @@ function concluirCadastroMembro(e){
   salvarContatoPlanilha(nome,email,'Cadastro TV Reluz','Liberou acesso aos episódios');
   fecharModalCadastro();
   atualizarStatusMembro();
-  
-  var blk=document.getElementById('bloqueio-tv');
-  if(!serieAtual.episodios[1]){
-    blk.innerHTML='<span class="destaque-tag">✨ ACESSO LIBERADO • TV RELUZ</span>'+
-      '<h3>Obrigado por se cadastrar, '+nome.split(' ')[0]+'!</h3>'+
-      '<p>A <strong>Parte 2</strong> de <em>'+serieAtual.titulo+'</em> está em fase final de produção e será disponibilizada <strong>em breve</strong> aqui na TV Reluz. Você receberá o aviso exclusivo no seu e-mail!</p>'+
-      '<button type="button" class="btn" style="width:auto;margin:0;padding:12px 22px" onclick="reverParte1()">↺ Assistir Parte 1 Novamente</button>';
-    blk.style.display='flex';
-  }else{
-    blk.style.display='none';
-    selecionarEpisodio(2);
-  }
+  document.getElementById('bloqueio-tv').style.display='none';
+  if(grupoAtual)selecionarEpisodio(episodioSolicitado,true);
 }
 
 function enviar(m){
