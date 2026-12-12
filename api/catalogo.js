@@ -55,50 +55,77 @@ export default async function handler(req, res) {
     return resposta(res, 401, { error: 'Senha administrativa incorreta.' });
   }
 
-  const item = body.item || {};
-  const category = String(item.category || '').trim();
-  const title = String(item.title || '').trim();
-  const url = String(item.url || '').trim();
-  const videoId = extrairIdYouTube(url);
-  if (!category || category.length > 80) return resposta(res, 400, { error: 'Informe uma categoria de até 80 caracteres.' });
-  if (!title || title.length > 160) return resposta(res, 400, { error: 'Informe um título de até 160 caracteres.' });
-  if (!videoId) return resposta(res, 400, { error: 'Use um link válido do YouTube.' });
-  const part = item.part === null || item.part === '' || item.part === undefined ? null : Number(item.part);
-  if (part !== null && (!Number.isInteger(part) || part < 1 || part > 99)) return resposta(res, 400, { error: 'O número da parte deve ser de 1 a 99.' });
-
-  const novo = {
-    category,
-    title,
-    subtitle: String(item.subtitle || '').trim().slice(0, 120),
-    synopsis: String(item.synopsis || '').trim().slice(0, 700),
-    duration: String(item.duration || '').trim().slice(0, 30),
-    language: '',
-    rating: '',
-    source: 'YouTube',
-    url,
-    embed: 'https://www.youtube.com/embed/' + videoId + '?rel=0',
-    cover: '',
-    status: 'Pronto',
-    part,
-    series: String(item.series || '').trim().slice(0, 160),
-    requiresSignup: Boolean(item.requiresSignup)
-  };
-
+  const action = String(body.action || 'add');
+  if (!['add', 'update', 'delete'].includes(action)) return resposta(res, 400, { error: 'Ação inválida.' });
+  const oldKey = body.oldKey || {};
+  if (action !== 'add' && (!oldKey.category || !oldKey.title || !oldKey.url)) {
+    return resposta(res, 400, { error: 'Não foi possível identificar o título selecionado.' });
+  }
   try {
     const apiPath = '/repos/' + OWNER + '/' + REPO + '/contents/' + FILE_PATH;
     const current = await githubRequest(apiPath + '?ref=' + BRANCH, githubToken);
     const decoded = Buffer.from(current.content.replace(/\n/g, ''), 'base64').toString('utf8');
     const catalog = JSON.parse(decoded);
     if (!Array.isArray(catalog)) throw new Error('O arquivo de catálogo está em formato inválido.');
-    const duplicate = catalog.some((entry) => entry.category === category && entry.url === url);
-    if (duplicate) return resposta(res, 409, { error: 'Esse link já está cadastrado nesta categoria.' });
-    catalog.push(novo);
+
+    const selectedIndex = action === 'add' ? -1 : catalog.findIndex((entry) =>
+      entry.category === oldKey.category && entry.title === oldKey.title && entry.url === oldKey.url
+    );
+    if (action !== 'add' && selectedIndex < 0) return resposta(res, 404, { error: 'Esse título não foi encontrado no catálogo atualizado.' });
+
+    if (action === 'delete') {
+      catalog.splice(selectedIndex, 1);
+    } else {
+      const item = body.item || {};
+      const category = String(item.category || '').trim();
+      const title = String(item.title || '').trim();
+      const url = String(item.url || '').trim();
+      const videoId = extrairIdYouTube(url);
+      if (!category || category.length > 80) return resposta(res, 400, { error: 'Informe uma categoria de até 80 caracteres.' });
+      if (!title || title.length > 160) return resposta(res, 400, { error: 'Informe um título de até 160 caracteres.' });
+      if (!videoId) return resposta(res, 400, { error: 'Use um link válido do YouTube.' });
+      const part = item.part === null || item.part === '' || item.part === undefined ? null : Number(item.part);
+      if (part !== null && (!Number.isInteger(part) || part < 1 || part > 99)) return resposta(res, 400, { error: 'O número da parte deve ser de 1 a 99.' });
+      const duplicate = catalog.some((entry, index) => index !== selectedIndex && entry.category === category && entry.url === url);
+      if (duplicate) return resposta(res, 409, { error: 'Esse link já está cadastrado nesta categoria.' });
+      const novo = {
+        category,
+        title,
+        subtitle: String(item.subtitle || '').trim().slice(0, 120),
+        synopsis: String(item.synopsis || '').trim().slice(0, 700),
+        duration: String(item.duration || '').trim().slice(0, 30),
+        language: '',
+        rating: '',
+        source: 'YouTube',
+        url,
+        embed: 'https://www.youtube.com/embed/' + videoId + '?rel=0',
+        cover: '',
+        status: 'Pronto',
+        part,
+        series: String(item.series || '').trim().slice(0, 160),
+        requiresSignup: Boolean(item.requiresSignup)
+      };
+      if (action === 'update') {
+        const existing = catalog[selectedIndex];
+        catalog[selectedIndex] = {
+          ...existing,
+          ...novo,
+          language: existing.language || '',
+          rating: existing.rating || '',
+          cover: existing.cover || '',
+          status: existing.status || 'Pronto'
+        };
+      } else {
+        catalog.push(novo);
+      }
+    }
+
     const content = Buffer.from(JSON.stringify(catalog, null, 2) + '\n', 'utf8').toString('base64');
     await githubRequest(apiPath, githubToken, {
       method: 'PUT',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({
-        message: 'Adicionar título ao catálogo da TV Reluz',
+        message: action === 'add' ? 'Adicionar título ao catálogo da TV Reluz' : action === 'update' ? 'Corrigir título do catálogo da TV Reluz' : 'Remover título do catálogo da TV Reluz',
         content,
         sha: current.sha,
         branch: BRANCH
