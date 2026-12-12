@@ -67,6 +67,7 @@ export default async function handler(req, res) {
   }
 
   const action = String(body.action || 'add');
+  if (action === 'authenticate') return resposta(res, 200, { ok: true });
   if (!['add', 'update', 'delete'].includes(action)) return resposta(res, 400, { error: 'Ação inválida.' });
   const oldKey = body.oldKey || {};
   if (action !== 'add' && (!oldKey.category || !oldKey.title || !oldKey.url)) {
