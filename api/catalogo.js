@@ -19,6 +19,17 @@ function extrairIdYouTube(value) {
   return '';
 }
 
+function linkComercialValido(value, dominios) {
+  if (!value) return true;
+  try {
+    const url = new URL(value);
+    const host = url.hostname.toLowerCase();
+    return url.protocol === 'https:' && dominios.some((dominio) => host === dominio || host.endsWith('.' + dominio));
+  } catch (_) {
+    return false;
+  }
+}
+
 async function githubRequest(path, token, options = {}) {
   const response = await fetch('https://api.github.com' + path, {
     ...options,
@@ -80,10 +91,14 @@ export default async function handler(req, res) {
       const category = String(item.category || '').trim();
       const title = String(item.title || '').trim();
       const url = String(item.url || '').trim();
+      const amazonUrl = String(item.amazonUrl || '').trim().slice(0, 500);
+      const uiclapUrl = String(item.uiclapUrl || '').trim().slice(0, 500);
       const videoId = extrairIdYouTube(url);
       if (!category || category.length > 80) return resposta(res, 400, { error: 'Informe uma categoria de até 80 caracteres.' });
       if (!title || title.length > 160) return resposta(res, 400, { error: 'Informe um título de até 160 caracteres.' });
       if (!videoId) return resposta(res, 400, { error: 'Use um link válido do YouTube.' });
+      if (amazonUrl && !linkComercialValido(amazonUrl, ['amazon.com.br', 'amzn.to'])) return resposta(res, 400, { error: 'Use um link seguro da Amazon Brasil ou amzn.to.' });
+      if (uiclapUrl && !linkComercialValido(uiclapUrl, ['uiclap.com'])) return resposta(res, 400, { error: 'Use um link seguro da UICLAP.' });
       const part = item.part === null || item.part === '' || item.part === undefined ? null : Number(item.part);
       if (part !== null && (!Number.isInteger(part) || part < 1 || part > 99)) return resposta(res, 400, { error: 'O número da parte deve ser de 1 a 99.' });
       const duplicate = catalog.some((entry, index) => index !== selectedIndex && entry.category === category && entry.url === url);
@@ -99,6 +114,8 @@ export default async function handler(req, res) {
         source: 'YouTube',
         url,
         embed: 'https://www.youtube.com/embed/' + videoId + '?rel=0',
+        amazonUrl,
+        uiclapUrl,
         cover: '',
         status: 'Pronto',
         part,
