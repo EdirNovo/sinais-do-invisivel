@@ -89,6 +89,9 @@ header p{color:#e2e8f0;font-size:1.05rem;line-height:1.5}
 .ep-btn.ativo{background:#FFD700;color:#140e00;border-color:#FFD700}
 .player-wrap{position:relative;width:100%;padding-bottom:56.25%;background:#000;border-radius:14px;overflow:hidden;border:1px solid rgba(255,215,0,.3)}
 .player-wrap iframe,#yt-player-tv{position:absolute;inset:0;width:100%;height:100%}
+.yt-preview{position:absolute;inset:0;z-index:3;display:none;cursor:pointer;background:#000;border:0;padding:0;width:100%;height:100%}
+.yt-preview img{width:100%;height:100%;object-fit:cover;display:block}
+.yt-preview-play{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:grid;place-items:center;width:68px;height:48px;background:#f00;color:#fff;border-radius:14px;font-size:26px;box-shadow:0 4px 18px rgba(0,0,0,.5)}
 
 .bloqueio-overlay{
   display:none;position:absolute;inset:0;background:rgba(10,15,28,.95);backdrop-filter:blur(8px);
@@ -149,6 +152,8 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
 
 .tv-player-shell{width:100%;max-width:720px;margin:18px auto 0}
 .player-wrap{width:100%;padding-bottom:56.25%;margin:0 auto}
+.tv-store-links{width:100%;max-width:720px;margin:12px auto 0;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+.tv-store-links .btn-loja{flex:1;min-width:min(100%,220px)}
 .catalog-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:28px 0 12px}
 .catalog-head h3,.catalog-section-title h3{color:#fff;font-size:1.08rem;margin-top:5px}
 .catalog-search{width:min(100%,280px)}
@@ -174,6 +179,7 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
 .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .admin-checkbox{display:flex;align-items:center;gap:9px;margin-top:12px}.admin-checkbox input{width:auto;accent-color:#FFD700}
 .admin-close{float:right;background:transparent;border:1px solid rgba(255,215,0,.5);color:#FFD700;border-radius:8px;padding:5px 10px;cursor:pointer}
+.admin-manage{margin-top:22px;border-top:1px solid rgba(255,215,0,.3);padding-top:16px}.admin-manage h3{color:#fde047;font-size:1rem;margin-bottom:8px}.admin-items{display:flex;flex-direction:column;gap:8px;margin-top:10px}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,215,0,.2);border-radius:10px;padding:10px}.admin-item-title{font-size:.84rem;color:#f8fafc;line-height:1.4}.admin-item-actions{display:flex;gap:6px;flex:0 0 auto}.admin-item-actions button{border:1px solid rgba(255,215,0,.45);background:rgba(255,215,0,.12);color:#fde047;padding:6px 9px;border-radius:8px;cursor:pointer;font-weight:700}.admin-item-actions .admin-delete{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.1);color:#fecaca}
 @media(max-width:560px){.admin-grid{grid-template-columns:1fr}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-box{padding:15px}}
 
 </style>
@@ -266,6 +272,7 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
         <div class="tv-player-shell">
           <div class="player-wrap">
             <div id="yt-player-tv"></div>
+            <button type="button" id="yt-preview" class="yt-preview" aria-label="Reproduzir vídeo" onclick="iniciarVideoSelecionado()"><img id="yt-preview-img" alt="Prévia do vídeo"><span class="yt-preview-play">▶</span></button>
             <div id="bloqueio-tv" class="bloqueio-overlay">
               <span class="destaque-tag">CONTINUAÇÃO DO MICRODRAMA</span>
               <h3>Esta parte é liberada com cadastro gratuito</h3>
@@ -277,6 +284,7 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
             </div>
           </div>
         </div>
+        <div id="tv-store-links" class="tv-store-links" aria-label="Links para comprar ou ler este livro"></div>
         <div class="catalog-head">
           <div><span class="destaque-tag">TV RELUZ • CATÁLOGO</span><h3>Escolha uma categoria</h3></div>
           <input id="catalog-search" class="catalog-search" type="search" placeholder="Buscar um título..." aria-label="Buscar no catálogo" oninput="renderCatalogo()">
@@ -394,7 +402,7 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
   <div class="admin-dialog">
     <button type="button" class="admin-close" onclick="fecharAdmin()">Fechar</button>
     <h2 id="admin-title">⚙️ Painel administrativo</h2>
-    <p class="admin-note">Todos os títulos são cadastrados neste mesmo formulário com link do YouTube. Série, número da parte e exigência de cadastro são campos opcionais. Uma categoria nova digitada aqui vira uma nova aba do catálogo.</p>
+    <p class="admin-note">Cadastre novos títulos e corrija ou remova os existentes. Use links do YouTube. Links de e-book na Amazon e do livro físico na UICLAP são opcionais. Série, número da parte e exigência de cadastro também são opcionais. Uma categoria nova digitada aqui vira uma nova aba do catálogo.</p>
     <form id="form-admin" onsubmit="salvarTituloAdmin(event)">
       <label>Senha administrativa</label><input id="admin-password" type="password" autocomplete="current-password" required>
       <div class="admin-grid">
@@ -404,15 +412,25 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
       <label>Título ou nome da série</label><input id="admin-title-input" required maxlength="160" placeholder="Nome do filme ou da série">
       <label>Link do YouTube</label><input id="admin-url" type="url" required placeholder="https://www.youtube.com/watch?v=...">
       <div class="admin-grid">
+        <div><label>Link do e-book na Amazon (opcional)</label><input id="admin-amazon-url" type="url" placeholder="https://www.amazon.com.br/..." autocomplete="url"></div>
+        <div><label>Link do livro físico na UICLAP (opcional)</label><input id="admin-uiclap-url" type="url" placeholder="https://loja.uiclap.com/..." autocomplete="url"></div>
+      </div>
+      <div class="admin-grid">
         <div><label>Subcategoria (opcional)</label><input id="admin-subtitle" maxlength="120"></div>
         <div><label>Duração (opcional)</label><input id="admin-duration" maxlength="30" placeholder="Ex.: 45 min"></div>
       </div>
       <label>Série ou coleção (opcional; use o mesmo nome para agrupar partes)</label><input id="admin-series" maxlength="160" placeholder="Ex.: O Tesouro do Riacho">
       <label>Sinopse (opcional)</label><textarea id="admin-synopsis" maxlength="700" placeholder="Breve descrição"></textarea>
       <label class="admin-checkbox"><input id="admin-requires-signup" type="checkbox"> Exigir cadastro gratuito para assistir a este título</label>
-      <button type="submit" class="btn" id="admin-save">Salvar título no catálogo</button>
+      <button type="submit" class="btn" id="admin-save">Adicionar título ao catálogo</button>
+      <button type="button" class="ep-btn" id="admin-cancel-edit" style="display:none;width:100%;margin-top:8px" onclick="cancelarEdicaoAdmin()">Cancelar edição</button>
       <p id="admin-status" class="catalog-status" aria-live="polite"></p>
     </form>
+    <section class="admin-manage">
+      <h3>Títulos cadastrados</h3>
+      <input id="admin-list-search" type="search" placeholder="Buscar título ou categoria..." oninput="renderAdminItems()" aria-label="Buscar títulos cadastrados">
+      <div id="admin-items" class="admin-items"></div>
+    </section>
   </div>
 </div>
 
@@ -575,6 +593,8 @@ var grupoAtual=null;
 var episodioSolicitado=1;
 var ytPlayer=null;
 var videoPendente='W7MTfM85XZE';
+var playerDeveReproduzir=false;
+var adminEditingKey=null;
 var tituloAssistindo=null;
 var ROTULOS_CATEGORIAS={'Book Trailers do Autor':'Trailers de Livros','Filmes Espíritas':'Filmes','Histórias Narradas (IA)':'Animações e Histórias'};
 function esc(v){return String(v||'').replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
@@ -582,6 +602,15 @@ function youtubeId(url){try{var u=new URL(url);if(!['youtube.com','www.youtube.c
 function preencherCategoriasAdmin(){
   var list=document.getElementById('admin-category-options');
   if(list)list.innerHTML=CATEGORIAS.map(function(c){return '<option value="'+esc(c)+'"></option>'}).join('');
+}
+function renderAdminItems(){
+  var list=document.getElementById('admin-items');if(!list)return;
+  var term=(document.getElementById('admin-list-search').value||'').trim().toLocaleLowerCase('pt-BR');
+  var filtered=CATALOGO.map(function(item,index){return {item:item,index:index}}).filter(function(row){return !term||(row.item.category+' '+row.item.title+' '+(row.item.series||'')).toLocaleLowerCase('pt-BR').includes(term)});
+  if(!filtered.length){list.innerHTML='<p class="catalog-status">Nenhum título encontrado.</p>';return}
+  list.innerHTML=filtered.map(function(row){var item=row.item;return '<div class="admin-item"><div class="admin-item-title"><strong>'+esc(item.title)+'</strong><br><span style="color:#cbd5e1">'+esc(item.category)+(item.part?' • Parte '+esc(item.part):'')+'</span></div><div class="admin-item-actions"><button type="button" data-edit-index="'+row.index+'">Editar</button><button type="button" class="admin-delete" data-delete-index="'+row.index+'">Excluir</button></div></div>'}).join('');
+  list.querySelectorAll('[data-edit-index]').forEach(function(button){button.addEventListener('click',function(){editarTituloAdmin(Number(button.dataset.editIndex))})});
+  list.querySelectorAll('[data-delete-index]').forEach(function(button){button.addEventListener('click',function(){excluirTituloAdmin(Number(button.dataset.deleteIndex))})});
 }
 function gruposCatalogo(lista){
   var out=[],lookup={};
@@ -602,7 +631,7 @@ function carregarCatalogo(){
     CATALOGO=Array.isArray(d)?d:[];
     CATEGORIAS=Array.from(new Set(CATALOGO.map(function(x){return String(x.category||'').trim()}).filter(Boolean)));
     categoriaAtual=CATEGORIAS[0]||'';
-    preencherCategoriasAdmin();renderCatalogo();
+    preencherCategoriasAdmin();renderCatalogo();renderAdminItems();
     var first=gruposCatalogo(CATALOGO.filter(function(x){return x.category===categoriaAtual}))[0];
     if(first)selecionarGrupo(first,false);
   }).catch(function(){document.getElementById('catalog-status').innerText='Não foi possível carregar o catálogo. Atualize a página ou tente novamente.'});
@@ -618,10 +647,12 @@ function renderCatalogo(){
   document.getElementById('catalog-category-title').innerText=ROTULOS_CATEGORIAS[categoriaAtual]||categoriaAtual;
   document.getElementById('catalog-count').innerText=itens.length+' título(s)';
   grid.innerHTML=itens.map(function(g,i){
-    var item=g.episodes[0],id=youtubeId(item.url),cover=item.cover||(id?'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg':'');
+    var item=g.episodes[0],id=youtubeId(item.url),cover=item.cover||(id?'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/maxresdefault.jpg':'');
     var badge=g.episodes.length>1?g.episodes.length+' partes':(item.rating||'YouTube');
-    return '<article class="catalog-card '+(grupoAtual&&grupoAtual.key===g.key?'selected':'')+'" tabindex="0" role="button" aria-label="Assistir '+esc(g.title)+'" data-group-index="'+i+'"><div class="catalog-cover">'+(cover?'<img loading="lazy" src="'+esc(cover)+'" alt="Capa de '+esc(g.title)+'">':'')+'<span class="catalog-badge">'+esc(badge)+'</span><span class="catalog-play">▶</span></div><div class="catalog-card-body"><div class="catalog-card-title">'+esc(g.title)+'</div><div class="catalog-card-meta">'+esc(g.synopsis||item.subtitle||item.duration||'Assista pelo YouTube')+'</div></div></article>';
+    var fallback=!item.cover&&id?' data-fallback="https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg"':'';
+    return '<article class="catalog-card '+(grupoAtual&&grupoAtual.key===g.key?'selected':'')+'" tabindex="0" role="button" aria-label="Assistir '+esc(g.title)+'" data-group-index="'+i+'"><div class="catalog-cover">'+(cover?'<img loading="lazy" src="'+esc(cover)+'"'+fallback+' alt="Capa de '+esc(g.title)+'">':'')+'<span class="catalog-badge">'+esc(badge)+'</span><span class="catalog-play">▶</span></div><div class="catalog-card-body"><div class="catalog-card-title">'+esc(g.title)+'</div><div class="catalog-card-meta">'+esc(g.synopsis||item.subtitle||item.duration||'Assista pelo YouTube')+'</div></div></article>';
   }).join('');
+  grid.querySelectorAll('img[data-fallback]').forEach(function(img){img.addEventListener('error',function(){img.onerror=null;img.src=img.dataset.fallback})});
   grid.querySelectorAll('.catalog-card[data-group-index]').forEach(function(card){
     card.addEventListener('click',function(){selecionarGrupoPorIndice(Number(card.dataset.groupIndex))});
     card.addEventListener('keydown',function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();selecionarGrupoPorIndice(Number(card.dataset.groupIndex))}});
@@ -631,6 +662,31 @@ function renderCatalogo(){
 }
 function mudarCategoria(c){categoriaAtual=c;renderCatalogo()}
 function selecionarGrupoPorIndice(i){var g=(window.catalogGroupsShown||[])[i];if(g)selecionarGrupo(g,true)}
+function linkExternoSeguro(value,domains){
+  try{var u=new URL(String(value||''));var host=u.hostname.toLowerCase();if(u.protocol!=='https:')return '';return domains.some(function(domain){return host===domain||host.endsWith('.'+domain)})?u.href:''}catch(e){return ''}
+}
+function renderLinksCompra(item){
+  var box=document.getElementById('tv-store-links');if(!box)return;
+  var amazon=linkExternoSeguro(item.amazonUrl,['amazon.com.br','amzn.to']);
+  var uiclap=linkExternoSeguro(item.uiclapUrl,['uiclap.com']);
+  var html='';
+  if(amazon)html+='<a class="btn-loja btn-amz" href="'+esc(amazon)+'" target="_blank" rel="noopener noreferrer">📘 Ver e-book na Amazon</a>';
+  if(uiclap)html+='<a class="btn-loja btn-uiclap" href="'+esc(uiclap)+'" target="_blank" rel="noopener noreferrer">📕 Comprar livro físico na UICLAP</a>';
+  box.innerHTML=html;box.style.display=html?'flex':'none';
+}
+function atualizarPreview(videoId){
+  var preview=document.getElementById('yt-preview'),img=document.getElementById('yt-preview-img');
+  if(!preview||!img||!videoId)return;
+  img.onerror=function(){img.onerror=null;img.src='https://i.ytimg.com/vi/'+encodeURIComponent(videoId)+'/hqdefault.jpg'};
+  img.src='https://i.ytimg.com/vi/'+encodeURIComponent(videoId)+'/maxresdefault.jpg';
+  preview.style.display='block';
+}
+function iniciarVideoSelecionado(){
+  var preview=document.getElementById('yt-preview');
+  if(preview)preview.style.display='none';
+  playerDeveReproduzir=true;
+  if(ytPlayer)ytPlayer.playVideo();
+}
 function selecionarGrupo(g,play){
   grupoAtual=g;renderCatalogo();
   document.getElementById('tv-serie-titulo').innerText=g.title;
@@ -645,35 +701,82 @@ function selecionarGrupo(g,play){
 function usuarioLogado(){return Boolean(localStorage.getItem('membro_sinais_email'))}
 function atualizarStatusMembro(){var nome=localStorage.getItem('membro_sinais_nome');var btn=document.getElementById('btn-area-membro');if(nome&&btn)btn.innerText='✦ Olá, '+nome.split(' ')[0]}
 atualizarStatusMembro();
-function onYouTubeIframeAPIReady(){ytPlayer=new YT.Player('yt-player-tv',{videoId:videoPendente,playerVars:{rel:0,modestbranding:1,playsinline:1,cc_load_policy:0,hl:'pt-BR'},events:{onReady:function(e){try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch(err){}if(videoPendente)e.target.cueVideoById(videoPendente)},onStateChange:function(e){if(e.data===YT.PlayerState.PLAYING){try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch(err){}}}}})}
+function onYouTubeIframeAPIReady(){ytPlayer=new YT.Player('yt-player-tv',{videoId:videoPendente,playerVars:{rel:0,modestbranding:1,playsinline:1,cc_load_policy:0,hl:'pt-BR'},events:{onReady:function(e){try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch(err){}if(videoPendente)e.target.cueVideoById(videoPendente);if(playerDeveReproduzir)e.target.playVideo()},onStateChange:function(e){if(e.data===YT.PlayerState.PLAYING){var preview=document.getElementById('yt-preview');if(preview)preview.style.display='none';try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch(err){}}}}})}
 function selecionarEpisodio(index,play){
   if(!grupoAtual)return;
   episodioSolicitado=index;
   var ep=grupoAtual.episodes[index];if(!ep)return;
-  if(ep.requiresSignup&&!usuarioLogado()){document.getElementById('bloqueio-tv').style.display='flex';return}
-  document.getElementById('bloqueio-tv').style.display='none';
+  var id=youtubeId(ep.url),total=grupoAtual.episodes.length;
+  renderLinksCompra(ep);
+  videoPendente=id;
   document.querySelectorAll('#tv-ep-botoes .ep-btn').forEach(function(b){b.classList.remove('ativo')});
   var active=document.getElementById('btn-ep-'+index);if(active)active.classList.add('ativo');
-  var total=grupoAtual.episodes.length;
-  document.getElementById('tv-ep-info').innerText=ep.part?'Parte '+ep.part+(total>1?' de '+total:'')+' • '+(ep.requiresSignup?'Acesso após cadastro gratuito':'Grátis para todos'):[ep.duration,ep.language,ep.rating].filter(Boolean).join(' • ')||'Reprodução pelo YouTube';
-  videoPendente=youtubeId(ep.url);
-  if(ytPlayer&&videoPendente){if(play===false)ytPlayer.cueVideoById(videoPendente);else ytPlayer.loadVideoById(videoPendente)}
+  document.getElementById('tv-ep-info').innerText=ep.part?'Parte '+ep.part+(total>1?' de '+total:'')+' • '+(ep.requiresSignup?'Cadastro gratuito necessário':'Grátis para todos'):[ep.duration,ep.language,ep.rating].filter(Boolean).join(' • ')||'Reprodução pelo YouTube';
+  atualizarPreview(id);
+  if(ep.requiresSignup&&!usuarioLogado()){
+    playerDeveReproduzir=false;
+    if(ytPlayer&&id){ytPlayer.stopVideo();ytPlayer.cueVideoById(id)}
+    document.getElementById('bloqueio-tv').style.display='flex';
+    return;
+  }
+  document.getElementById('bloqueio-tv').style.display='none';
+  playerDeveReproduzir=play!==false;
+  if(playerDeveReproduzir){var preview=document.getElementById('yt-preview');if(preview)preview.style.display='none';if(ytPlayer&&id)ytPlayer.loadVideoById(id)}
+  else if(ytPlayer&&id)ytPlayer.cueVideoById(id);
 }
 function reverParte1(){document.getElementById('bloqueio-tv').style.display='none';if(grupoAtual)selecionarEpisodio(0,true)}
-function abrirAdmin(){document.getElementById('modal-admin').style.display='flex';document.getElementById('admin-status').innerText='';document.getElementById('admin-password').focus()}
+function abrirAdmin(){document.getElementById('modal-admin').style.display='flex';document.getElementById('admin-status').innerText='';renderAdminItems();document.getElementById('admin-password').focus()}
 function fecharAdmin(){document.getElementById('modal-admin').style.display='none'}
+function editarTituloAdmin(index){
+  var item=CATALOGO[index];if(!item)return;
+  adminEditingKey={category:item.category,title:item.title,url:item.url};
+  document.getElementById('admin-category').value=item.category||'';
+  document.getElementById('admin-title-input').value=item.title||'';
+  document.getElementById('admin-url').value=item.url||'';
+  document.getElementById('admin-amazon-url').value=item.amazonUrl||'';
+  document.getElementById('admin-uiclap-url').value=item.uiclapUrl||'';
+  document.getElementById('admin-subtitle').value=item.subtitle||'';
+  document.getElementById('admin-duration').value=item.duration||'';
+  document.getElementById('admin-part').value=item.part||'';
+  document.getElementById('admin-series').value=item.series||'';
+  document.getElementById('admin-synopsis').value=item.synopsis||'';
+  document.getElementById('admin-requires-signup').checked=Boolean(item.requiresSignup);
+  document.getElementById('admin-save').innerText='Salvar alterações';
+  document.getElementById('admin-cancel-edit').style.display='block';
+  document.getElementById('admin-status').innerText='Altere os campos desejados e informe a senha administrativa.';
+  document.getElementById('form-admin').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function cancelarEdicaoAdmin(){
+  adminEditingKey=null;document.getElementById('form-admin').reset();
+  document.getElementById('admin-save').innerText='Adicionar título ao catálogo';
+  document.getElementById('admin-cancel-edit').style.display='none';
+  document.getElementById('admin-status').innerText='Edição cancelada.';
+}
+function excluirTituloAdmin(index){
+  var item=CATALOGO[index];if(!item)return;
+  if(!window.confirm('Excluir “'+item.title+'” do catálogo?'))return;
+  var status=document.getElementById('admin-status'),password=document.getElementById('admin-password').value;
+  if(!password){status.innerText='Digite a senha administrativa antes de excluir.';document.getElementById('admin-password').focus();return}
+  status.innerText='Excluindo…';
+  fetch('/api/catalogo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'delete',password:password,oldKey:{category:item.category,title:item.title,url:item.url}})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Não foi possível excluir');return d})})
+    .then(function(){CATALOGO.splice(index,1);renderCatalogo();renderAdminItems();status.innerText='Título removido. A página atualizará após a publicação automática do Vercel.'})
+    .catch(function(err){status.innerText=err.message||'Erro ao excluir. Confira a senha administrativa.'});
+}
 function salvarTituloAdmin(e){
   e.preventDefault();
   var status=document.getElementById('admin-status'),btn=document.getElementById('admin-save');
-  var item={category:document.getElementById('admin-category').value.trim(),title:document.getElementById('admin-title-input').value.trim(),url:document.getElementById('admin-url').value.trim(),subtitle:document.getElementById('admin-subtitle').value.trim(),duration:document.getElementById('admin-duration').value.trim(),synopsis:document.getElementById('admin-synopsis').value.trim(),part:document.getElementById('admin-part').value?Number(document.getElementById('admin-part').value):null,series:document.getElementById('admin-series').value.trim(),requiresSignup:document.getElementById('admin-requires-signup').checked};
+  var item={category:document.getElementById('admin-category').value.trim(),title:document.getElementById('admin-title-input').value.trim(),url:document.getElementById('admin-url').value.trim(),amazonUrl:document.getElementById('admin-amazon-url').value.trim(),uiclapUrl:document.getElementById('admin-uiclap-url').value.trim(),subtitle:document.getElementById('admin-subtitle').value.trim(),duration:document.getElementById('admin-duration').value.trim(),synopsis:document.getElementById('admin-synopsis').value.trim(),part:document.getElementById('admin-part').value?Number(document.getElementById('admin-part').value):null,series:document.getElementById('admin-series').value.trim(),requiresSignup:document.getElementById('admin-requires-signup').checked};
   if(!item.category)return status.innerText='Informe ou escolha uma categoria.';
   if(!youtubeId(item.url))return status.innerText='Informe um link válido do YouTube.';
+  if(item.amazonUrl&&!linkExternoSeguro(item.amazonUrl,['amazon.com.br','amzn.to']))return status.innerText='Use um link https da Amazon Brasil ou amzn.to.';
+  if(item.uiclapUrl&&!linkExternoSeguro(item.uiclapUrl,['uiclap.com']))return status.innerText='Use um link https da UICLAP.';
   btn.disabled=true;btn.innerText='Salvando…';status.innerText='';
-  fetch('/api/catalogo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({password:document.getElementById('admin-password').value,item:item})})
+  fetch('/api/catalogo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:adminEditingKey?'update':'add',password:document.getElementById('admin-password').value,item:item,oldKey:adminEditingKey})})
     .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Não foi possível salvar');return d})})
-    .then(function(){status.innerText='Título salvo no GitHub. Ele aparecerá no catálogo após a publicação automática do Vercel.';document.getElementById('form-admin').reset();preencherCategoriasAdmin()})
+    .then(function(){status.innerText=(adminEditingKey?'Alterações salvas.':'Título salvo no GitHub.')+' A página atualizará após a publicação automática do Vercel.';adminEditingKey=null;document.getElementById('form-admin').reset();document.getElementById('admin-save').innerText='Adicionar título ao catálogo';document.getElementById('admin-cancel-edit').style.display='none';preencherCategoriasAdmin()})
     .catch(function(err){status.innerText=err.message||'Erro ao salvar. Confira a senha e as configurações do Vercel.'})
-    .finally(function(){btn.disabled=false;btn.innerText='Salvar título no catálogo'});
+    .finally(function(){btn.disabled=false;if(btn.innerText==='Salvando…')btn.innerText=adminEditingKey?'Salvar alterações':'Adicionar título ao catálogo'});
 }
 
 carregarCatalogo();
