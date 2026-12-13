@@ -647,8 +647,8 @@ function renderCatalogo(){
   document.getElementById('catalog-category-title').innerText=ROTULOS_CATEGORIAS[categoriaAtual]||categoriaAtual;
   document.getElementById('catalog-count').innerText=itens.length+' título(s)';
   grid.innerHTML=itens.map(function(g,i){
-    var item=g.episodes[0],id=youtubeId(item.url),cover=item.cover||(id?'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/maxresdefault.jpg':'');
-    var badge=g.episodes.length>1?g.episodes.length+' partes':(item.rating||'YouTube');
+    var item=g.episodes.length>1?g.episodes[1]:g.episodes[0]
+    var badge=item.part?'Parte '+item.part:(item.rating||'YouTube');
     var fallback=!item.cover&&id?' data-fallback="https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg"':'';
     return '<article class="catalog-card '+(grupoAtual&&grupoAtual.key===g.key?'selected':'')+'" tabindex="0" role="button" aria-label="Assistir '+esc(g.title)+'" data-group-index="'+i+'"><div class="catalog-cover">'+(cover?'<img loading="lazy" src="'+esc(cover)+'"'+fallback+' alt="Capa de '+esc(g.title)+'">':'')+'<span class="catalog-badge">'+esc(badge)+'</span><span class="catalog-play">▶</span></div><div class="catalog-card-body"><div class="catalog-card-title">'+esc(g.title)+'</div><div class="catalog-card-meta">'+esc(g.synopsis||item.subtitle||item.duration||'Assista pelo YouTube')+'</div></div></article>';
   }).join('');
@@ -661,7 +661,12 @@ function renderCatalogo(){
   window.catalogGroupsShown=itens;
 }
 function mudarCategoria(c){categoriaAtual=c;renderCatalogo()}
-function selecionarGrupoPorIndice(i){var g=(window.catalogGroupsShown||[])[i];if(g)selecionarGrupo(g,true)}
+function selecionarGrupoPorIndice(i){
+  var g=(window.catalogGroupsShown||[])[i];
+  if(!g)return;
+  selecionarGrupo(g,false);
+  selecionarEpisodio(g.episodes.length>1?1:0,true);
+}
 function linkExternoSeguro(value,domains){
   try{var u=new URL(String(value||''));var host=u.hostname.toLowerCase();if(u.protocol!=='https:')return '';return domains.some(function(domain){return host===domain||host.endsWith('.'+domain)})?u.href:''}catch(e){return ''}
 }
