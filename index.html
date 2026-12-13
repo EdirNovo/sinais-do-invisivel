@@ -701,7 +701,43 @@ function selecionarGrupo(g,play){
 function usuarioLogado(){return Boolean(localStorage.getItem('membro_sinais_email'))}
 function atualizarStatusMembro(){var nome=localStorage.getItem('membro_sinais_nome');var btn=document.getElementById('btn-area-membro');if(nome&&btn)btn.innerText='✦ Olá, '+nome.split(' ')[0]}
 atualizarStatusMembro();
-function onYouTubeIframeAPIReady(){ytPlayer=new YT.Player('yt-player-tv',{videoId:videoPendente,playerVars:{rel:0,modestbranding:1,playsinline:1,cc_load_policy:0,hl:'pt-BR'},events:{onReady:function(e){try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch(err){}if(videoPendente)e.target.cueVideoById(videoPendente);if(playerDeveReproduzir)e.target.playVideo()},onStateChange:function(e){if(e.data===YT.PlayerState.PLAYING){var preview=document.getElementById('yt-preview');if(preview)preview.style.display='none';try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch(err){}}}}})}
+function onYouTubeIframeAPIReady(){
+  ytPlayer = new YT.Player('yt-player-tv', {
+    videoId: videoPendente,
+    playerVars: { rel: 0, modestbranding: 1, playsinline: 1, cc_load_policy: 0, hl: 'pt-BR' },
+    events: {
+      onReady: function(e) {
+        try {
+          e.target.unloadModule('captions');
+          e.target.unloadModule('cc');
+        } catch (err) {}
+        if (videoPendente) e.target.cueVideoById(videoPendente);
+        if (playerDeveReproduzir) e.target.playVideo();
+      },
+      onStateChange: function(e) {
+        if (e.data === YT.PlayerState.PLAYING) {
+          var preview = document.getElementById('yt-preview');
+          if (preview) preview.style.display = 'none';
+          try {
+            e.target.unloadModule('captions');
+            e.target.unloadModule('cc');
+          } catch (err) {}
+        }
+
+        if (e.data === YT.PlayerState.ENDED && episodioSolicitado === 0) {
+          var primeira = grupoAtual && grupoAtual.episodes[0];
+          var proxima = grupoAtual && grupoAtual.episodes[1];
+
+          if (primeira && proxima &&
+              Number(primeira.part) === 1 &&
+              Number(proxima.part) === 2) {
+            selecionarEpisodio(1, !proxima.requiresSignup || usuarioLogado());
+          }
+        }
+      }
+    }
+  });
+}
 function selecionarEpisodio(index,play){
   if(!grupoAtual)return;
   episodioSolicitado=index;
