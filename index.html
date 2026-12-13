@@ -661,7 +661,7 @@ function renderCatalogo(){
   window.catalogGroupsShown=itens;
 }
 function mudarCategoria(c){categoriaAtual=c;renderCatalogo()}
-function selecionarGrupoPorIndice(i){
+function selecionarGrupo(g,true,indiceParte2>=0?indiceParte2:0);
   var g=(window.catalogGroupsShown||[])[i];
   if(!g)return;
   var indiceParte2=g.episodes.findIndex(function(ep){return Number(ep.part)===2});
@@ -700,7 +700,7 @@ function selecionarGrupo(g,play,episodioInicial){
   var hasParts=g.episodes.length>1||g.episodes.some(function(ep){return Number(ep.part)>0});
   controls.style.display=hasParts?'flex':'none';
   if(hasParts)controls.innerHTML=g.episodes.map(function(ep,i){var label=ep.part?'Parte '+ep.part:ep.title;return '<button type="button" class="ep-btn" id="btn-ep-'+i+'" onclick="selecionarEpisodio('+i+')">'+(ep.requiresSignup?'🔒 ':'▶ ')+esc(label)+(ep.requiresSignup?'':' (Grátis)')+'</button>'}).join('');
-  selecionarEpisodio(0,play);
+  selecionarEpisodio(typeof episodioInicial==='number'?episodioInicial:0,play);
 }
 
 function usuarioLogado(){return Boolean(localStorage.getItem('membro_sinais_email'))}
