@@ -215,6 +215,36 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
     min-height: 42px;
   }
 }
+  @media (max-width: 600px) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card {
+    width: 100%;
+    min-width: 0;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+    padding: 16px;
+  }
+
+  .card-esq {
+    width: 100%;
+    min-width: 0;
+  }
+
+  .card-esq > div:last-child {
+    min-width: 0;
+  }
+
+  .card-cta {
+    justify-self: end;
+    max-width: 100%;
+    white-space: normal;
+    text-align: center;
+  }
+}
 </style>
 </head>
 <body>
