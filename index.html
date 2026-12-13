@@ -725,8 +725,31 @@ function selecionarEpisodio(index,play){
   else if(ytPlayer&&id)ytPlayer.cueVideoById(id);
 }
 function reverParte1(){document.getElementById('bloqueio-tv').style.display='none';if(grupoAtual)selecionarEpisodio(0,true)}
-function abrirAdmin(){document.getElementById('modal-admin').style.display='flex';document.getElementById('admin-status').innerText='';renderAdminItems();document.getElementById('admin-password').focus()}
-function fecharAdmin(){document.getElementById('modal-admin').style.display='none'}
+function abrirAdmin(){
+  var senha=window.prompt('Digite a senha administrativa:');
+  if(!senha)return;
+  fetch('/api/catalogo',{
+    method:'POST',
+    headers:{'Content-Type':'application/json'},
+    body:JSON.stringify({action:'authenticate',password:senha})
+  })
+  .then(function(r){
+    return r.json().then(function(d){
+      if(!r.ok)throw new Error(d.error||'Senha administrativa incorreta.');
+      return d;
+    });
+  })
+  .then(function(){
+    document.getElementById('admin-password').value=senha;
+    document.getElementById('modal-admin').style.display='flex';
+    document.getElementById('admin-status').innerText='';
+    renderAdminItems();
+  })
+  .catch(function(error){
+    window.alert(error.message||'Não foi possível validar a senha.');
+  });
+}
+  function fecharAdmin(){document.getElementById('modal-admin').style.display='none'}
 function editarTituloAdmin(index){
   var item=CATALOGO[index];if(!item)return;
   adminEditingKey={category:item.category,title:item.title,url:item.url};
