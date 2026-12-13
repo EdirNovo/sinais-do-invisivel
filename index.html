@@ -640,7 +640,8 @@ if(first)selecionarGrupo(first,false);
     document.getElementById('catalog-status').innerText='Não foi possível carregar o catálogo. Atualize a página ou tente novamente.';
   }
 });
-   function renderCatalogo(){
+}
+function renderCatalogo(){
   var tabs=document.getElementById('catalog-tabs'),grid=document.getElementById('catalog-grid');
   if(!tabs||!grid)return;
   tabs.innerHTML=CATEGORIAS.map(function(c){return '<button type="button" role="tab" aria-selected="'+(c===categoriaAtual)+'" class="catalog-tab '+(c===categoriaAtual?'active':'')+'" data-category="'+esc(c)+'">'+esc(ROTULOS_CATEGORIAS[c]||c)+'</button>'}).join('');
