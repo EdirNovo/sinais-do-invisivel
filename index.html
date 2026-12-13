@@ -652,9 +652,9 @@ function renderCatalogo(){
   document.getElementById('catalog-category-title').innerText=ROTULOS_CATEGORIAS[categoriaAtual]||categoriaAtual;
   document.getElementById('catalog-count').innerText=itens.length+' título(s)';
   grid.innerHTML=itens.map(function(g,i){
-    var item=g.episodes.length>1?g.episodes[1]:g.episodes[0],id=youtubeId(item.url),cover=(g.episodes.length>1?'':item.cover)||(id?'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/maxresdefault.jpg':'');
+    var item=g.episodes.length>1?g.episodes[1]:g.episodes[0],id=youtubeId(item.url),cover=(g.episodes.length>1?'':item.cover)||(id?'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg:'');
     var badge=item.part?'Parte '+item.part:(item.rating||'YouTube');
-    var fallback=!item.cover&&id?' data-fallback="https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg"':'';
+    var fallback=!item.cover&&id?' data-fallback="https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/mqdefault.jpg"':'';
     return '<article class="catalog-card '+(grupoAtual&&grupoAtual.key===g.key?'selected':'')+'" tabindex="0" role="button" aria-label="Assistir '+esc(g.title)+'" data-group-index="'+i+'"><div class="catalog-cover">'+(cover?'<img loading="lazy" src="'+esc(cover)+'"'+fallback+' alt="Capa de '+esc(g.title)+'">':'')+'<span class="catalog-badge">'+esc(badge)+'</span><span class="catalog-play">▶</span></div><div class="catalog-card-body"><div class="catalog-card-title">'+esc(g.title)+'</div><div class="catalog-card-meta">'+esc(g.synopsis||item.subtitle||item.duration||'Assista pelo YouTube')+'</div></div></article>';
   }).join('');
   grid.querySelectorAll('img[data-fallback]').forEach(function(img){img.addEventListener('error',function(){img.onerror=null;img.src=img.dataset.fallback})});
