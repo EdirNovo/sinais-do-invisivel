@@ -664,8 +664,9 @@ function mudarCategoria(c){categoriaAtual=c;renderCatalogo()}
 function selecionarGrupoPorIndice(i){
   var g=(window.catalogGroupsShown||[])[i];
   if(!g)return;
+  var indiceParte2=g.episodes.findIndex(function(ep){return Number(ep.part)===2});
   selecionarGrupo(g,false);
-  selecionarEpisodio(g.episodes.length>1?1:0,true);
+  selecionarEpisodio(indiceParte2>=0?indiceParte2:0,true);
 }
 function linkExternoSeguro(value,domains){
   try{var u=new URL(String(value||''));var host=u.hostname.toLowerCase();if(u.protocol!=='https:')return '';return domains.some(function(domain){return host===domain||host.endsWith('.'+domain)})?u.href:''}catch(e){return ''}
