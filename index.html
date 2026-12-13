@@ -665,8 +665,7 @@ function selecionarGrupoPorIndice(i){
   var g=(window.catalogGroupsShown||[])[i];
   if(!g)return;
   var indiceParte2=g.episodes.findIndex(function(ep){return Number(ep.part)===2});
-  selecionarGrupo(g,false);
-  selecionarEpisodio(indiceParte2>=0?indiceParte2:0,true);
+  selecionarGrupo(g,true,indiceParte2>=0?indiceParte2:0);
 }
 function linkExternoSeguro(value,domains){
   try{var u=new URL(String(value||''));var host=u.hostname.toLowerCase();if(u.protocol!=='https:')return '';return domains.some(function(domain){return host===domain||host.endsWith('.'+domain)})?u.href:''}catch(e){return ''}
@@ -693,7 +692,7 @@ function iniciarVideoSelecionado(){
   playerDeveReproduzir=true;
   if(ytPlayer)ytPlayer.playVideo();
 }
-function selecionarGrupo(g,play){
+function selecionarGrupo(g,play,episodioInicial){
   grupoAtual=g;renderCatalogo();
   document.getElementById('tv-serie-titulo').innerText=g.title;
   document.getElementById('tv-serie-selo').innerText=ROTULOS_CATEGORIAS[g.category]||g.category;
