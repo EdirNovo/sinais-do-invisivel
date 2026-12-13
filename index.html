@@ -181,7 +181,40 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
 .admin-close{float:right;background:transparent;border:1px solid rgba(255,215,0,.5);color:#FFD700;border-radius:8px;padding:5px 10px;cursor:pointer}
 .admin-manage{margin-top:22px;border-top:1px solid rgba(255,215,0,.3);padding-top:16px}.admin-manage h3{color:#fde047;font-size:1rem;margin-bottom:8px}.admin-items{display:flex;flex-direction:column;gap:8px;margin-top:10px}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,215,0,.2);border-radius:10px;padding:10px}.admin-item-title{font-size:.84rem;color:#f8fafc;line-height:1.4}.admin-item-actions{display:flex;gap:6px;flex:0 0 auto}.admin-item-actions button{border:1px solid rgba(255,215,0,.45);background:rgba(255,215,0,.12);color:#fde047;padding:6px 9px;border-radius:8px;cursor:pointer;font-weight:700}.admin-item-actions .admin-delete{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.1);color:#fecaca}
 @media(max-width:560px){.admin-grid{grid-template-columns:1fr}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-box{padding:15px}}
+@media (max-width: 600px) {
+  .navbar {
+    top: 6px;
+    padding: 10px 12px;
+    margin: 6px 0 18px;
+    gap: 8px;
+    justify-content: center;
+  }
 
+  .brand {
+    width: 100%;
+    justify-content: center;
+  }
+
+  .nav-links {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 6px;
+  }
+
+  .nav-btn {
+    width: 100%;
+    min-height: 40px;
+    padding: 8px 5px;
+    font-size: .78rem;
+    line-height: 1.2;
+  }
+
+  .btn-membro {
+    width: 100%;
+    min-height: 42px;
+  }
+}
 </style>
 </head>
 <body>
