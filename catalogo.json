@@ -24,14 +24,16 @@
     "duration": "3 m 49 s",
     "language": "Português (Original)",
     "rating": "Livre",
-    "source": "Canal Oficial do Autor",
+    "source": "YouTube",
     "url": "https://youtu.be/H_q1rHJbVps",
     "embed": "https://www.youtube.com/embed/H_q1rHJbVps?rel=0",
     "cover": "",
-    "status": "",
+    "status": "Pronto",
     "part": 2,
     "series": "O Tesouro do Riacho",
-    "requiresSignup": true
+    "requiresSignup": true,
+    "amazonUrl": "",
+    "uiclapUrl": ""
   },
   {
     "category": "Book Trailers do Autor",
