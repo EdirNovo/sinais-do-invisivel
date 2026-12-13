@@ -661,7 +661,7 @@ function renderCatalogo(){
   window.catalogGroupsShown=itens;
 }
 function mudarCategoria(c){categoriaAtual=c;renderCatalogo()}
-function selecionarGrupo(g,true,indiceParte2>=0?indiceParte2:0);
+function selecionarGrupoPorIndice(i){
   var g=(window.catalogGroupsShown||[])[i];
   if(!g)return;
   var indiceParte2=g.episodes.findIndex(function(ep){return Number(ep.part)===2});
