@@ -98,12 +98,14 @@ export default async function handler(req, res) {
       if (!category || category.length > 80) return resposta(res, 400, { error: 'Informe uma categoria de até 80 caracteres.' });
       if (!title || title.length > 160) return resposta(res, 400, { error: 'Informe um título de até 160 caracteres.' });
       if (!videoId) return resposta(res, 400, { error: 'Use um link válido do YouTube.' });
-      if (amazonUrl && !linkComercialValido(amazonUrl, ['amazon.com.br', 'amzn.to', 'a.co'])) return resposta(res, 400, { error: 'Use um link seguro da Amazon Brasil, amzn.to ou a.co.' });
+      if (amazonUrl && !linkComercialValido(amazonUrl, ['amazon.com.br', 'amzn.to'])) return resposta(res, 400, { error: 'Use um link seguro da Amazon Brasil ou amzn.to.' });
       if (uiclapUrl && !linkComercialValido(uiclapUrl, ['uiclap.com'])) return resposta(res, 400, { error: 'Use um link seguro da UICLAP.' });
       const part = item.part === null || item.part === '' || item.part === undefined ? null : Number(item.part);
       if (part !== null && (!Number.isInteger(part) || part < 1 || part > 99)) return resposta(res, 400, { error: 'O número da parte deve ser de 1 a 99.' });
       const duplicate = catalog.some((entry, index) => index !== selectedIndex && entry.category === category && entry.url === url);
       if (duplicate) return resposta(res, 409, { error: 'Esse link já está cadastrado nesta categoria.' });
+      const agora = new Date().toISOString();
+      const criadoEm = action === 'add' ? agora : (catalog[selectedIndex].createdAt || agora);
       const novo = {
         category,
         title,
@@ -121,7 +123,9 @@ export default async function handler(req, res) {
         status: 'Pronto',
         part,
         series: String(item.series || '').trim().slice(0, 160),
-        requiresSignup: Boolean(item.requiresSignup)
+        requiresSignup: Boolean(item.requiresSignup),
+        createdAt: criadoEm,
+        updatedAt: agora
       };
       if (action === 'update') {
         const existing = catalog[selectedIndex];
