@@ -99,7 +99,7 @@ header p{color:#e2e8f0;font-size:1.05rem;line-height:1.5}
 .home-story-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#080d1c}
 .home-story-body{display:block;padding:10px 12px}
 .home-story-body strong{display:block;font-size:.9rem;margin-bottom:4px}
-.home-story-body small{color:#cbd5e1;font-size:.78rem;line-height:1.35}
+.home-story-body small{display:block;color:#cbd5e1;font-size:.78rem;line-height:1.35}
 .home-story-body .home-news-badge{color:#fde047;font-weight:800;margin-bottom:3px}
 .home-more-link{color:#fde047;background:none;border:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .home-scroll-hint{display:none;color:#cbd5e1;font-size:.75rem}
@@ -740,11 +740,14 @@ function renderAdminItems(){
 function gruposCatalogo(lista){
   var out=[],lookup={};
   (lista||[]).forEach(function(item){
-    var series=String(item.series||'').trim();
+    var titulo=String(item.title||'').trim();
+    var parteNoTitulo=item.category==='Microdramas'?titulo.match(/^(.*?)\s*[-–—]\s*parte\s*(\d+)\s*$/i):null;
+    var series=String(item.series||'').trim()||(parteNoTitulo?parteNoTitulo[1].trim():'');
+    var episodio=parteNoTitulo&&!Number(item.part)?Object.assign({},item,{part:Number(parteNoTitulo[2]),series:series}):item;
     if(series){
       var key=item.category+'::'+series;
       if(!lookup[key]){lookup[key]={key:key,title:series,category:item.category,episodes:[],synopsis:item.synopsis||''};out.push(lookup[key])}
-      lookup[key].episodes.push(item);
+      lookup[key].episodes.push(episodio);
       if(!lookup[key].synopsis&&item.synopsis)lookup[key].synopsis=item.synopsis;
     }else out.push({key:item.category+'::'+item.title+'::'+item.url,title:item.title,category:item.category,episodes:[item],synopsis:item.synopsis||item.subtitle||''});
   });
@@ -774,7 +777,7 @@ function renderCatalogo(){
   document.getElementById('catalog-count').innerText=itens.length+' título(s)';
   grid.innerHTML=itens.map(function(g,i){
     var item=g.episodes[0],id=youtubeId(item.url),cover=item.cover||(id?'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/maxresdefault.jpg':'');
-    var badge=g.episodes.length>1?g.episodes.length+' partes':(item.rating||'YouTube');
+    var badge=item.category==='Microdramas'?g.episodes.length+' '+(g.episodes.length===1?'parte':'partes'):(g.episodes.length>1?g.episodes.length+' partes':(item.rating||'YouTube'));
     var fallback=!item.cover&&id?' data-fallback="https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg"':'';
     return '<article class="catalog-card '+(grupoAtual&&grupoAtual.key===g.key?'selected':'')+'" tabindex="0" role="button" aria-label="Assistir '+esc(g.title)+'" data-group-index="'+i+'"><div class="catalog-cover">'+(cover?'<img loading="lazy" src="'+esc(cover)+'"'+fallback+' alt="Capa de '+esc(g.title)+'">':'')+'<span class="catalog-badge">'+esc(badge)+'</span><span class="catalog-play">▶</span></div><div class="catalog-card-body"><div class="catalog-card-title">'+esc(g.title)+'</div><div class="catalog-card-meta">'+esc(g.synopsis||item.subtitle||item.duration||'Assista pelo YouTube')+'</div></div></article>';
   }).join('');
@@ -812,9 +815,10 @@ function renderHomeMicrodramas(){
     var g=item.group,ep=item.episode,id=youtubeId(ep.url),cover=ep.cover||(id?'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/maxresdefault.jpg':'');
     var fallback=!ep.cover&&id?' data-fallback="https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg"':'';
     var count=g.episodes.length;
-    var novidade=ep.part?'Novo episódio • Parte '+esc(ep.part):'Novo microdrama';
+    var novidade=count>1&&ep.part?'Novo episódio: Parte '+esc(ep.part):'Novo microdrama';
     var dataLabel=new Date(item.data).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
-    return '<button type="button" class="home-story-card" data-home-story="'+i+'" aria-label="Abrir '+esc(g.title)+'"><img loading="lazy" src="'+esc(cover)+'"'+fallback+' alt="Capa de '+esc(g.title)+'"><span class="home-story-body"><strong>'+esc(g.title)+'</strong><small class="home-news-badge">'+novidade+'</small><small>'+count+' '+(count===1?'parte':'partes')+' • '+dataLabel+'</small></span></button>';
+    var resumo=count+' '+(count===1?'parte':'partes')+(count===1?' disponível':' disponíveis')+' • '+dataLabel;
+    return '<button type="button" class="home-story-card" data-home-story="'+i+'" aria-label="Abrir '+esc(g.title)+'"><img loading="lazy" src="'+esc(cover)+'"'+fallback+' alt="Capa de '+esc(g.title)+'"><span class="home-story-body"><strong>'+esc(g.title)+'</strong><small class="home-news-badge">'+novidade+'</small><small>'+resumo+'</small></span></button>';
   }).join('');
   grid.querySelectorAll('img[data-fallback]').forEach(function(img){img.addEventListener('error',function(){img.onerror=null;img.src=img.dataset.fallback})});
   grid.querySelectorAll('[data-home-story]').forEach(function(card){card.addEventListener('click',function(){abrirMicrodramaHome(Number(card.dataset.homeStory))})});
