@@ -754,7 +754,7 @@ function linkExternoSeguro(value,domains){
 }
 function renderLinksCompra(item){
   var box=document.getElementById('tv-store-links');if(!box)return;
-  var amazon=linkExternoSeguro(item.amazonUrl,['amazon.com.br','amzn.to']);
+  var amazon=linkExternoSeguro(item.amazonUrl,['amazon.com.br','amzn.to','a.co']);
   var uiclap=linkExternoSeguro(item.uiclapUrl,['uiclap.com']);
   var html='';
   if(amazon)html+='<a class="btn-loja btn-amz" href="'+esc(amazon)+'" target="_blank" rel="noopener noreferrer">📘 Ver e-book na Amazon</a>';
@@ -915,7 +915,7 @@ function salvarTituloAdmin(e){
   var item={category:document.getElementById('admin-category').value.trim(),title:document.getElementById('admin-title-input').value.trim(),url:document.getElementById('admin-url').value.trim(),amazonUrl:document.getElementById('admin-amazon-url').value.trim(),uiclapUrl:document.getElementById('admin-uiclap-url').value.trim(),subtitle:document.getElementById('admin-subtitle').value.trim(),duration:document.getElementById('admin-duration').value.trim(),synopsis:document.getElementById('admin-synopsis').value.trim(),part:document.getElementById('admin-part').value?Number(document.getElementById('admin-part').value):null,series:document.getElementById('admin-series').value.trim(),requiresSignup:document.getElementById('admin-requires-signup').checked};
   if(!item.category)return status.innerText='Informe ou escolha uma categoria.';
   if(!youtubeId(item.url))return status.innerText='Informe um link válido do YouTube.';
-  if(item.amazonUrl&&!linkExternoSeguro(item.amazonUrl,['amazon.com.br','amzn.to']))return status.innerText='Use um link https da Amazon Brasil ou amzn.to.';
+  if(item.amazonUrl&&!linkExternoSeguro(item.amazonUrl,['amazon.com.br','amzn.to','a.co']))return status.innerText='Use um link https da Amazon Brasil, amzn.to ou a.co.';
   if(item.uiclapUrl&&!linkExternoSeguro(item.uiclapUrl,['uiclap.com']))return status.innerText='Use um link https da UICLAP.';
   btn.disabled=true;btn.innerText='Salvando…';status.innerText='';
   fetch('/api/catalogo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:adminEditingKey?'update':'add',password:document.getElementById('admin-password').value,item:item,oldKey:adminEditingKey})})
