@@ -69,7 +69,9 @@
     "status": "Aguardando Link",
     "part": null,
     "series": "",
-    "requiresSignup": false
+    "requiresSignup": false,
+    "amazonUrl": "https://a.co/d/07M1at2K",
+    "uiclapUrl": ""
   },
   {
     "category": "Book Trailers do Autor",
