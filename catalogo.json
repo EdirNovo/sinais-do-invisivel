@@ -257,7 +257,9 @@
     "status": "Aguardando Link",
     "part": null,
     "series": "",
-    "requiresSignup": false
+    "requiresSignup": false,
+    "amazonUrl": "https://a.co/d/0iKl9fix",
+    "uiclapUrl": ""
   },
   {
     "category": "Filmes Espíritas",
