@@ -848,5 +848,26 @@
     "requiresSignup": false,
     "createdAt": "2026-12-14T16:42:14.221Z",
     "updatedAt": "2026-12-14T17:20:55.262Z"
+  },
+  {
+    "category": "Microdramas",
+    "title": "A Última Semente",
+    "subtitle": "Romance Espiritual",
+    "synopsis": "Depois de ouvir a terra respirar, Miguel continua cavando sem descanso sob o sol escaldante do sertão. Quando uma pedra gigante parece colocar um ponto final no sonho, a união da comunidade, a oração de Francisca e a intuição pura de Luzia transformam o desespero em um milagre!\nA água finalmente volta para matar a sede do povo — mas a história ainda não acabou.",
+    "duration": "3 m 40 s",
+    "language": "",
+    "rating": "",
+    "source": "YouTube",
+    "url": "https://youtu.be/SUPfrnNswVo",
+    "embed": "https://www.youtube.com/embed/SUPfrnNswVo?rel=0",
+    "amazonUrl": "",
+    "uiclapUrl": "",
+    "cover": "",
+    "status": "Pronto",
+    "part": 2,
+    "series": "A Última Semente",
+    "requiresSignup": true,
+    "createdAt": "2026-12-14T18:40:37.438Z",
+    "updatedAt": "2026-12-14T18:40:37.438Z"
   }
 ]
