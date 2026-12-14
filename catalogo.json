@@ -821,5 +821,26 @@
     "part": null,
     "series": "",
     "requiresSignup": false
+  },
+  {
+    "category": "Microdramas",
+    "title": "A Última Semente - Parte 1",
+    "subtitle": "",
+    "synopsis": "No coração do sertão nordestino, a terra rachada e os reservatórios vazios levam uma comunidade inteira ao limite do desespero. Enquanto muitos acreditam que é hora de abandonar tudo, o olhar puro de uma menina e a fé inabalável de um pai despertam uma última esperança debaixo do chão seco.\n\nSerá que ainda existe vida onde todos só veem o fim? Assista à Parte 1 desta história emocionante sobre fé, resistência e amor familiar!",
+    "duration": "3 m 17 s",
+    "language": "",
+    "rating": "",
+    "source": "YouTube",
+    "url": "https://youtu.be/BitpvazThd0",
+    "embed": "https://www.youtube.com/embed/BitpvazThd0?rel=0",
+    "amazonUrl": "",
+    "uiclapUrl": "",
+    "cover": "",
+    "status": "Pronto",
+    "part": 1,
+    "series": "",
+    "requiresSignup": false,
+    "createdAt": "2026-12-14T16:42:14.221Z",
+    "updatedAt": "2026-12-14T16:42:14.221Z"
   }
 ]
