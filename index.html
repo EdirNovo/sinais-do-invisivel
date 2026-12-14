@@ -91,13 +91,16 @@ header p{color:#e2e8f0;font-size:1.05rem;line-height:1.5}
 .home-entry-card small{display:block;color:#cbd5e1;font-size:.82rem;line-height:1.4}
 .home-entry-arrow{display:block;color:#FFD700;font-size:.78rem;font-weight:800;margin-top:8px}
 .home-more{margin-top:24px}
+.home-news-subtitle{color:#cbd5e1;font-size:.82rem;line-height:1.4;margin-top:4px}
+.home-news-empty{grid-column:1/-1;padding:14px 16px;border:1px solid rgba(255,215,0,.25);border-radius:12px;background:rgba(15,23,42,.48);color:#cbd5e1;font-size:.86rem;line-height:1.45}
 .home-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .home-story-card{min-width:0;overflow:hidden;border:1px solid rgba(255,215,0,.35);border-radius:14px;background:rgba(15,23,42,.78);color:#fff;text-align:left;cursor:pointer;transition:.2s}
 .home-story-card:hover,.home-story-card:focus-visible{border-color:#FFD700;transform:translateY(-2px);outline:none}
 .home-story-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#080d1c}
-.home-story-body{padding:10px 12px}
+.home-story-body{display:block;padding:10px 12px}
 .home-story-body strong{display:block;font-size:.9rem;margin-bottom:4px}
 .home-story-body small{color:#cbd5e1;font-size:.78rem;line-height:1.35}
+.home-story-body .home-news-badge{color:#fde047;font-weight:800;margin-bottom:3px}
 .home-more-link{color:#fde047;background:none;border:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 .home-scroll-hint{display:none;color:#cbd5e1;font-size:.75rem}
 .oraculos-intro{margin-bottom:18px;color:#cbd5e1;line-height:1.5}
@@ -217,7 +220,7 @@ footer{width:100%;max-width:980px;display:flex;align-items:center;justify-conten
 .admin-checkbox{display:flex;align-items:center;gap:9px;margin-top:12px}.admin-checkbox input{width:auto;accent-color:#FFD700}
 .admin-close{float:right;background:transparent;border:1px solid rgba(255,215,0,.5);color:#FFD700;border-radius:8px;padding:5px 10px;cursor:pointer}
 .admin-manage{margin-top:22px;border-top:1px solid rgba(255,215,0,.3);padding-top:16px}.admin-manage h3{color:#fde047;font-size:1rem;margin-bottom:8px}.admin-items{display:flex;flex-direction:column;gap:8px;margin-top:10px}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,215,0,.2);border-radius:10px;padding:10px}.admin-item-title{font-size:.84rem;color:#f8fafc;line-height:1.4}.admin-item-actions{display:flex;gap:6px;flex:0 0 auto}.admin-item-actions button{border:1px solid rgba(255,215,0,.45);background:rgba(255,215,0,.12);color:#fde047;padding:6px 9px;border-radius:8px;cursor:pointer;font-weight:700}.admin-item-actions .admin-delete{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.1);color:#fecaca}
-@media(max-width:760px){.home-explore-grid{grid-template-columns:1fr}.home-entry-card{min-height:96px}.home-more-grid{grid-auto-columns:minmax(220px,82%);grid-auto-flow:column;grid-template-columns:none;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory}.home-story-card{scroll-snap-align:start}.home-scroll-hint{display:inline-block}}
+@media(max-width:760px){.home-explore-grid{grid-template-columns:1fr}.home-entry-card{min-height:96px}.home-section-title{flex-wrap:wrap}.home-more-grid{grid-auto-columns:minmax(220px,82%);grid-auto-flow:column;grid-template-columns:none;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory}.home-story-card{scroll-snap-align:start}.home-scroll-hint{display:inline-block}.home-more-link{margin-left:auto}}
 @media(max-width:560px){.admin-grid{grid-template-columns:1fr}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-box{padding:15px}.destaque-thumb{width:100%;min-width:0;order:2}.destaque-tv-info{min-width:100%}.destaque-tv .btn{width:100% !important;order:3}.baralho-cartas{grid-template-columns:repeat(3,minmax(0,1fr))}.home-section-title h2{font-size:1.08rem}}
 
 </style>
@@ -274,9 +277,9 @@ footer{width:100%;max-width:980px;display:flex;align-items:center;justify-conten
         </button>
       </div>
 
-      <section class="home-more" id="home-microdramas" style="display:none" aria-labelledby="home-microdramas-title">
-        <div class="home-section-title"><h2 id="home-microdramas-title">Mais microdramas</h2><span class="home-scroll-hint">Deslize para ver mais →</span><button type="button" class="home-more-link" onclick="abrirCatalogoMicrodramas()">Ver catálogo completo</button></div>
-        <div class="home-more-grid" id="home-microdramas-grid" aria-label="Outros microdramas da TV Reluz"></div>
+      <section class="home-more" id="home-microdramas" aria-labelledby="home-microdramas-title">
+        <div class="home-section-title"><div><h2 id="home-microdramas-title">Novidades da TV Reluz</h2><p class="home-news-subtitle">Novos microdramas e episódios recém-publicados</p></div><span class="home-scroll-hint">Deslize para ver mais →</span><button type="button" class="home-more-link" onclick="abrirCatalogoMicrodramas()">Ver catálogo completo</button></div>
+        <div class="home-more-grid" id="home-microdramas-grid" aria-label="Novidades de microdramas da TV Reluz"></div>
       </section>
     </div>
 
@@ -794,22 +797,34 @@ function abrirMicrodramaDestaque(){
 function renderHomeMicrodramas(){
   var section=document.getElementById('home-microdramas'),grid=document.getElementById('home-microdramas-grid');
   if(!section||!grid)return;
-  var extras=gruposCatalogo(CATALOGO.filter(function(item){return item.category==='Microdramas'})).filter(function(g){return g.title.toLocaleLowerCase('pt-BR')!=='o tesouro do riacho'}).slice(0,3);
+  var extras=gruposCatalogo(CATALOGO.filter(function(item){return item.category==='Microdramas'})).map(function(g){
+    var maisNovo=null;
+    g.episodes.forEach(function(ep){
+      var data=Date.parse(ep.updatedAt||ep.createdAt||'');
+      if(Number.isFinite(data)&&(!maisNovo||data>maisNovo.data))maisNovo={episode:ep,data:data};
+    });
+    return maisNovo?{group:g,episode:maisNovo.episode,data:maisNovo.data}:null;
+  }).filter(Boolean).sort(function(a,b){return b.data-a.data}).slice(0,3);
   window.homeMicrodramasShown=extras;
-  if(!extras.length){section.style.display='none';grid.innerHTML='';return}
+  if(!extras.length){section.style.display='block';grid.innerHTML='<p class="home-news-empty">Novos microdramas e episódios serão destacados aqui assim que forem publicados.</p>';return}
   section.style.display='block';
-  grid.innerHTML=extras.map(function(g,i){
-    var ep=g.episodes[0],id=youtubeId(ep.url),cover=ep.cover||(id?'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/maxresdefault.jpg':'');
+  grid.innerHTML=extras.map(function(item,i){
+    var g=item.group,ep=item.episode,id=youtubeId(ep.url),cover=ep.cover||(id?'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/maxresdefault.jpg':'');
     var fallback=!ep.cover&&id?' data-fallback="https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg"':'';
     var count=g.episodes.length;
-    return '<button type="button" class="home-story-card" data-home-story="'+i+'" aria-label="Abrir '+esc(g.title)+'"><img loading="lazy" src="'+esc(cover)+'"'+fallback+' alt="Capa de '+esc(g.title)+'"><span class="home-story-body"><strong>'+esc(g.title)+'</strong><small>Microdrama'+(count>1?' • '+count+' partes':'')+'</small></span></button>';
+    var novidade=ep.part?'Novo episódio • Parte '+esc(ep.part):'Novo microdrama';
+    var dataLabel=new Date(item.data).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
+    return '<button type="button" class="home-story-card" data-home-story="'+i+'" aria-label="Abrir '+esc(g.title)+'"><img loading="lazy" src="'+esc(cover)+'"'+fallback+' alt="Capa de '+esc(g.title)+'"><span class="home-story-body"><strong>'+esc(g.title)+'</strong><small class="home-news-badge">'+novidade+'</small><small>'+count+' '+(count===1?'parte':'partes')+' • '+dataLabel+'</small></span></button>';
   }).join('');
   grid.querySelectorAll('img[data-fallback]').forEach(function(img){img.addEventListener('error',function(){img.onerror=null;img.src=img.dataset.fallback})});
   grid.querySelectorAll('[data-home-story]').forEach(function(card){card.addEventListener('click',function(){abrirMicrodramaHome(Number(card.dataset.homeStory))})});
 }
 function abrirMicrodramaHome(i){
-  var g=(window.homeMicrodramasShown||[])[i];if(!g)return;
-  mudarAba('aba-tv');mudarCategoria(g.category);selecionarGrupo(g,true);
+  var novidade=(window.homeMicrodramasShown||[])[i];if(!novidade)return;
+  var g=novidade.group;
+  mudarAba('aba-tv');mudarCategoria(g.category);selecionarGrupo(g,false);
+  var episodio=g.episodes.indexOf(novidade.episode);
+  if(episodio>=0)selecionarEpisodio(episodio,true);
 }
 function linkExternoSeguro(value,domains){
   try{var u=new URL(String(value||''));var host=u.hostname.toLowerCase();if(u.protocol!=='https:')return '';return domains.some(function(domain){return host===domain||host.endsWith('.'+domain)})?u.href:''}catch(e){return ''}
