@@ -69,7 +69,7 @@ header p{color:#e2e8f0;font-size:1.05rem;line-height:1.5}
 }
 
 .destaque-tv{
-  margin-top:24px;background:linear-gradient(135deg,rgba(15,23,42,.82),rgba(30,27,75,.82));
+  margin:0 0 28px;background:linear-gradient(135deg,rgba(15,23,42,.82),rgba(30,27,75,.82));
   backdrop-filter:blur(16px);border:1.5px solid rgba(255,215,0,.68);border-radius:20px;
   padding:18px 22px;display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
   box-shadow:0 14px 34px rgba(0,0,0,.45);
@@ -78,9 +78,42 @@ header p{color:#e2e8f0;font-size:1.05rem;line-height:1.5}
 .destaque-tag{display:inline-block;background:rgba(255,215,0,.2);border:1px solid #FFD700;color:#FFD700;font-size:10px;font-weight:800;padding:3px 10px;border-radius:99px;letter-spacing:1px;margin-bottom:8px}
 .destaque-tv h3{color:#fff;font-size:1.28rem;margin-bottom:4px}
 .destaque-tv p{color:#cbd5e1;font-size:.88rem;line-height:1.4}
-.destaque-thumb{position:relative;width:190px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid rgba(255,215,0,.55);cursor:pointer}
+.destaque-thumb{position:relative;width:min(38%,360px);min-width:230px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid rgba(255,215,0,.55);cursor:pointer}
 .destaque-thumb img{width:100%;height:100%;object-fit:cover}
 .destaque-play{position:absolute;inset:0;background:rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;font-size:28px;color:#FFD700}
+.home-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 14px}
+.home-section-title h2{color:#fff;font-size:1.25rem}
+.home-explore-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.home-entry-card{width:100%;min-width:0;min-height:132px;text-align:left;color:inherit;background:rgba(15,23,42,.72);border:1px solid rgba(255,215,0,.42);border-radius:16px;padding:17px;display:flex;align-items:center;gap:14px;cursor:pointer;transition:.2s}
+.home-entry-card:hover,.home-entry-card:focus-visible{transform:translateY(-2px);border-color:#FFD700;box-shadow:0 10px 24px rgba(255,215,0,.2);outline:none}
+.home-entry-icon{width:52px;height:52px;flex:0 0 52px;border:1px solid rgba(255,215,0,.48);border-radius:14px;background:rgba(255,215,0,.12);display:grid;place-items:center;font-size:27px}
+.home-entry-card strong{display:block;color:#fff;font-size:1rem;line-height:1.25;margin-bottom:5px}
+.home-entry-card small{display:block;color:#cbd5e1;font-size:.82rem;line-height:1.4}
+.home-entry-arrow{display:block;color:#FFD700;font-size:.78rem;font-weight:800;margin-top:8px}
+.home-more{margin-top:24px}
+.home-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.home-story-card{min-width:0;overflow:hidden;border:1px solid rgba(255,215,0,.35);border-radius:14px;background:rgba(15,23,42,.78);color:#fff;text-align:left;cursor:pointer;transition:.2s}
+.home-story-card:hover,.home-story-card:focus-visible{border-color:#FFD700;transform:translateY(-2px);outline:none}
+.home-story-card img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#080d1c}
+.home-story-body{padding:10px 12px}
+.home-story-body strong{display:block;font-size:.9rem;margin-bottom:4px}
+.home-story-body small{color:#cbd5e1;font-size:.78rem;line-height:1.35}
+.home-more-link{color:#fde047;background:none;border:0;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.home-scroll-hint{display:none;color:#cbd5e1;font-size:.75rem}
+.oraculos-intro{margin-bottom:18px;color:#cbd5e1;line-height:1.5}
+.oraculos-grid .card{min-height:112px}
+.oraculos-em-breve{cursor:default;opacity:.92}
+.oraculos-em-breve:hover{transform:none;background:rgba(15,23,42,.64);border-color:rgba(255,215,0,.45);box-shadow:0 10px 28px rgba(0,0,0,.35)}
+.baralho-instrucoes{color:#cbd5e1;line-height:1.5;margin:8px 0 14px}
+.baralho-cartas{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:14px}
+.baralho-carta{min-height:90px;border:1px solid rgba(255,215,0,.48);border-radius:12px;background:linear-gradient(145deg,rgba(255,215,0,.16),rgba(15,23,42,.9));color:#fde047;font-size:1.5rem;font-weight:800;cursor:pointer;transition:.2s}
+.baralho-carta:hover,.baralho-carta:focus-visible{border-color:#FFD700;transform:translateY(-2px);outline:none}
+.baralho-carta small{display:block;color:#cbd5e1;font-size:.65rem;font-weight:600;margin-top:5px}
+.baralho-carta.revelada{background:rgba(255,215,0,.12);color:#fff;cursor:default}
+.baralho-leitura{display:none;margin-top:18px;padding:16px;border:1px solid rgba(255,215,0,.4);border-radius:14px;background:rgba(15,23,42,.7)}
+.baralho-leitura h3{color:#FFD700;margin-bottom:10px}
+.baralho-leitura-item{padding:10px 0;border-bottom:1px solid rgba(255,215,0,.18);line-height:1.45}
+.baralho-leitura-item:last-child{border-bottom:0}
 
 .tv-box{background:rgba(15,23,42,.8);backdrop-filter:blur(16px);border:1.5px solid rgba(255,215,0,.65);border-radius:22px;padding:22px;box-shadow:0 16px 40px rgba(0,0,0,.45)}
 .tv-topo{display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px;margin-bottom:16px;padding-bottom:14px;border-bottom:1px solid rgba(255,215,0,.2)}
@@ -147,7 +180,10 @@ textarea{min-height:58px;resize:vertical}
 .recado-autor{font-weight:700;color:#fde047}
 .recado-tag{background:rgba(255,215,0,.12);color:#fef08a;padding:1px 7px;border-radius:8px;font-size:.7rem}
 .recado-texto{color:#e2e8f0;font-size:.84rem;line-height:1.4}
-footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position:relative;z-index:5}
+footer{width:100%;max-width:980px;display:flex;align-items:center;justify-content:center;gap:12px;flex-wrap:wrap;text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position:relative;z-index:5}
+.footer-credit{flex:1;text-align:center}
+.footer-admin{flex:0 0 auto;border:0;background:transparent;color:rgba(226,232,240,.72);font:inherit;font-size:.74rem;padding:6px 8px;cursor:pointer;opacity:.72}
+.footer-admin:hover,.footer-admin:focus-visible{color:#fde047;opacity:1;text-decoration:underline;text-underline-offset:3px;outline:none}
 @media print{body{background:#1e3a8a !important;-webkit-print-color-adjust:exact;print-color-adjust:exact}#ceu,.navbar,.voltar,.btn-pdf,#abas-wrapper,footer{display:none !important}#res{display:block !important;border:2px solid #FFD700;background:#0f172a !important}}
 
 .tv-player-shell{width:100%;max-width:720px;margin:18px auto 0}
@@ -176,89 +212,14 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
 .admin-dialog{width:min(100%,600px);max-height:92vh;overflow:auto;background:#111a32;border:1.5px solid #FFD700;border-radius:18px;padding:22px;box-shadow:0 18px 50px #000}
 .admin-dialog h2{color:#FFD700;margin-bottom:7px}
 .admin-note{color:#cbd5e1;font-size:.83rem;line-height:1.45;margin:0 0 12px}
+.admin-gate{max-width:420px;margin:20px auto;padding:16px;border:1px solid rgba(255,215,0,.35);border-radius:12px;background:rgba(255,255,255,.04)}
 .admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .admin-checkbox{display:flex;align-items:center;gap:9px;margin-top:12px}.admin-checkbox input{width:auto;accent-color:#FFD700}
 .admin-close{float:right;background:transparent;border:1px solid rgba(255,215,0,.5);color:#FFD700;border-radius:8px;padding:5px 10px;cursor:pointer}
 .admin-manage{margin-top:22px;border-top:1px solid rgba(255,215,0,.3);padding-top:16px}.admin-manage h3{color:#fde047;font-size:1rem;margin-bottom:8px}.admin-items{display:flex;flex-direction:column;gap:8px;margin-top:10px}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,215,0,.2);border-radius:10px;padding:10px}.admin-item-title{font-size:.84rem;color:#f8fafc;line-height:1.4}.admin-item-actions{display:flex;gap:6px;flex:0 0 auto}.admin-item-actions button{border:1px solid rgba(255,215,0,.45);background:rgba(255,215,0,.12);color:#fde047;padding:6px 9px;border-radius:8px;cursor:pointer;font-weight:700}.admin-item-actions .admin-delete{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.1);color:#fecaca}
-@media(max-width:560px){.admin-grid{grid-template-columns:1fr}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-box{padding:15px}}
-@media (max-width: 600px) {
-  .navbar {
-    top: 6px;
-    padding: 10px 12px;
-    margin: 6px 0 18px;
-    gap: 8px;
-    justify-content: center;
-  }
+@media(max-width:760px){.home-explore-grid{grid-template-columns:1fr}.home-entry-card{min-height:96px}.home-more-grid{grid-auto-columns:minmax(220px,82%);grid-auto-flow:column;grid-template-columns:none;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory}.home-story-card{scroll-snap-align:start}.home-scroll-hint{display:inline-block}}
+@media(max-width:560px){.admin-grid{grid-template-columns:1fr}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-box{padding:15px}.destaque-thumb{width:100%;min-width:0;order:2}.destaque-tv-info{min-width:100%}.destaque-tv .btn{width:100% !important;order:3}.baralho-cartas{grid-template-columns:repeat(3,minmax(0,1fr))}.home-section-title h2{font-size:1.08rem}}
 
-  .brand {
-    width: 100%;
-    justify-content: center;
-  }
-
-  .nav-links {
-    width: 100%;
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-  }
-
-  .nav-btn {
-    width: 100%;
-    min-height: 40px;
-    padding: 8px 5px;
-    font-size: .78rem;
-    line-height: 1.2;
-  }
-
-  .btn-membro {
-    width: 100%;
-    min-height: 42px;
-  }
-}
-  @media (max-width: 600px) {
-  .grid {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .card {
-    width: 100%;
-    min-width: 0;
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-    padding: 16px;
-  }
-
-  .card-esq {
-    width: 100%;
-    min-width: 0;
-  }
-
-  .card-esq > div:last-child {
-    min-width: 0;
-  }
-
-  .card-cta {
-    justify-self: end;
-    max-width: 100%;
-    white-space: normal;
-    text-align: center;
-  }
-}
-  @media (max-width: 600px) {
-  .catalog-tabs {
-    flex-wrap: wrap;
-    overflow: visible;
-    padding-bottom: 8px;
-  }
-
-  .catalog-tab {
-    flex: 0 1 auto;
-    max-width: 100%;
-    white-space: normal;
-    text-align: center;
-  }
-}
 </style>
 </head>
 <body>
@@ -270,11 +231,10 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
     <span class="brand-name">Sinais do Invisível</span>
   </a>
   <div class="nav-links">
-    <button type="button" class="nav-btn ativo" id="nav-aba-inicio" onclick="mudarAba('aba-inicio')">Início (Oráculos)</button>
+    <button type="button" class="nav-btn ativo" id="nav-aba-inicio" onclick="mudarAba('aba-inicio')">Início</button>
     <button type="button" class="nav-btn" id="nav-aba-tv" onclick="mudarAba('aba-tv')">TV Reluz</button>
     <button type="button" class="nav-btn" id="nav-aba-livros" onclick="mudarAba('aba-livros')">Livros & Meditações</button>
     <button type="button" class="nav-btn" id="nav-aba-mural" onclick="mudarAba('aba-mural')">Mural & Contato</button>
-    <button type="button" class="nav-btn" onclick="abrirAdmin()">⚙️ Admin</button>
   </div>
   <button type="button" class="btn-membro" id="btn-area-membro" onclick="abrirModalCadastro()">Entrar / Cadastrar</button>
 </nav>
@@ -284,55 +244,53 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
     <header id="cabecalho-portal">
       <div class="sub-topo">CONEXÃO • SABEDORIA • ESPIRITUALIDADE</div>
       <h1>Sinais do Invisível</h1>
-      <p>Descubra as respostas que a vida reserva para você</p>
+      <p>Histórias de fé, reflexão e espiritualidade para acompanhar você</p>
     </header>
 
     <div id="aba-inicio" class="aba-conteudo ativa">
-      <div class="grid">
-        <div class="card" onclick="tela('m1')">
-          <div class="card-esq">
-            <div class="card-ico">🧭</div>
-            <div><h2>Diagnóstico Espiritual</h2><p>Avalie sua energia e encontre equilíbrio espiritual</p></div>
-          </div>
-          <span class="card-cta">Iniciar Avaliação →</span>
-        </div>
-
-        <div class="card" onclick="tela('m2')">
-          <div class="card-esq">
-            <div class="card-ico">✨</div>
-            <div><h2>Oráculo Gratuito</h2><p>Consulte os sinais e receba orientação diária</p></div>
-          </div>
-          <span class="card-cta">Tirar uma Carta →</span>
-        </div>
-
-        <div class="card" onclick="tela('m3')">
-          <div class="card-esq">
-            <div class="card-ico">🌙</div>
-            <div><h2>Interpretação de Sonhos</h2><p>Desvende os mistérios e mensagens do seu inconsciente</p></div>
-          </div>
-          <span class="card-cta">Interpretar Sonho →</span>
-        </div>
-
-        <div class="card" onclick="tela('m4')">
-          <div class="card-esq">
-            <div class="card-ico">📖</div>
-            <div><h2>Jornada Espiritual</h2><p>Trilhe um caminho de evolução e autoconhecimento</p></div>
-          </div>
-          <span class="card-cta">Iniciar Jornada →</span>
-        </div>
-      </div>
-
       <div class="destaque-tv">
         <div class="destaque-tv-info">
-          <span class="destaque-tag">TV RELUZ • ESTREIA EXCLUSIVA</span>
-          <h3>O Tesouro do Riacho — Parte 1</h3>
-          <p>Assista ao novo microdrama de fé, família e mistério</p>
+          <span class="destaque-tag">TV RELUZ • EM DESTAQUE</span>
+          <h3>O Tesouro do Riacho</h3>
+          <p>Microdrama de fé, família e mistério. Entre na história pela Parte 1.</p>
         </div>
-        <div class="destaque-thumb" onclick="mudarAba('aba-tv')">
+        <div class="destaque-thumb" role="button" tabindex="0" onclick="abrirMicrodramaDestaque()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirMicrodramaDestaque()}">
           <img src="https://i.ytimg.com/vi/W7MTfM85XZE/maxresdefault.jpg" alt="O Tesouro do Riacho">
           <div class="destaque-play">▶</div>
         </div>
-        <button type="button" class="btn" style="width:auto;margin:0;padding:12px 22px" onclick="mudarAba('aba-tv')">Assistir Agora</button>
+        <button type="button" class="btn" style="width:auto;margin:0;padding:12px 22px" onclick="abrirMicrodramaDestaque()">Assistir à história</button>
+      </div>
+
+      <div class="home-section-title"><h2>Explore o portal</h2></div>
+      <div class="home-explore-grid">
+        <button type="button" class="home-entry-card" onclick="mudarAba('aba-oraculos')">
+          <span class="home-entry-icon">✨</span><span><strong>Oráculos e Autoconhecimento</strong><small>Explore cinco experiências de reflexão e espiritualidade.</small><span class="home-entry-arrow">Ver as ferramentas →</span></span>
+        </button>
+        <button type="button" class="home-entry-card" onclick="mudarAba('aba-tv')">
+          <span class="home-entry-icon">🎬</span><span><strong>TV Reluz</strong><small>Microdramas, filmes, trailers e histórias.</small><span class="home-entry-arrow">Abrir catálogo →</span></span>
+        </button>
+        <button type="button" class="home-entry-card" onclick="mudarAba('aba-livros')">
+          <span class="home-entry-icon">📖</span><span><strong>Livros &amp; Meditações</strong><small>Conheça as obras e os conteúdos de reflexão.</small><span class="home-entry-arrow">Conhecer as obras →</span></span>
+        </button>
+      </div>
+
+      <section class="home-more" id="home-microdramas" style="display:none" aria-labelledby="home-microdramas-title">
+        <div class="home-section-title"><h2 id="home-microdramas-title">Mais microdramas</h2><span class="home-scroll-hint">Deslize para ver mais →</span><button type="button" class="home-more-link" onclick="abrirCatalogoMicrodramas()">Ver catálogo completo</button></div>
+        <div class="home-more-grid" id="home-microdramas-grid" aria-label="Outros microdramas da TV Reluz"></div>
+      </section>
+    </div>
+
+    <div id="aba-oraculos" class="aba-conteudo">
+      <button type="button" class="voltar" onclick="mudarAba('aba-inicio')">← Voltar ao início</button>
+      <span class="destaque-tag">ORÁCULOS E AUTOCONHECIMENTO</span>
+      <h2 style="color:#fff;font-size:1.55rem;margin:4px 0 8px">Escolha sua experiência</h2>
+      <p class="oraculos-intro">Cada ferramenta oferece um caminho diferente para refletir, buscar inspiração e explorar suas perguntas.</p>
+      <div class="grid oraculos-grid">
+        <button type="button" class="card" onclick="tela('m1')"><span class="card-esq"><span class="card-ico">🧭</span><span><h2>Diagnóstico Espiritual</h2><p>Avalie sua energia e encontre equilíbrio espiritual.</p></span></span><span class="card-cta">Iniciar →</span></button>
+        <button type="button" class="card" onclick="tela('m2')"><span class="card-esq"><span class="card-ico">✨</span><span><h2>Oráculo do Dia</h2><p>Escolha um tema e receba uma mensagem de reflexão.</p></span></span><span class="card-cta">Receber mensagem →</span></button>
+        <button type="button" class="card" onclick="tela('m3')"><span class="card-esq"><span class="card-ico">🌙</span><span><h2>Interpretação de Sonhos</h2><p>Reflita sobre sonhos e sinais que chamaram sua atenção.</p></span></span><span class="card-cta">Explorar →</span></button>
+        <button type="button" class="card" onclick="tela('m4')"><span class="card-esq"><span class="card-ico">📖</span><span><h2>Jornada Espiritual</h2><p>Trilhe um caminho interativo de autoconhecimento.</p></span></span><span class="card-cta">Iniciar →</span></button>
+        <button type="button" class="card" onclick="tela('m5')"><span class="card-esq"><span class="card-ico">🃏</span><span><h2>Baralho Cigano</h2><p>Escolha cartas e conheça seus significados em uma leitura simbólica.</p></span></span><span class="card-cta">Fazer tiragem →</span></button>
       </div>
     </div>
 
@@ -419,7 +377,7 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
   </div>
 
   <div id="m1" class="painel">
-    <button type="button" class="voltar" onclick="tela('inicio')">← Voltar</button>
+    <button type="button" class="voltar" onclick="tela('oraculos')">← Voltar às ferramentas</button>
     <h2 style="color:#FFD700">🧭 Diagnóstico Espiritual</h2>
     <label>1. O que mais inquieta seu coração hoje?</label>
     <select id="d1"><option>Saudade de alguém que já partiu</option><option>Dúvida sobre minha missão de vida</option><option>Cansaço emocional e sensibilidade espiritual</option><option>Curiosidade sobre a transição planetária</option></select>
@@ -431,7 +389,7 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
   </div>
 
   <div id="m2" class="painel">
-    <button type="button" class="voltar" onclick="tela('inicio')">← Voltar</button>
+    <button type="button" class="voltar" onclick="tela('oraculos')">← Voltar às ferramentas</button>
     <h2 style="color:#FFD700">✨ Oráculo do Dia</h2>
     <label>Para qual área você pede uma palavra de luz?</label>
     <select id="o1"><option>Paz interior e equilíbrio</option><option>Consolo e esperança</option><option>Propósito e decisões</option><option>Proteção espiritual</option></select>
@@ -441,7 +399,7 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
   </div>
 
   <div id="m3" class="painel">
-    <button type="button" class="voltar" onclick="tela('inicio')">← Voltar</button>
+    <button type="button" class="voltar" onclick="tela('oraculos')">← Voltar às ferramentas</button>
     <h2 style="color:#FFD700">🌙 Sinais e Sonhos</h2>
     <label>Descreva o sonho ou sinal que chamou sua atenção:</label>
     <textarea id="s1" placeholder="Escreva aqui..."></textarea>
@@ -449,7 +407,7 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
   </div>
 
   <div id="m4" class="painel">
-    <button type="button" class="voltar" onclick="tela('inicio')">← Voltar</button>
+    <button type="button" class="voltar" onclick="tela('oraculos')">← Voltar às ferramentas</button>
     <h2 style="color:#FFD700">📖 Jornada Interativa</h2>
     <label>Ao entardecer, você encontra uma bifurcação iluminada. Qual caminho escolhe?</label>
     <select id="j1"><option>A floresta antiga com animais guardiões</option><option>O caminho de um hospital espiritual de luz</option><option>O observatório que mostra o futuro da Terra</option></select>
@@ -458,10 +416,22 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
     <button type="button" class="btn" onclick="enviar('m4')">Descobrir Desfecho</button>
   </div>
 
+  <div id="m5" class="painel">
+    <button type="button" class="voltar" onclick="tela('oraculos')">← Voltar às ferramentas</button>
+    <h2 style="color:#FFD700">🃏 Baralho Cigano</h2>
+    <p class="baralho-instrucoes">Escolha uma carta para uma reflexão breve ou três cartas para explorar temas que se relacionam. As cartas são embaralhadas a cada tiragem.</p>
+    <label for="baralho-quantidade">Tipo de tiragem</label>
+    <select id="baralho-quantidade"><option value="1">Uma carta</option><option value="3">Três cartas</option></select>
+    <button type="button" class="btn" id="baralho-embaralhar" onclick="embaralharBaralho()">Embaralhar e escolher cartas</button>
+    <div id="baralho-cartas" class="baralho-cartas" aria-label="Escolha as cartas viradas para baixo"></div>
+    <div id="baralho-leitura" class="baralho-leitura" aria-live="polite"></div>
+    <p class="admin-note" style="margin-top:12px">Leitura simbólica para reflexão pessoal; não é uma previsão garantida nem substitui suas próprias decisões.</p>
+  </div>
+
   <div id="load" class="painel" style="text-align:center"><div class="spin"></div><p style="color:#FFD700;font-weight:700">Sintonizando sua resposta espiritual...</p></div>
 
   <div id="res" class="painel">
-    <button type="button" class="voltar" onclick="tela('inicio')">← Nova consulta</button>
+    <button type="button" class="voltar" onclick="tela('oraculos')">← Voltar às ferramentas</button>
     <h3 id="rt" style="color:#FFD700;font-size:1.35rem;margin-bottom:12px"></h3>
     <div id="rm" style="line-height:1.7"></div>
     <div class="livro"><img id="rc" src=""><div style="flex:1"><span style="font-size:11px;color:#FFD700;font-weight:700">LEITURA RECOMENDADA • KINDLE UNLIMITED</span><h4 id="rl" style="color:#FFD700;margin:4px 0"></h4><p id="rg" style="font-size:.9rem;color:#f1f5f9"></p><a id="ra" href="#" target="_blank" class="kindle">Ler no Kindle / Amazon →</a></div></div>
@@ -473,15 +443,23 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
   </div>
 </div>
 
-<footer>Obras de Edir Bertuccelli Novo • Portal Sinais do Invisível & TV Reluz</footer>
+<footer><span class="footer-credit">Obras de Edir Bertuccelli Novo • Portal Sinais do Invisível &amp; TV Reluz</span><button type="button" class="footer-admin" onclick="abrirAdmin()" aria-label="Abrir área administrativa">⚙ Admin</button></footer>
 
 <div id="modal-admin" class="admin-modal" role="dialog" aria-modal="true" aria-labelledby="admin-title">
   <div class="admin-dialog">
     <button type="button" class="admin-close" onclick="fecharAdmin()">Fechar</button>
     <h2 id="admin-title">⚙️ Painel administrativo</h2>
+    <div id="admin-gate" class="admin-gate">
+      <p class="admin-note">Digite a senha administrativa para abrir o painel.</p>
+      <label for="admin-login-password">Senha administrativa</label>
+      <input id="admin-login-password" type="password" autocomplete="current-password" required>
+      <button type="button" class="btn" id="admin-login-button" onclick="validarAcessoAdmin()">Entrar no painel</button>
+      <p id="admin-login-status" class="catalog-status" aria-live="polite"></p>
+    </div>
+    <div id="admin-content" style="display:none">
     <p class="admin-note">Cadastre novos títulos e corrija ou remova os existentes. Use links do YouTube. Links de e-book na Amazon e do livro físico na UICLAP são opcionais. Série, número da parte e exigência de cadastro também são opcionais. Uma categoria nova digitada aqui vira uma nova aba do catálogo.</p>
     <form id="form-admin" onsubmit="salvarTituloAdmin(event)">
-      <label>Senha administrativa</label><input id="admin-password" type="password" autocomplete="current-password" required>
+      <input id="admin-password" type="hidden">
       <div class="admin-grid">
         <div><label>Categoria</label><input id="admin-category" list="admin-category-options" required maxlength="80" placeholder="Escolha ou digite uma categoria"><datalist id="admin-category-options"></datalist></div>
         <div><label>Número da parte (opcional)</label><input id="admin-part" type="number" min="1" max="99" placeholder="Ex.: 1"></div>
@@ -489,8 +467,8 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
       <label>Título ou nome da série</label><input id="admin-title-input" required maxlength="160" placeholder="Nome do filme ou da série">
       <label>Link do YouTube</label><input id="admin-url" type="url" required placeholder="https://www.youtube.com/watch?v=...">
       <div class="admin-grid">
-        <div><label>Link do e-book na Amazon (opcional)</label><input id="admin-amazon-url" type="text" placeholder="https://www.amazon.com.br/..." autocomplete="url"></div>
-        <div><label>Link do livro físico na UICLAP (opcional)</label><input id="admin-uiclap-url" type="text" placeholder="https://loja.uiclap.com/..." autocomplete="url"></div>
+        <div><label>Link do e-book na Amazon (opcional)</label><input id="admin-amazon-url" type="url" placeholder="https://www.amazon.com.br/..." autocomplete="url"></div>
+        <div><label>Link do livro físico na UICLAP (opcional)</label><input id="admin-uiclap-url" type="url" placeholder="https://loja.uiclap.com/..." autocomplete="url"></div>
       </div>
       <div class="admin-grid">
         <div><label>Subcategoria (opcional)</label><input id="admin-subtitle" maxlength="120"></div>
@@ -508,6 +486,7 @@ footer{text-align:center;margin-top:34px;font-size:.82rem;color:#e0f2fe;position
       <input id="admin-list-search" type="search" placeholder="Buscar título ou categoria..." oninput="renderAdminItems()" aria-label="Buscar títulos cadastrados">
       <div id="admin-items" class="admin-items"></div>
     </section>
+    </div>
   </div>
 </div>
 
@@ -635,7 +614,7 @@ criarRaio();
 })();
 
 function mudarAba(abaId){
-  ['m1','m2','m3','m4','load','res'].forEach(function(k){
+  ['m1','m2','m3','m4','m5','load','res'].forEach(function(k){
     var el=document.getElementById(k);if(el)el.style.display='none';
   });
   var wrap=document.getElementById('abas-wrapper');
@@ -646,18 +625,19 @@ function mudarAba(abaId){
   document.querySelectorAll('.nav-btn').forEach(function(el){el.classList.remove('ativo')});
   var alvo=document.getElementById(abaId);
   if(alvo)alvo.classList.add('ativa');
-  var navBtn=document.getElementById('nav-'+abaId);
+  var navBtn=document.getElementById('nav-'+(abaId==='aba-oraculos'?'aba-inicio':abaId));
   if(navBtn)navBtn.classList.add('ativo');
   window.scrollTo({top:0,behavior:'smooth'});
 }
 
 function tela(id){
   if(id==='inicio'){mudarAba('aba-inicio');return;}
+  if(id==='oraculos'){mudarAba('aba-oraculos');return;}
   var wrap=document.getElementById('abas-wrapper');
   if(wrap)wrap.style.display='none';
   var cab=document.getElementById('cabecalho-portal');
   if(cab)cab.style.display='none';
-  ['m1','m2','m3','m4','load','res'].forEach(function(k){
+  ['m1','m2','m3','m4','m5','load','res'].forEach(function(k){
     var el=document.getElementById(k);if(el)el.style.display=(k===id)?'block':'none';
   });
   window.scrollTo({top:0,behavior:'smooth'});
@@ -674,7 +654,72 @@ var playerDeveReproduzir=false;
 var adminEditingKey=null;
 var tituloAssistindo=null;
 var ROTULOS_CATEGORIAS={'Book Trailers do Autor':'Trailers de Livros','Filmes Espíritas':'Filmes','Histórias Narradas (IA)':'Animações e Histórias'};
+var BARALHO_CIGANO=[
+  {nome:'Cavaleiro',icone:'🐎',tema:'movimento e novidades',reflexao:'Observe as novidades que chegam e os passos que você pode dar com atenção.'},
+  {nome:'Trevo',icone:'🍀',tema:'oportunidades e leveza',reflexao:'Pequenas oportunidades podem merecer atenção; avalie cada uma com serenidade.'},
+  {nome:'Navio',icone:'⛵',tema:'mudanças e novos horizontes',reflexao:'Pense em que mudança ou novo horizonte está chamando sua atenção.'},
+  {nome:'Casa',icone:'🏠',tema:'lar e segurança',reflexao:'Volte o olhar para suas bases, seus vínculos e aquilo que oferece acolhimento.'},
+  {nome:'Árvore',icone:'🌳',tema:'raízes e crescimento',reflexao:'Respeite seu tempo de crescimento e cuide das raízes que sustentam seus projetos.'},
+  {nome:'Nuvens',icone:'☁️',tema:'dúvidas e clareza',reflexao:'Se algo parece confuso, espere a névoa baixar antes de tirar conclusões.'},
+  {nome:'Cobra',icone:'🐍',tema:'cautela e discernimento',reflexao:'Aja com discernimento e observe a situação por mais de um ângulo.'},
+  {nome:'Caixão',icone:'⚰️',tema:'encerramentos e renovação',reflexao:'Reconhecer um ciclo que se encerra pode abrir espaço para uma nova etapa.'},
+  {nome:'Buquê',icone:'💐',tema:'alegria e gentileza',reflexao:'Perceba os gestos de carinho e as pequenas alegrias presentes no caminho.'},
+  {nome:'Foice',icone:'🌾',tema:'decisões e mudanças',reflexao:'Uma decisão pode pedir firmeza; considere as consequências antes de agir.'},
+  {nome:'Chicote',icone:'🪢',tema:'repetições e tensões',reflexao:'Observe padrões que se repetem e procure uma forma mais construtiva de responder.'},
+  {nome:'Pássaros',icone:'🐦',tema:'conversas e inquietações',reflexao:'Uma conversa tranquila pode ajudar a organizar pensamentos e diminuir ruídos.'},
+  {nome:'Criança',icone:'🧒',tema:'começos e curiosidade',reflexao:'Permita-se aprender com curiosidade e dar passos iniciais sem exigir perfeição.'},
+  {nome:'Raposa',icone:'🦊',tema:'estratégia e atenção',reflexao:'Planeje com cuidado e confira os detalhes antes de assumir compromissos.'},
+  {nome:'Urso',icone:'🐻',tema:'força e proteção',reflexao:'Reconheça seus recursos e use sua força com equilíbrio e generosidade.'},
+  {nome:'Estrelas',icone:'⭐',tema:'inspiração e esperança',reflexao:'Uma visão mais ampla pode renovar sua esperança e orientar seus próximos passos.'},
+  {nome:'Cegonha',icone:'🕊️',tema:'renovação e transição',reflexao:'Considere que mudanças graduais também podem conduzir a uma renovação importante.'},
+  {nome:'Cão',icone:'🐕',tema:'amizade e confiança',reflexao:'Valorize as relações de confiança e a ajuda sincera que existe ao seu redor.'},
+  {nome:'Torre',icone:'🏛️',tema:'estrutura e autonomia',reflexao:'Fortaleça seus limites e busque equilíbrio entre autonomia e convivência.'},
+  {nome:'Jardim',icone:'🌷',tema:'convivência e comunidade',reflexao:'A troca com outras pessoas pode trazer novas perspectivas e fortalecer vínculos.'},
+  {nome:'Montanha',icone:'⛰️',tema:'obstáculos e persistência',reflexao:'Diante de um desafio, divida o caminho em etapas possíveis e avance no seu ritmo.'},
+  {nome:'Caminhos',icone:'🛤️',tema:'escolhas e possibilidades',reflexao:'Compare possibilidades com calma e escolha de acordo com seus valores.'},
+  {nome:'Ratos',icone:'🐭',tema:'desgaste e preocupações',reflexao:'Identifique o que tem consumido sua energia e considere pequenos limites protetores.'},
+  {nome:'Coração',icone:'❤️',tema:'afeto e vínculos',reflexao:'Dê espaço ao afeto, lembrando também de cuidar dos próprios sentimentos.'},
+  {nome:'Anel',icone:'💍',tema:'compromissos e ciclos',reflexao:'Reflita sobre os compromissos que deseja manter e os acordos que pedem clareza.'},
+  {nome:'Livro',icone:'📚',tema:'aprendizado e conhecimento',reflexao:'Uma informação nova ou um estudo atento pode ajudar a compreender melhor a situação.'},
+  {nome:'Carta',icone:'✉️',tema:'mensagens e comunicação',reflexao:'Uma mensagem ou conversa pode trazer informação útil; escute e confira o contexto.'},
+  {nome:'Homem',icone:'👤',tema:'iniciativa e presença',reflexao:'Observe como a iniciativa, a presença ou uma figura masculina se relaciona com a questão.'},
+  {nome:'Mulher',icone:'👤',tema:'sensibilidade e presença',reflexao:'Observe como a sensibilidade, a presença ou uma figura feminina se relaciona com a questão.'},
+  {nome:'Lírios',icone:'⚜️',tema:'serenidade e maturidade',reflexao:'A experiência e a serenidade podem ajudar a encontrar uma resposta mais equilibrada.'},
+  {nome:'Sol',icone:'☀️',tema:'clareza e vitalidade',reflexao:'Reconheça o que já está claro e use sua energia para avançar com confiança.'},
+  {nome:'Lua',icone:'🌙',tema:'emoções e imaginação',reflexao:'Acolha suas emoções e diferencie intuição, desejo e preocupação.'},
+  {nome:'Chave',icone:'🗝️',tema:'soluções e descobertas',reflexao:'Procure a atitude concreta que pode abrir uma possibilidade ou esclarecer a questão.'},
+  {nome:'Peixes',icone:'🐟',tema:'recursos e movimento',reflexao:'Considere como seus recursos, talentos e trocas estão circulando neste momento.'},
+  {nome:'Âncora',icone:'⚓',tema:'estabilidade e constância',reflexao:'A constância pode ajudar, desde que não impeça você de ajustar o rumo quando necessário.'},
+  {nome:'Cruz',icone:'✝️',tema:'responsabilidades e fé',reflexao:'Reconheça o peso das responsabilidades e busque apoio para atravessar esta etapa.'}
+];
+var baralhoVisiveis=[],baralhoSelecionadas=[],baralhoQuantidade=1;
 function esc(v){return String(v||'').replace(/[&<>"']/g,function(ch){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]})}
+function embaralharBaralho(){
+  baralhoQuantidade=Number(document.getElementById('baralho-quantidade').value)||1;
+  baralhoSelecionadas=[];
+  baralhoVisiveis=BARALHO_CIGANO.slice();
+  for(var i=baralhoVisiveis.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var temp=baralhoVisiveis[i];baralhoVisiveis[i]=baralhoVisiveis[j];baralhoVisiveis[j]=temp}
+  baralhoVisiveis=baralhoVisiveis.slice(0,12);
+  var box=document.getElementById('baralho-cartas'),leitura=document.getElementById('baralho-leitura');
+  leitura.style.display='none';leitura.innerHTML='';
+  box.innerHTML=baralhoVisiveis.map(function(_,index){return '<button type="button" class="baralho-carta" data-carta-index="'+index+'" aria-label="Escolher carta fechada '+(index+1)+'">✦<small>Escolher</small></button>'}).join('');
+  box.querySelectorAll('[data-carta-index]').forEach(function(button){button.addEventListener('click',function(){revelarCartaBaralho(Number(button.dataset.cartaIndex),button)})});
+}
+function revelarCartaBaralho(index,button){
+  if(!baralhoVisiveis[index]||baralhoSelecionadas.length>=baralhoQuantidade)return;
+  var carta=baralhoVisiveis[index];
+  baralhoSelecionadas.push(carta);
+  button.classList.add('revelada');button.disabled=true;button.setAttribute('aria-label','Carta revelada: '+carta.nome);button.innerHTML=esc(carta.icone)+'<small>'+esc(carta.nome)+'</small>';
+  if(baralhoSelecionadas.length===baralhoQuantidade)mostrarLeituraBaralho();
+}
+function mostrarLeituraBaralho(){
+  var leitura=document.getElementById('baralho-leitura');
+  var posicoes=baralhoQuantidade===1?['Sua carta']:['Tema em foco','O que pede atenção','Caminho para refletir'];
+  var itens=baralhoSelecionadas.map(function(carta,index){return '<div class="baralho-leitura-item"><strong>'+esc(posicoes[index])+': '+esc(carta.nome)+' — '+esc(carta.tema)+'.</strong><br>'+esc(carta.reflexao)+'</div>'}).join('');
+  var sintese=baralhoQuantidade===3?'<p style="margin-top:10px;line-height:1.5">A tiragem reúne os temas de '+baralhoSelecionadas.map(function(c){return esc(c.tema)}).join(', ')+'. Reflita sobre como essas ideias se relacionam com a sua pergunta.</p>':'';
+  leitura.innerHTML='<h3>Leitura simbólica</h3>'+itens+sintese+'<p style="margin-top:12px;color:#cbd5e1;font-size:.82rem">Os significados são apresentados como apoio à reflexão, não como previsão garantida.</p>';
+  leitura.style.display='block';
+}
 function youtubeId(url){try{var u=new URL(url);if(!['youtube.com','www.youtube.com','m.youtube.com','youtu.be'].includes(u.hostname.toLowerCase()))return '';if(u.hostname.toLowerCase()==='youtu.be')return u.pathname.split('/').filter(Boolean)[0]||'';var seg=u.pathname.split('/').filter(Boolean);if(seg[0]==='watch')return u.searchParams.get('v')||'';if(['embed','shorts','live'].includes(seg[0]))return seg[1]||'';return ''}catch(e){return ''}}
 function preencherCategoriasAdmin(){
   var list=document.getElementById('admin-category-options');
@@ -708,15 +753,11 @@ function carregarCatalogo(){
     CATALOGO=Array.isArray(d)?d:[];
     CATEGORIAS=Array.from(new Set(CATALOGO.map(function(x){return String(x.category||'').trim()}).filter(Boolean)));
     categoriaAtual=CATEGORIAS[0]||'';
-    preencherCategoriasAdmin();renderCatalogo();renderAdminItems();
+    document.getElementById('catalog-status').innerText='';
+    preencherCategoriasAdmin();renderCatalogo();renderAdminItems();renderHomeMicrodramas();
     var first=gruposCatalogo(CATALOGO.filter(function(x){return x.category===categoriaAtual}))[0];
-if(first)selecionarGrupo(first,false);
-}).catch(function(error){
-  console.error('Falha ao carregar ou preparar o catálogo:',error);
-  if(!Array.isArray(CATALOGO)||!CATALOGO.length){
-    document.getElementById('catalog-status').innerText='Não foi possível carregar o catálogo. Atualize a página ou tente novamente.';
-  }
-});
+    if(first){try{selecionarGrupo(first,false)}catch(error){console.error('Não foi possível preparar o primeiro vídeo:',error)}}
+  }).catch(function(){document.getElementById('catalog-status').innerText='Não foi possível carregar o catálogo. Atualize a página ou tente novamente.'});
 }
 function renderCatalogo(){
   var tabs=document.getElementById('catalog-tabs'),grid=document.getElementById('catalog-grid');
@@ -729,9 +770,9 @@ function renderCatalogo(){
   document.getElementById('catalog-category-title').innerText=ROTULOS_CATEGORIAS[categoriaAtual]||categoriaAtual;
   document.getElementById('catalog-count').innerText=itens.length+' título(s)';
   grid.innerHTML=itens.map(function(g,i){
-    var item=g.episodes.length>1?g.episodes[1]:g.episodes[0],id=youtubeId(item.url),cover=(g.episodes.length>1?'':item.cover)||(id?'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg':'');
-    var badge=item.part?'Parte '+item.part:(item.rating||'YouTube');
-    var fallback=!item.cover&&id?' data-fallback="https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/mqdefault.jpg"':'';
+    var item=g.episodes[0],id=youtubeId(item.url),cover=item.cover||(id?'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/maxresdefault.jpg':'');
+    var badge=g.episodes.length>1?g.episodes.length+' partes':(item.rating||'YouTube');
+    var fallback=!item.cover&&id?' data-fallback="https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg"':'';
     return '<article class="catalog-card '+(grupoAtual&&grupoAtual.key===g.key?'selected':'')+'" tabindex="0" role="button" aria-label="Assistir '+esc(g.title)+'" data-group-index="'+i+'"><div class="catalog-cover">'+(cover?'<img loading="lazy" src="'+esc(cover)+'"'+fallback+' alt="Capa de '+esc(g.title)+'">':'')+'<span class="catalog-badge">'+esc(badge)+'</span><span class="catalog-play">▶</span></div><div class="catalog-card-body"><div class="catalog-card-title">'+esc(g.title)+'</div><div class="catalog-card-meta">'+esc(g.synopsis||item.subtitle||item.duration||'Assista pelo YouTube')+'</div></div></article>';
   }).join('');
   grid.querySelectorAll('img[data-fallback]').forEach(function(img){img.addEventListener('error',function(){img.onerror=null;img.src=img.dataset.fallback})});
@@ -743,18 +784,39 @@ function renderCatalogo(){
   window.catalogGroupsShown=itens;
 }
 function mudarCategoria(c){categoriaAtual=c;renderCatalogo()}
-function selecionarGrupoPorIndice(i){
-  var g=(window.catalogGroupsShown||[])[i];
-  if(!g)return;
-  var indiceParte2=g.episodes.findIndex(function(ep){return Number(ep.part)===2});
-  selecionarGrupo(g,true,indiceParte2>=0?indiceParte2:0);
+function selecionarGrupoPorIndice(i){var g=(window.catalogGroupsShown||[])[i];if(g)selecionarGrupo(g,true)}
+function abrirCatalogoMicrodramas(){mudarAba('aba-tv');if(CATEGORIAS.includes('Microdramas'))mudarCategoria('Microdramas')}
+function abrirMicrodramaDestaque(){
+  var g=gruposCatalogo(CATALOGO.filter(function(item){return item.category==='Microdramas'})).find(function(item){return item.title.toLocaleLowerCase('pt-BR')==='o tesouro do riacho'});
+  if(!g){abrirCatalogoMicrodramas();return}
+  mudarAba('aba-tv');mudarCategoria(g.category);selecionarGrupo(g,true);
+}
+function renderHomeMicrodramas(){
+  var section=document.getElementById('home-microdramas'),grid=document.getElementById('home-microdramas-grid');
+  if(!section||!grid)return;
+  var extras=gruposCatalogo(CATALOGO.filter(function(item){return item.category==='Microdramas'})).filter(function(g){return g.title.toLocaleLowerCase('pt-BR')!=='o tesouro do riacho'}).slice(0,3);
+  window.homeMicrodramasShown=extras;
+  if(!extras.length){section.style.display='none';grid.innerHTML='';return}
+  section.style.display='block';
+  grid.innerHTML=extras.map(function(g,i){
+    var ep=g.episodes[0],id=youtubeId(ep.url),cover=ep.cover||(id?'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/maxresdefault.jpg':'');
+    var fallback=!ep.cover&&id?' data-fallback="https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg"':'';
+    var count=g.episodes.length;
+    return '<button type="button" class="home-story-card" data-home-story="'+i+'" aria-label="Abrir '+esc(g.title)+'"><img loading="lazy" src="'+esc(cover)+'"'+fallback+' alt="Capa de '+esc(g.title)+'"><span class="home-story-body"><strong>'+esc(g.title)+'</strong><small>Microdrama'+(count>1?' • '+count+' partes':'')+'</small></span></button>';
+  }).join('');
+  grid.querySelectorAll('img[data-fallback]').forEach(function(img){img.addEventListener('error',function(){img.onerror=null;img.src=img.dataset.fallback})});
+  grid.querySelectorAll('[data-home-story]').forEach(function(card){card.addEventListener('click',function(){abrirMicrodramaHome(Number(card.dataset.homeStory))})});
+}
+function abrirMicrodramaHome(i){
+  var g=(window.homeMicrodramasShown||[])[i];if(!g)return;
+  mudarAba('aba-tv');mudarCategoria(g.category);selecionarGrupo(g,true);
 }
 function linkExternoSeguro(value,domains){
   try{var u=new URL(String(value||''));var host=u.hostname.toLowerCase();if(u.protocol!=='https:')return '';return domains.some(function(domain){return host===domain||host.endsWith('.'+domain)})?u.href:''}catch(e){return ''}
 }
 function renderLinksCompra(item){
   var box=document.getElementById('tv-store-links');if(!box)return;
-  var amazon=linkExternoSeguro(item.amazonUrl,['amazon.com.br','amzn.to','a.co']);
+  var amazon=linkExternoSeguro(item.amazonUrl,['amazon.com.br','amzn.to']);
   var uiclap=linkExternoSeguro(item.uiclapUrl,['uiclap.com']);
   var html='';
   if(amazon)html+='<a class="btn-loja btn-amz" href="'+esc(amazon)+'" target="_blank" rel="noopener noreferrer">📘 Ver e-book na Amazon</a>';
@@ -774,7 +836,7 @@ function iniciarVideoSelecionado(){
   playerDeveReproduzir=true;
   if(ytPlayer)ytPlayer.playVideo();
 }
-function selecionarGrupo(g,play,episodioInicial){
+function selecionarGrupo(g,play){
   grupoAtual=g;renderCatalogo();
   document.getElementById('tv-serie-titulo').innerText=g.title;
   document.getElementById('tv-serie-selo').innerText=ROTULOS_CATEGORIAS[g.category]||g.category;
@@ -782,49 +844,13 @@ function selecionarGrupo(g,play,episodioInicial){
   var hasParts=g.episodes.length>1||g.episodes.some(function(ep){return Number(ep.part)>0});
   controls.style.display=hasParts?'flex':'none';
   if(hasParts)controls.innerHTML=g.episodes.map(function(ep,i){var label=ep.part?'Parte '+ep.part:ep.title;return '<button type="button" class="ep-btn" id="btn-ep-'+i+'" onclick="selecionarEpisodio('+i+')">'+(ep.requiresSignup?'🔒 ':'▶ ')+esc(label)+(ep.requiresSignup?'':' (Grátis)')+'</button>'}).join('');
-  selecionarEpisodio(typeof episodioInicial==='number'?episodioInicial:0,play);
+  selecionarEpisodio(0,play);
 }
 
 function usuarioLogado(){return Boolean(localStorage.getItem('membro_sinais_email'))}
 function atualizarStatusMembro(){var nome=localStorage.getItem('membro_sinais_nome');var btn=document.getElementById('btn-area-membro');if(nome&&btn)btn.innerText='✦ Olá, '+nome.split(' ')[0]}
 atualizarStatusMembro();
-function onYouTubeIframeAPIReady(){
-  ytPlayer = new YT.Player('yt-player-tv', {
-    videoId: videoPendente,
-    playerVars: { rel: 0, modestbranding: 1, playsinline: 1, cc_load_policy: 0, hl: 'pt-BR' },
-    events: {
-      onReady: function(e) {
-        try {
-          e.target.unloadModule('captions');
-          e.target.unloadModule('cc');
-        } catch (err) {}
-        if (videoPendente) e.target.cueVideoById(videoPendente);
-        if (playerDeveReproduzir) e.target.playVideo();
-      },
-      onStateChange: function(e) {
-        if (e.data === YT.PlayerState.PLAYING) {
-          var preview = document.getElementById('yt-preview');
-          if (preview) preview.style.display = 'none';
-          try {
-            e.target.unloadModule('captions');
-            e.target.unloadModule('cc');
-          } catch (err) {}
-        }
-
-        if (e.data === YT.PlayerState.ENDED && episodioSolicitado === 0) {
-          var primeira = grupoAtual && grupoAtual.episodes[0];
-          var proxima = grupoAtual && grupoAtual.episodes[1];
-
-          if (primeira && proxima &&
-              Number(primeira.part) === 1 &&
-              Number(proxima.part) === 2) {
-            selecionarEpisodio(1, !proxima.requiresSignup || usuarioLogado());
-          }
-        }
-      }
-    }
-  });
-}
+function onYouTubeIframeAPIReady(){ytPlayer=new YT.Player('yt-player-tv',{videoId:videoPendente,playerVars:{rel:0,modestbranding:1,playsinline:1,cc_load_policy:0,hl:'pt-BR'},events:{onReady:function(e){try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch(err){}if(videoPendente)e.target.cueVideoById(videoPendente);if(playerDeveReproduzir)e.target.playVideo()},onStateChange:function(e){if(e.data===YT.PlayerState.PLAYING){var preview=document.getElementById('yt-preview');if(preview)preview.style.display='none';try{e.target.unloadModule('captions');e.target.unloadModule('cc')}catch(err){}}}}})}
 function selecionarEpisodio(index,play){
   if(!grupoAtual)return;
   episodioSolicitado=index;
@@ -848,31 +874,18 @@ function selecionarEpisodio(index,play){
   else if(ytPlayer&&id)ytPlayer.cueVideoById(id);
 }
 function reverParte1(){document.getElementById('bloqueio-tv').style.display='none';if(grupoAtual)selecionarEpisodio(0,true)}
-function abrirAdmin(){
-  var senha=window.prompt('Digite a senha administrativa:');
-  if(!senha)return;
-  fetch('/api/catalogo',{
-    method:'POST',
-    headers:{'Content-Type':'application/json'},
-    body:JSON.stringify({action:'authenticate',password:senha})
-  })
-  .then(function(r){
-    return r.json().then(function(d){
-      if(!r.ok)throw new Error(d.error||'Senha administrativa incorreta.');
-      return d;
-    });
-  })
-  .then(function(){
-    document.getElementById('admin-password').value=senha;
-    document.getElementById('modal-admin').style.display='flex';
-    document.getElementById('admin-status').innerText='';
-    renderAdminItems();
-  })
-  .catch(function(error){
-    window.alert(error.message||'Não foi possível validar a senha.');
-  });
+function abrirAdmin(){document.getElementById('modal-admin').style.display='flex';document.getElementById('admin-content').style.display='none';document.getElementById('admin-gate').style.display='block';document.getElementById('admin-login-password').value='';document.getElementById('admin-login-status').innerText='';document.getElementById('admin-login-password').focus()}
+function fecharAdmin(){document.getElementById('modal-admin').style.display='none';document.getElementById('admin-password').value='';document.getElementById('admin-login-password').value='';document.getElementById('admin-content').style.display='none';document.getElementById('admin-gate').style.display='block'}
+function validarAcessoAdmin(){
+  var input=document.getElementById('admin-login-password'),status=document.getElementById('admin-login-status'),button=document.getElementById('admin-login-button'),password=input.value;
+  if(!password){status.innerText='Digite a senha administrativa.';input.focus();return}
+  button.disabled=true;button.innerText='Verificando…';status.innerText='';
+  fetch('/api/catalogo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'authenticate',password:password})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Não foi possível validar a senha.');return d})})
+    .then(function(){document.getElementById('admin-password').value=password;document.getElementById('admin-gate').style.display='none';document.getElementById('admin-content').style.display='block';document.getElementById('admin-status').innerText='';renderAdminItems()})
+    .catch(function(error){status.innerText=error.message||'Não foi possível validar a senha.';input.focus();input.select()})
+    .finally(function(){button.disabled=false;button.innerText='Entrar no painel'});
 }
-  function fecharAdmin(){document.getElementById('modal-admin').style.display='none'}
 function editarTituloAdmin(index){
   var item=CATALOGO[index];if(!item)return;
   adminEditingKey={category:item.category,title:item.title,url:item.url};
@@ -915,7 +928,7 @@ function salvarTituloAdmin(e){
   var item={category:document.getElementById('admin-category').value.trim(),title:document.getElementById('admin-title-input').value.trim(),url:document.getElementById('admin-url').value.trim(),amazonUrl:document.getElementById('admin-amazon-url').value.trim(),uiclapUrl:document.getElementById('admin-uiclap-url').value.trim(),subtitle:document.getElementById('admin-subtitle').value.trim(),duration:document.getElementById('admin-duration').value.trim(),synopsis:document.getElementById('admin-synopsis').value.trim(),part:document.getElementById('admin-part').value?Number(document.getElementById('admin-part').value):null,series:document.getElementById('admin-series').value.trim(),requiresSignup:document.getElementById('admin-requires-signup').checked};
   if(!item.category)return status.innerText='Informe ou escolha uma categoria.';
   if(!youtubeId(item.url))return status.innerText='Informe um link válido do YouTube.';
-  if(item.amazonUrl&&!linkExternoSeguro(item.amazonUrl,['amazon.com.br','amzn.to','a.co']))return status.innerText='Use um link https da Amazon Brasil, amzn.to ou a.co.';
+  if(item.amazonUrl&&!linkExternoSeguro(item.amazonUrl,['amazon.com.br','amzn.to']))return status.innerText='Use um link https da Amazon Brasil ou amzn.to.';
   if(item.uiclapUrl&&!linkExternoSeguro(item.uiclapUrl,['uiclap.com']))return status.innerText='Use um link https da UICLAP.';
   btn.disabled=true;btn.innerText='Salvando…';status.innerText='';
   fetch('/api/catalogo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:adminEditingKey?'update':'add',password:document.getElementById('admin-password').value,item:item,oldKey:adminEditingKey})})
