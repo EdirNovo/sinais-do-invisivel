@@ -1,20 +1,24 @@
 [
   {
     "category": "Microdramas",
-    "title": "O Tesouro do Riacho - Parte 1",
+    "title": "O Tesouro do Riacho",
     "subtitle": "Série Original em IA",
     "synopsis": "Acompanhe os diálogos e reflexões espirituais entre o Coronel Artur e Lucas nesta produção exclusiva criada cena a cena.",
     "duration": "3 m 07 s",
     "language": "Português (Original)",
     "rating": "Livre",
-    "source": "Canal Oficial do Autor",
+    "source": "YouTube",
     "url": "https://youtu.be/W7MTfM85XZE",
     "embed": "https://www.youtube.com/embed/W7MTfM85XZE?rel=0",
     "cover": "",
     "status": "Em Produção",
     "part": 1,
     "series": "O Tesouro do Riacho",
-    "requiresSignup": false
+    "requiresSignup": false,
+    "amazonUrl": "",
+    "uiclapUrl": "",
+    "createdAt": "2026-12-14T16:45:43.257Z",
+    "updatedAt": "2026-12-14T16:45:43.257Z"
   },
   {
     "category": "Microdramas",
