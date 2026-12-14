@@ -238,7 +238,9 @@
     "status": "Aguardando Link",
     "part": null,
     "series": "",
-    "requiresSignup": false
+    "requiresSignup": false,
+    "amazonUrl": "https://a.co/d/0cTqaQtM",
+    "uiclapUrl": "https://loja.uiclap.com/titulo/ua27038"
   },
   {
     "category": "Book Trailers do Autor",
