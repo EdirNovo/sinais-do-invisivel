@@ -766,9 +766,13 @@ function gruposCatalogo(lista){
   var out=[],lookup={};
   (lista||[]).forEach(function(item){
     var titulo=String(item.title||'').trim();
+    var seriesInformada=String(item.series||'').trim();
     var parteNoTitulo=item.category==='Microdramas'?titulo.match(/^(.*?)\s*[-–—]\s*parte\s*(\d+)\s*$/i):null;
-    var series=String(item.series||'').trim()||(parteNoTitulo?parteNoTitulo[1].trim():'');
-    var episodio=parteNoTitulo&&!Number(item.part)?Object.assign({},item,{part:Number(parteNoTitulo[2]),series:series}):item;
+    var parteNaSerie=item.category==='Microdramas'?seriesInformada.match(/^(.*?)\s*[-–—]\s*parte\s*(\d+)\s*$/i):null;
+    var series=parteNaSerie?parteNaSerie[1].trim():seriesInformada;
+    if(!series&&parteNoTitulo)series=parteNoTitulo[1].trim();
+    var parte=Number(item.part)||Number(parteNoTitulo&&parteNoTitulo[2])||Number(parteNaSerie&&parteNaSerie[2])||null;
+    var episodio=(series!==seriesInformada||parte!==Number(item.part))?Object.assign({},item,{part:parte,series:series}):item;
     if(series){
       var key=item.category+'::'+series;
       if(!lookup[key]){lookup[key]={key:key,title:series,category:item.category,episodes:[],synopsis:item.synopsis||''};out.push(lookup[key])}
