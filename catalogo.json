@@ -869,5 +869,26 @@
     "requiresSignup": true,
     "createdAt": "2026-12-14T18:40:37.438Z",
     "updatedAt": "2026-12-14T18:43:39.252Z"
+  },
+  {
+    "category": "Microdramas",
+    "title": "O Tesouro do Riacho - Parte 3",
+    "subtitle": "Série Original em IA",
+    "synopsis": "Ao amanhecer junto à pedra partida no riacho, o Coronel Artur e Lucas descobrem o que realmente estava guardado na antiga caixa de ferro. Em um desfecho emocionante na varanda da casa grande, o perdão, a reparação e o amparo espiritual transformam o destino de toda a família.",
+    "duration": "3 m 01 s",
+    "language": "",
+    "rating": "",
+    "source": "YouTube",
+    "url": "https://youtu.be/oUZL74YEq04",
+    "embed": "https://www.youtube.com/embed/oUZL74YEq04?rel=0",
+    "amazonUrl": "",
+    "uiclapUrl": "",
+    "cover": "",
+    "status": "Pronto",
+    "part": 3,
+    "series": "O Tesouro do Riacho - Parte 3",
+    "requiresSignup": true,
+    "createdAt": "2026-12-15T02:27:02.995Z",
+    "updatedAt": "2026-12-15T02:27:02.995Z"
   }
 ]
