@@ -80,6 +80,10 @@ header p{color:#e2e8f0;font-size:1.05rem;line-height:1.5}
 .destaque-tv p{color:#cbd5e1;font-size:.88rem;line-height:1.4}
 .destaque-thumb{position:relative;width:min(38%,360px);min-width:230px;aspect-ratio:16/9;border-radius:12px;overflow:hidden;border:1px solid rgba(255,215,0,.55);cursor:pointer}
 .destaque-thumb img{width:100%;height:100%;object-fit:cover}
+.catalog-cover.sem-capa::before,.destaque-thumb.sem-capa::before{content:'✦ TV RELUZ';position:absolute;inset:0;display:grid;place-items:center;color:#fde047;font-size:.95rem;font-weight:800;letter-spacing:2px;background:radial-gradient(ellipse at center,rgba(255,215,0,.14),transparent 60%),linear-gradient(145deg,#18213c,#10172d)}
+.home-story-card.sem-capa::before{content:'✦ TV RELUZ';display:grid;place-items:center;aspect-ratio:16/9;color:#fde047;font-size:.88rem;font-weight:800;letter-spacing:2px;background:radial-gradient(ellipse at center,rgba(255,215,0,.14),transparent 60%),linear-gradient(145deg,#18213c,#10172d)}
+.yt-preview.sem-capa::before{content:'✦ TV RELUZ';position:absolute;inset:0;display:grid;place-items:center;color:#fde047;font-size:.95rem;font-weight:800;letter-spacing:2px;background:radial-gradient(ellipse at center,rgba(255,215,0,.14),transparent 60%),linear-gradient(145deg,#18213c,#10172d)}
+img.thumb-unavailable{display:none!important}
 .destaque-play{position:absolute;inset:0;background:rgba(0,0,0,.28);display:flex;align-items:center;justify-content:center;font-size:28px;color:#FFD700}
 .home-section-title{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:26px 0 14px}
 .home-section-title h2{color:#fff;font-size:1.25rem}
@@ -258,7 +262,7 @@ footer{width:100%;max-width:980px;display:flex;align-items:center;justify-conten
           <p>Microdrama de fé, família e mistério. Entre na história pela Parte 1.</p>
         </div>
         <div class="destaque-thumb" role="button" tabindex="0" onclick="abrirMicrodramaDestaque()" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();abrirMicrodramaDestaque()}">
-          <img src="https://i.ytimg.com/vi/W7MTfM85XZE/maxresdefault.jpg" alt="O Tesouro do Riacho">
+          <img src="https://i.ytimg.com/vi/W7MTfM85XZE/maxresdefault.jpg" data-youtube-id="W7MTfM85XZE" alt="O Tesouro do Riacho">
           <div class="destaque-play">▶</div>
         </div>
         <button type="button" class="btn" style="width:auto;margin:0;padding:12px 22px" onclick="abrirMicrodramaDestaque()">Assistir à história</button>
@@ -724,6 +728,27 @@ function mostrarLeituraBaralho(){
   leitura.style.display='block';
 }
 function youtubeId(url){try{var u=new URL(url);if(!['youtube.com','www.youtube.com','m.youtube.com','youtu.be'].includes(u.hostname.toLowerCase()))return '';if(u.hostname.toLowerCase()==='youtu.be')return u.pathname.split('/').filter(Boolean)[0]||'';var seg=u.pathname.split('/').filter(Boolean);if(seg[0]==='watch')return u.searchParams.get('v')||'';if(['embed','shorts','live'].includes(seg[0]))return seg[1]||'';return ''}catch(e){return ''}}
+function configurarCapaYouTube(img,id){
+  if(!img||!id)return;
+  var versoes=['maxresdefault','sddefault','hq720','hqdefault','mqdefault'];
+  var indice=0,versaoExecucao=Number(img.dataset.thumbVersion||0)+1;
+  img.dataset.thumbVersion=String(versaoExecucao);
+  img.dataset.youtubeId=id;
+  img.classList.remove('thumb-unavailable');
+  if(img.parentElement)img.parentElement.classList.remove('sem-capa');
+  function avancar(){
+    if(Number(img.dataset.thumbVersion)!==versaoExecucao)return;
+    if(indice<versoes.length-1){indice++;img.src='https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/'+versoes[indice]+'.jpg'}
+    else{img.classList.add('thumb-unavailable');if(img.parentElement)img.parentElement.classList.add('sem-capa')}
+  }
+  img.onload=function(){if(Number(img.dataset.thumbVersion)!==versaoExecucao)return;if(img.naturalWidth<=120&&img.naturalHeight<=90)avancar()};
+  img.onerror=avancar;
+  img.src='https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/'+versoes[0]+'.jpg';
+}
+function ativarFallbackMiniaturas(raiz){
+  var scope=raiz||document;
+  scope.querySelectorAll('img[data-youtube-id]').forEach(function(img){configurarCapaYouTube(img,img.dataset.youtubeId)});
+}
 function preencherCategoriasAdmin(){
   var list=document.getElementById('admin-category-options');
   if(list)list.innerHTML=CATEGORIAS.map(function(c){return '<option value="'+esc(c)+'"></option>'}).join('');
@@ -778,10 +803,10 @@ function renderCatalogo(){
   grid.innerHTML=itens.map(function(g,i){
     var item=g.episodes[0],id=youtubeId(item.url),cover=item.cover||(id?'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/maxresdefault.jpg':'');
     var badge=item.category==='Microdramas'?g.episodes.length+' '+(g.episodes.length===1?'parte':'partes'):(g.episodes.length>1?g.episodes.length+' partes':(item.rating||'YouTube'));
-    var fallback=!item.cover&&id?' data-fallback="https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg"':'';
-    return '<article class="catalog-card '+(grupoAtual&&grupoAtual.key===g.key?'selected':'')+'" tabindex="0" role="button" aria-label="Assistir '+esc(g.title)+'" data-group-index="'+i+'"><div class="catalog-cover">'+(cover?'<img loading="lazy" src="'+esc(cover)+'"'+fallback+' alt="Capa de '+esc(g.title)+'">':'')+'<span class="catalog-badge">'+esc(badge)+'</span><span class="catalog-play">▶</span></div><div class="catalog-card-body"><div class="catalog-card-title">'+esc(g.title)+'</div><div class="catalog-card-meta">'+esc(g.synopsis||item.subtitle||item.duration||'Assista pelo YouTube')+'</div></div></article>';
+    var thumbId=!item.cover&&id?' data-youtube-id="'+esc(id)+'"':'';
+    return '<article class="catalog-card '+(grupoAtual&&grupoAtual.key===g.key?'selected':'')+'" tabindex="0" role="button" aria-label="Assistir '+esc(g.title)+'" data-group-index="'+i+'"><div class="catalog-cover">'+(cover?'<img loading="lazy" src="'+esc(cover)+'"'+thumbId+' alt="Capa de '+esc(g.title)+'">':'')+'<span class="catalog-badge">'+esc(badge)+'</span><span class="catalog-play">▶</span></div><div class="catalog-card-body"><div class="catalog-card-title">'+esc(g.title)+'</div><div class="catalog-card-meta">'+esc(g.synopsis||item.subtitle||item.duration||'Assista pelo YouTube')+'</div></div></article>';
   }).join('');
-  grid.querySelectorAll('img[data-fallback]').forEach(function(img){img.addEventListener('error',function(){img.onerror=null;img.src=img.dataset.fallback})});
+  ativarFallbackMiniaturas(grid);
   grid.querySelectorAll('.catalog-card[data-group-index]').forEach(function(card){
     card.addEventListener('click',function(){selecionarGrupoPorIndice(Number(card.dataset.groupIndex))});
     card.addEventListener('keydown',function(event){if(event.key==='Enter'||event.key===' '){event.preventDefault();selecionarGrupoPorIndice(Number(card.dataset.groupIndex))}});
@@ -813,14 +838,14 @@ function renderHomeMicrodramas(){
   section.style.display='block';
   grid.innerHTML=extras.map(function(item,i){
     var g=item.group,ep=item.episode,id=youtubeId(ep.url),cover=ep.cover||(id?'https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/maxresdefault.jpg':'');
-    var fallback=!ep.cover&&id?' data-fallback="https://i.ytimg.com/vi/'+encodeURIComponent(id)+'/hqdefault.jpg"':'';
+    var thumbId=!ep.cover&&id?' data-youtube-id="'+esc(id)+'"':'';
     var count=g.episodes.length;
     var novidade=count>1&&ep.part?'Novo episódio: Parte '+esc(ep.part):'Novo microdrama';
     var dataLabel=new Date(item.data).toLocaleDateString('pt-BR',{day:'2-digit',month:'short'});
     var resumo=count+' '+(count===1?'parte':'partes')+(count===1?' disponível':' disponíveis')+' • '+dataLabel;
-    return '<button type="button" class="home-story-card" data-home-story="'+i+'" aria-label="Abrir '+esc(g.title)+'"><img loading="lazy" src="'+esc(cover)+'"'+fallback+' alt="Capa de '+esc(g.title)+'"><span class="home-story-body"><strong>'+esc(g.title)+'</strong><small class="home-news-badge">'+novidade+'</small><small>'+resumo+'</small></span></button>';
+    return '<button type="button" class="home-story-card" data-home-story="'+i+'" aria-label="Abrir '+esc(g.title)+'"><img loading="lazy" src="'+esc(cover)+'"'+thumbId+' alt="Capa de '+esc(g.title)+'"><span class="home-story-body"><strong>'+esc(g.title)+'</strong><small class="home-news-badge">'+novidade+'</small><small>'+resumo+'</small></span></button>';
   }).join('');
-  grid.querySelectorAll('img[data-fallback]').forEach(function(img){img.addEventListener('error',function(){img.onerror=null;img.src=img.dataset.fallback})});
+  ativarFallbackMiniaturas(grid);
   grid.querySelectorAll('[data-home-story]').forEach(function(card){card.addEventListener('click',function(){abrirMicrodramaHome(Number(card.dataset.homeStory))})});
 }
 function abrirMicrodramaHome(i){
@@ -845,8 +870,7 @@ function renderLinksCompra(item){
 function atualizarPreview(videoId){
   var preview=document.getElementById('yt-preview'),img=document.getElementById('yt-preview-img');
   if(!preview||!img||!videoId)return;
-  img.onerror=function(){img.onerror=null;img.src='https://i.ytimg.com/vi/'+encodeURIComponent(videoId)+'/hqdefault.jpg'};
-  img.src='https://i.ytimg.com/vi/'+encodeURIComponent(videoId)+'/maxresdefault.jpg';
+  configurarCapaYouTube(img,videoId);
   preview.style.display='block';
 }
 function iniciarVideoSelecionado(){
@@ -957,6 +981,7 @@ function salvarTituloAdmin(e){
     .finally(function(){btn.disabled=false;if(btn.innerText==='Salvando…')btn.innerText=adminEditingKey?'Salvar alterações':'Adicionar título ao catálogo'});
 }
 
+ativarFallbackMiniaturas(document);
 carregarCatalogo();
 
 function abrirModalCadastro(){document.getElementById('modal-cadastro').style.display='flex'}
