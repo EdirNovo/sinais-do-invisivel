@@ -890,5 +890,26 @@
     "requiresSignup": true,
     "createdAt": "2026-12-15T02:27:02.995Z",
     "updatedAt": "2026-12-15T02:27:02.995Z"
+  },
+  {
+    "category": "Microdramas",
+    "title": "O Segredo do Haras Vale Dourado - Parte 1",
+    "subtitle": "Série Original em IA",
+    "synopsis": "Em Porto Feliz, no interior de São Paulo, localiza-se um dos maiores e mais imponentes haras do Brasil: o Haras Vale Dourado. \n\nUm lugar deslumbrante, cercado de beleza e riqueza... mas que guarda um mistério trancado a sete chaves há vinte anos. \n\nQuando o jovem veterinário Mateus chega para trabalhar na fazenda, o indomável garanhão negro Relâmpago o reconhece imediatamente, um relógio de bolso revela uma ligação inesperada com o passado e uma porta lacrada se abre diante do plano espiritual.\n\nO que o Dr. Henrique tanto teme que seja descoberto dentro daquela baia?",
+    "duration": "2 m 14 s",
+    "language": "",
+    "rating": "",
+    "source": "YouTube",
+    "url": "https://youtu.be/HnOQbOsj47A",
+    "embed": "https://www.youtube.com/embed/HnOQbOsj47A?rel=0",
+    "amazonUrl": "",
+    "uiclapUrl": "",
+    "cover": "",
+    "status": "Pronto",
+    "part": 1,
+    "series": "O Segredo do Haras Vale Dourado - Parte 1",
+    "requiresSignup": false,
+    "createdAt": "2026-12-16T22:48:02.004Z",
+    "updatedAt": "2026-12-16T22:48:02.004Z"
   }
 ]
