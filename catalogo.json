@@ -445,14 +445,18 @@
     "duration": "1h 30m",
     "language": "Dublado",
     "rating": "16 anos",
-    "source": "Cine Premium (A2 Filmes)",
-    "url": "https://www.youtube.com/watch?v=Z06K5rsAVDQ",
-    "embed": "https://www.youtube.com/embed/Z06K5rsAVDQ?rel=0",
+    "source": "YouTube",
+    "url": "https://www.youtube.com/watch?v=WXFNxUNd92I",
+    "embed": "https://www.youtube.com/embed/WXFNxUNd92I?rel=0",
     "cover": "",
     "status": "Pronto",
     "part": null,
     "series": "",
-    "requiresSignup": false
+    "requiresSignup": false,
+    "amazonUrl": "",
+    "uiclapUrl": "",
+    "createdAt": "2026-12-16T23:19:52.881Z",
+    "updatedAt": "2026-12-16T23:19:52.881Z"
   },
   {
     "category": "Suspense Sobrenatural",
