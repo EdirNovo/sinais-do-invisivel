@@ -197,6 +197,27 @@ footer{width:100%;max-width:980px;display:flex;align-items:center;justify-conten
 .player-wrap{width:100%;padding-bottom:56.25%;margin:0 auto}
 .tv-store-links{width:100%;max-width:720px;margin:12px auto 0;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
 .tv-store-links .btn-loja{flex:1;min-width:min(100%,220px)}
+.opinioes-box{width:100%;max-width:720px;margin:16px auto 0;padding:16px;border:1px solid rgba(255,215,0,.32);border-radius:14px;background:rgba(15,23,42,.7)}
+.opinioes-box h3{color:#fff;font-size:1rem;margin:0 0 4px}
+.opinioes-intro{color:#cbd5e1;font-size:.82rem;line-height:1.45;margin:0 0 12px}
+.opinioes-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.opinioes-like{border:1px solid rgba(255,215,0,.55);background:rgba(255,215,0,.12);color:#fde047;border-radius:999px;padding:9px 14px;font-weight:800;cursor:pointer}
+.opinioes-like:hover,.opinioes-like.ativo{background:#FFD700;color:#140e00}
+.opinioes-like:disabled{opacity:.65;cursor:wait}
+.opinioes-count{color:#cbd5e1;font-size:.82rem}
+.opinioes-form{display:grid;gap:8px}
+.opinioes-form input,.opinioes-form textarea{width:100%;background:#0f172a;color:#f8fafc;border:1px solid rgba(255,215,0,.35);border-radius:9px;padding:10px;font:inherit;font-size:.86rem}
+.opinioes-form textarea{min-height:76px;resize:vertical}
+.opinioes-form .btn{margin:0;padding:10px;font-size:.86rem}
+.opinioes-status{min-height:18px;margin:5px 0 0;color:#fde047;font-size:.8rem}
+.opinioes-lista{display:grid;gap:8px;margin-top:12px}
+.opiniao-item{padding:10px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.045)}
+.opiniao-meta{display:flex;justify-content:space-between;gap:8px;color:#fde047;font-size:.76rem;margin-bottom:4px}
+.opiniao-texto{color:#e2e8f0;font-size:.84rem;line-height:1.45;white-space:pre-wrap;overflow-wrap:anywhere}
+.opinioes-admin-item{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,215,0,.2);border-radius:10px;padding:10px}
+.opinioes-admin-item p{margin:5px 0 0;color:#e2e8f0;font-size:.82rem;white-space:pre-wrap;overflow-wrap:anywhere}
+.opinioes-admin-item small{color:#cbd5e1}
+.opinioes-admin-item button{border:1px solid rgba(248,113,113,.5);background:rgba(248,113,113,.1);color:#fecaca;padding:6px 9px;border-radius:8px;cursor:pointer;font-weight:700;flex:0 0 auto}
 .catalog-head{display:flex;justify-content:space-between;align-items:end;gap:14px;flex-wrap:wrap;margin:28px 0 12px}
 .catalog-head h3,.catalog-section-title h3{color:#fff;font-size:1.08rem;margin-top:5px}
 .catalog-search{width:min(100%,280px)}
@@ -327,6 +348,19 @@ footer{width:100%;max-width:980px;display:flex;align-items:center;justify-conten
           </div>
         </div>
         <div id="tv-store-links" class="tv-store-links" aria-label="Links para comprar ou ler este livro"></div>
+        <section id="opinioes-box" class="opinioes-box" style="display:none" aria-label="Curtidas e opiniões">
+          <h3 id="opinioes-titulo">Gostou do vídeo?</h3>
+          <p class="opinioes-intro">Curta e conte o que achou. Sua opinião ajuda outras pessoas a descobrirem esta história.</p>
+          <div class="opinioes-actions"><button type="button" id="opinioes-like" class="opinioes-like" onclick="curtirVideoAtual()">❤️ Curtir</button><span id="opinioes-count" class="opinioes-count">Carregando curtidas…</span></div>
+          <form id="opinioes-form" class="opinioes-form" onsubmit="enviarOpiniao(event)">
+            <label for="opinioes-nome">Seu nome ou apelido</label><input id="opinioes-nome" maxlength="40" required placeholder="Como podemos chamar você?" autocomplete="nickname">
+            <label for="opinioes-texto">Sua opinião</label><textarea id="opinioes-texto" maxlength="500" required placeholder="O que você achou deste vídeo?"></textarea>
+            <button type="submit" class="btn" id="opinioes-enviar">Publicar opinião</button>
+            <p class="opinioes-intro" style="margin:0">Este é um espaço de respeito. Comentários ofensivos podem ser removidos.</p>
+          </form>
+          <p id="opinioes-status" class="opinioes-status" aria-live="polite"></p>
+          <div id="opinioes-lista" class="opinioes-lista" aria-live="polite"></div>
+        </section>
         <div class="catalog-head">
           <div><span class="destaque-tag">TV RELUZ • CATÁLOGO</span><h3>Escolha uma categoria</h3></div>
           <input id="catalog-search" class="catalog-search" type="search" placeholder="Buscar um título..." aria-label="Buscar no catálogo" oninput="renderCatalogo()">
@@ -492,6 +526,11 @@ footer{width:100%;max-width:980px;display:flex;align-items:center;justify-conten
       <h3>Títulos cadastrados</h3>
       <input id="admin-list-search" type="search" placeholder="Buscar título ou categoria..." oninput="renderAdminItems()" aria-label="Buscar títulos cadastrados">
       <div id="admin-items" class="admin-items"></div>
+    </section>
+    <section class="admin-manage">
+      <h3>Opiniões do público</h3>
+      <p class="admin-note">As opiniões são publicadas imediatamente. Remova aqui qualquer comentário ofensivo ou desrespeitoso.</p>
+      <div id="opinioes-admin-lista" class="admin-items"><p class="catalog-status">Entre no painel para carregar as opiniões.</p></div>
     </section>
     </div>
   </div>
@@ -871,6 +910,77 @@ function renderLinksCompra(item){
   if(uiclap)html+='<a class="btn-loja btn-uiclap" href="'+esc(uiclap)+'" target="_blank" rel="noopener noreferrer">📕 Comprar livro físico na UICLAP</a>';
   box.innerHTML=html;box.style.display=html?'flex':'none';
 }
+var opiniaoVideoAtual='';
+function opinioesVisitanteId(){
+  var id=localStorage.getItem('sinais_opinioes_visitor');
+  if(!id){id=(window.crypto&&crypto.randomUUID)?crypto.randomUUID():'v-'+Date.now().toString(36)+'-'+Math.random().toString(36).slice(2);localStorage.setItem('sinais_opinioes_visitor',id)}
+  return id;
+}
+function categoriaComOpinioes(category){
+  var c=String(category||'').toLocaleLowerCase('pt-BR');
+  return c.includes('microdrama')||(c.includes('trailer')&&(c.includes('livro')||c.includes('book')));
+}
+function renderOpinioes(lista){
+  var box=document.getElementById('opinioes-lista');if(!box)return;
+  box.replaceChildren();
+  if(!lista||!lista.length){var vazio=document.createElement('p');vazio.className='opinioes-intro';vazio.textContent='Seja a primeira pessoa a deixar uma opinião.';box.appendChild(vazio);return}
+  lista.forEach(function(item){
+    var card=document.createElement('article');card.className='opiniao-item';
+    var meta=document.createElement('div');meta.className='opiniao-meta';
+    var nome=document.createElement('strong');nome.textContent=String(item.name||'Visitante');
+    var data=document.createElement('span');var d=item.createdAt?new Date(item.createdAt):null;data.textContent=d&&!isNaN(d.getTime())?d.toLocaleDateString('pt-BR'):'';
+    var texto=document.createElement('div');texto.className='opiniao-texto';texto.textContent=String(item.text||'');
+    meta.append(nome,data);card.append(meta,texto);box.appendChild(card);
+  });
+}
+function carregarOpinioesVideo(videoKey,title){
+  opiniaoVideoAtual=videoKey||'';
+  var box=document.getElementById('opinioes-box'),status=document.getElementById('opinioes-status'),like=document.getElementById('opinioes-like');
+  if(!box)return;
+  box.style.display=videoKey?'block':'none';
+  if(!videoKey)return;
+  document.getElementById('opinioes-titulo').innerText='Gostou de '+(title||'este vídeo')+'?';
+  document.getElementById('opinioes-count').innerText='Carregando curtidas…';
+  status.innerText='';like.disabled=true;like.classList.remove('ativo');like.innerText='❤️ Curtir';
+  fetch('/api/opinioes?videoKey='+encodeURIComponent(videoKey)+'&visitorId='+encodeURIComponent(opinioesVisitanteId()),{cache:'no-store'})
+    .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Não foi possível carregar as opiniões.');return d})})
+    .then(function(d){if(opiniaoVideoAtual!==videoKey)return;document.getElementById('opinioes-count').innerText=(Number(d.likes)||0)+' curtida(s)';like.disabled=Boolean(d.liked);if(d.liked){like.classList.add('ativo');like.innerText='❤️ Você curtiu'}renderOpinioes(d.comments||[])})
+    .catch(function(){if(opiniaoVideoAtual!==videoKey)return;document.getElementById('opinioes-count').innerText='Curtidas indisponíveis no momento';like.disabled=false;renderOpinioes([]);status.innerText='As opiniões não estão configuradas ainda.'});
+}
+function curtirVideoAtual(){
+  if(!opiniaoVideoAtual)return;
+  var button=document.getElementById('opinioes-like'),count=document.getElementById('opinioes-count');button.disabled=true;
+  fetch('/api/opinioes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'like',videoKey:opiniaoVideoAtual,visitorId:opinioesVisitanteId()})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Não foi possível registrar sua curtida.');return d})})
+    .then(function(d){button.classList.add('ativo');button.innerText='❤️ Você curtiu';count.innerText=(Number(d.likes)||0)+' curtida(s)'})
+    .catch(function(err){button.disabled=false;document.getElementById('opinioes-status').innerText=err.message||'Não foi possível registrar sua curtida.'});
+}
+function enviarOpiniao(event){
+  event.preventDefault();if(!opiniaoVideoAtual)return;
+  var name=document.getElementById('opinioes-nome').value.trim(),value=document.getElementById('opinioes-texto').value.trim(),button=document.getElementById('opinioes-enviar'),status=document.getElementById('opinioes-status');
+  if(!name||!value){status.innerText='Informe seu nome ou apelido e escreva sua opinião.';return}
+  button.disabled=true;button.innerText='Publicando…';status.innerText='';
+  fetch('/api/opinioes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'comment',videoKey:opiniaoVideoAtual,title:document.getElementById('opinioes-titulo').innerText.replace(/^Gostou de |\?$/g,''),visitorId:opinioesVisitanteId(),name:name,text:value})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Não foi possível publicar sua opinião.');return d})})
+    .then(function(d){if(d.comments)renderOpinioes(d.comments);document.getElementById('opinioes-texto').value='';status.innerText='Sua opinião foi publicada. Obrigado por participar!'})
+    .catch(function(err){status.innerText=err.message||'Não foi possível publicar sua opinião.'})
+    .finally(function(){button.disabled=false;button.innerText='Publicar opinião'});
+}
+function carregarOpinioesAdmin(){
+  var box=document.getElementById('opinioes-admin-lista');if(!box)return;
+  box.innerHTML='<p class="catalog-status">Carregando opiniões…</p>';
+  fetch('/api/opinioes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'adminList',password:document.getElementById('admin-password').value})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Não foi possível carregar as opiniões.');return d})})
+    .then(function(d){box.replaceChildren();if(!d.comments||!d.comments.length){var p=document.createElement('p');p.className='catalog-status';p.textContent='Nenhuma opinião publicada.';box.appendChild(p);return}d.comments.forEach(function(item){var card=document.createElement('div');card.className='opinioes-admin-item';var body=document.createElement('div');var heading=document.createElement('strong');heading.textContent=(item.title||'Vídeo')+' • '+(item.name||'Visitante');var small=document.createElement('small');small.textContent=' • '+(item.createdAt?new Date(item.createdAt).toLocaleString('pt-BR'):'');var text=document.createElement('p');text.textContent=item.text||'';body.append(heading,small,text);var remove=document.createElement('button');remove.type='button';remove.textContent='Excluir';remove.addEventListener('click',function(){excluirOpiniao(item.id)});card.append(body,remove);box.appendChild(card)})})
+    .catch(function(err){box.innerHTML='';var p=document.createElement('p');p.className='catalog-status';p.textContent=err.message||'Erro ao carregar opiniões.';box.appendChild(p)});
+}
+function excluirOpiniao(id){
+  if(!id||!window.confirm('Excluir esta opinião do portal?'))return;
+  fetch('/api/opinioes',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'delete',id:id,password:document.getElementById('admin-password').value})})
+    .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Não foi possível excluir a opinião.');return d})})
+    .then(function(){carregarOpinioesAdmin();if(opiniaoVideoAtual)carregarOpinioesVideo(opiniaoVideoAtual,document.getElementById('opinioes-titulo').innerText.replace(/^Gostou de |\?$/g,''))})
+    .catch(function(err){alert(err.message||'Erro ao excluir opinião.')});
+}
 function atualizarPreview(videoId){
   var preview=document.getElementById('yt-preview'),img=document.getElementById('yt-preview-img');
   if(!preview||!img||!videoId)return;
@@ -904,6 +1014,7 @@ function selecionarEpisodio(index,play){
   var ep=grupoAtual.episodes[index];if(!ep)return;
   var id=youtubeId(ep.url),total=grupoAtual.episodes.length;
   renderLinksCompra(ep);
+  carregarOpinioesVideo(categoriaComOpinioes(ep.category)?id:'',ep.title||grupoAtual.title);
   videoPendente=id;
   document.querySelectorAll('#tv-ep-botoes .ep-btn').forEach(function(b){b.classList.remove('ativo')});
   var active=document.getElementById('btn-ep-'+index);if(active)active.classList.add('ativo');
@@ -929,7 +1040,7 @@ function validarAcessoAdmin(){
   button.disabled=true;button.innerText='Verificando…';status.innerText='';
   fetch('/api/catalogo',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:'authenticate',password:password})})
     .then(function(r){return r.json().then(function(d){if(!r.ok)throw new Error(d.error||'Não foi possível validar a senha.');return d})})
-    .then(function(){document.getElementById('admin-password').value=password;document.getElementById('admin-gate').style.display='none';document.getElementById('admin-content').style.display='block';document.getElementById('admin-status').innerText='';renderAdminItems()})
+    .then(function(){document.getElementById('admin-password').value=password;document.getElementById('admin-gate').style.display='none';document.getElementById('admin-content').style.display='block';document.getElementById('admin-status').innerText='';renderAdminItems();carregarOpinioesAdmin()})
     .catch(function(error){status.innerText=error.message||'Não foi possível validar a senha.';input.focus();input.select()})
     .finally(function(){button.disabled=false;button.innerText='Entrar no painel'});
 }
