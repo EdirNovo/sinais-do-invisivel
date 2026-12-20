@@ -957,5 +957,26 @@
     "requiresSignup": true,
     "createdAt": "2026-12-20T02:09:46.660Z",
     "updatedAt": "2026-12-20T02:09:46.660Z"
+  },
+  {
+    "category": "Microdramas",
+    "title": "O Segredo do Haras Vale Dourado - Parte 3",
+    "subtitle": "Série Original em IA",
+    "synopsis": "Na emocionante conclusão de O Segredo do Haras Vale Dourado (Parte 3), a verdade que estava oculta nas terras do haras finalmente vem à tona. Diante da proteção fiel do garanhão Relâmpago e das palavras sábias do Capataz Bento, o espírito do fundador, Coronel Augusto, se manifesta em luz para trazer reconciliação, propósito e uma mensagem transformadora para Mateus e Dr. Henrique.",
+    "duration": "2 m 36 s",
+    "language": "",
+    "rating": "",
+    "source": "YouTube",
+    "url": "https://youtu.be/T4VqmYsl4ac",
+    "embed": "https://www.youtube.com/embed/T4VqmYsl4ac?rel=0",
+    "amazonUrl": "",
+    "uiclapUrl": "",
+    "cover": "",
+    "status": "Pronto",
+    "part": 3,
+    "series": "O Segredo do Haras Vale Dourado - Parte 3",
+    "requiresSignup": true,
+    "createdAt": "2026-12-20T23:13:40.598Z",
+    "updatedAt": "2026-12-20T23:13:40.598Z"
   }
 ]
