@@ -999,5 +999,26 @@
     "requiresSignup": false,
     "createdAt": "2026-12-23T13:16:02.049Z",
     "updatedAt": "2026-12-23T13:16:02.049Z"
+  },
+  {
+    "category": "Microdramas",
+    "title": "O Sinal do Reencontro - Parte 2",
+    "subtitle": "Série Original em IA",
+    "synopsis": "Alguns laços nem o tempo nem a distância conseguem apagar… 💫✨\n\nNa Parte 2 de O Sinal do Reencontro, os segredos do passado começam a vir à tona. As coincidências deixam de ser apenas acaso, e as marcas idênticas no pescoço apontam para uma verdade que pode mudar a vida das duas para sempre. O destino está prestes a colocar frente a frente quem nunca deveria ter sido separado.",
+    "duration": "2 m 42 s",
+    "language": "",
+    "rating": "",
+    "source": "YouTube",
+    "url": "https://youtu.be/2nZy9GovPIo",
+    "embed": "https://www.youtube.com/embed/2nZy9GovPIo?rel=0",
+    "amazonUrl": "",
+    "uiclapUrl": "",
+    "cover": "",
+    "status": "Pronto",
+    "part": 2,
+    "series": "O Sinal do Reencontro - Parte 2",
+    "requiresSignup": true,
+    "createdAt": "2026-12-24T03:23:26.867Z",
+    "updatedAt": "2026-12-24T03:23:26.867Z"
   }
 ]
