@@ -1020,5 +1020,26 @@
     "requiresSignup": true,
     "createdAt": "2026-12-24T03:23:26.867Z",
     "updatedAt": "2026-12-24T03:23:26.867Z"
+  },
+  {
+    "category": "Microdramas",
+    "title": "O Fio da Esperança - Parte 1",
+    "subtitle": "Série Original em IA",
+    "synopsis": "Quando tudo parece perdido, o amor pode ser o único remédio capaz de mudar o destino… ✨💔\n\nNa Parte 1 de O Fio da Esperança, Rafael é um arquiteto brilhante que recebeu uma notícia devastadora: apenas trinta dias de vida. Desacreditado e fechado para o mundo, ele vê sua rotina mudar com a chegada de Clara, uma cuidadora cheia de luz, bom humor e fé que se recusa a deixá-lo desistir. Mas enquanto o sentimento entre os dois começa a nascer, a desconfiança da mãe e a chegada inesperada do médico trazem um mistério que pode mudar tudo!",
+    "duration": "1m 41 s",
+    "language": "",
+    "rating": "",
+    "source": "YouTube",
+    "url": "https://youtu.be/BxUZHOqxYC4",
+    "embed": "https://www.youtube.com/embed/BxUZHOqxYC4?rel=0",
+    "amazonUrl": "",
+    "uiclapUrl": "",
+    "cover": "",
+    "status": "Pronto",
+    "part": 1,
+    "series": "O Fio da Esperança - Parte 1",
+    "requiresSignup": false,
+    "createdAt": "2026-12-25T18:53:51.822Z",
+    "updatedAt": "2026-12-25T18:53:51.822Z"
   }
 ]
