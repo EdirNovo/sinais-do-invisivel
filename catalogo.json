@@ -1041,5 +1041,26 @@
     "requiresSignup": false,
     "createdAt": "2026-12-25T18:53:51.822Z",
     "updatedAt": "2026-12-25T18:53:51.822Z"
+  },
+  {
+    "category": "Microdramas",
+    "title": "O Fio da Esperança - Parte 2",
+    "subtitle": "Série Original em IA",
+    "synopsis": "Quando a felicidade parecia finalmente garantida, o destino preparou uma reviravolta inesperada… 💔🚑\n\nNa Parte 2 de O Fio da Esperança, os exames revelam uma chance real de cura para Rafael, enchendo o coração de Clara de alegria. Entre passeios no jardim, o pedido de perdão emocionado de Dona Helena e um pedido de casamento inesquecível à luz de velas, tudo parecia perfeito. Mas bem no dia da cerimônia, uma carta secreta e uma emergência colocam a vida de Rafael por um fio novamente!",
+    "duration": "",
+    "language": "",
+    "rating": "",
+    "source": "YouTube",
+    "url": "https://youtu.be/1Y3ODpCuYN0",
+    "embed": "https://www.youtube.com/embed/1Y3ODpCuYN0?rel=0",
+    "amazonUrl": "",
+    "uiclapUrl": "",
+    "cover": "",
+    "status": "Pronto",
+    "part": 2,
+    "series": "O Fio da Esperança - Parte 2",
+    "requiresSignup": true,
+    "createdAt": "2026-12-28T16:17:23.571Z",
+    "updatedAt": "2026-12-28T16:17:23.571Z"
   }
 ]
