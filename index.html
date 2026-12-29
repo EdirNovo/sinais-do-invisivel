@@ -34,6 +34,8 @@ body{
 }
 .nav-btn:hover{background:rgba(255,215,0,.14);color:#FFD700}
 .nav-btn.ativo{background:rgba(255,215,0,.22);border-color:rgba(255,215,0,.6);color:#FFD700;font-weight:700}
+.nav-news-btn{background:linear-gradient(135deg,#FDE047,#EAB308);border-color:#FFD700;color:#140e00;font-weight:800}
+.nav-news-btn:hover{background:linear-gradient(135deg,#FFE766,#FACC15);color:#140e00}
 .btn-membro{
   background:linear-gradient(135deg,#FDE047,#EAB308);color:#140e00;
   border:none;font-size:.84rem;font-weight:800;padding:9px 16px;border-radius:10px;cursor:pointer;transition:.2s;
@@ -272,6 +274,7 @@ footer{width:100%;max-width:980px;display:flex;align-items:center;justify-conten
   <div class="nav-links">
     <button type="button" class="nav-btn ativo" id="nav-aba-inicio" onclick="mudarAba('aba-inicio')">Início</button>
     <button type="button" class="nav-btn" id="nav-aba-tv" onclick="mudarAba('aba-tv')">TV Reluz</button>
+    <button type="button" class="nav-btn nav-news-btn" onclick="abrirInscricaoNovidades()">Novidades</button>
     <button type="button" class="nav-btn" id="nav-aba-livros" onclick="mudarAba('aba-livros')">Livros & Meditações</button>
     <button type="button" class="nav-btn" id="nav-aba-mural" onclick="mudarAba('aba-mural')">Mural & Contato</button>
   </div>
@@ -697,6 +700,15 @@ function mudarAba(abaId){
   var navBtn=document.getElementById('nav-'+(abaId==='aba-oraculos'?'aba-inicio':abaId));
   if(navBtn)navBtn.classList.add('ativo');
   window.scrollTo({top:0,behavior:'smooth'});
+}
+function abrirInscricaoNovidades(){
+  mudarAba('aba-inicio');
+  setTimeout(function(){
+    var form=document.getElementById('form-novidades');
+    if(form)form.scrollIntoView({behavior:'smooth',block:'center'});
+    var email=document.getElementById('email-novidades');
+    if(email)setTimeout(function(){email.focus({preventScroll:true})},350);
+  },180);
 }
 
 function tela(id){
