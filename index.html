@@ -97,6 +97,16 @@ img.thumb-unavailable{display:none!important}
 .home-more{margin-top:24px}
 .home-news-subtitle{color:#cbd5e1;font-size:.82rem;line-height:1.4;margin-top:4px}
 .home-news-empty{grid-column:1/-1;padding:14px 16px;border:1px solid rgba(255,215,0,.25);border-radius:12px;background:rgba(15,23,42,.48);color:#cbd5e1;font-size:.86rem;line-height:1.45}
+.newsletter-box{margin-top:16px;padding:18px 20px;border:1px solid rgba(255,215,0,.48);border-radius:15px;background:linear-gradient(135deg,rgba(15,23,42,.88),rgba(30,27,75,.78));display:grid;grid-template-columns:minmax(0,1fr) minmax(260px,.8fr);gap:12px 20px;align-items:center}
+.newsletter-box h3{color:#fde047;font-size:1rem;margin-bottom:5px}
+.newsletter-box p{color:#cbd5e1;font-size:.84rem;line-height:1.45}
+.newsletter-form{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:9px;align-items:center}
+.newsletter-form input[type=email]{width:100%;min-width:0;background:#0f172a;color:#f8fafc;border:1px solid rgba(255,215,0,.4);border-radius:10px;padding:11px 12px;font:inherit;font-size:.88rem}
+.newsletter-form input[type=email]::placeholder{color:#94a3b8}
+.newsletter-form .btn{width:auto;margin:0;padding:11px 15px;white-space:nowrap;font-size:.84rem}
+.newsletter-consent{grid-column:1/-1;display:flex;align-items:flex-start;gap:8px;color:#cbd5e1;font-size:.76rem;line-height:1.4}
+.newsletter-consent input{margin-top:2px;accent-color:#FFD700}
+.newsletter-status{grid-column:1/-1;min-height:18px;color:#fde047;font-size:.8rem}
 .home-more-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .home-story-card{min-width:0;overflow:hidden;border:1px solid rgba(255,215,0,.35);border-radius:14px;background:rgba(15,23,42,.78);color:#fff;text-align:left;cursor:pointer;transition:.2s}
 .home-story-card:hover,.home-story-card:focus-visible{border-color:#FFD700;transform:translateY(-2px);outline:none}
@@ -246,7 +256,8 @@ footer{width:100%;max-width:980px;display:flex;align-items:center;justify-conten
 .admin-close{float:right;background:transparent;border:1px solid rgba(255,215,0,.5);color:#FFD700;border-radius:8px;padding:5px 10px;cursor:pointer}
 .admin-manage{margin-top:22px;border-top:1px solid rgba(255,215,0,.3);padding-top:16px}.admin-manage h3{color:#fde047;font-size:1rem;margin-bottom:8px}.admin-items{display:flex;flex-direction:column;gap:8px;margin-top:10px}.admin-item{display:flex;align-items:center;justify-content:space-between;gap:10px;background:rgba(255,255,255,.05);border:1px solid rgba(255,215,0,.2);border-radius:10px;padding:10px}.admin-item-title{font-size:.84rem;color:#f8fafc;line-height:1.4}.admin-item-actions{display:flex;gap:6px;flex:0 0 auto}.admin-item-actions button{border:1px solid rgba(255,215,0,.45);background:rgba(255,215,0,.12);color:#fde047;padding:6px 9px;border-radius:8px;cursor:pointer;font-weight:700}.admin-item-actions .admin-delete{border-color:rgba(248,113,113,.5);background:rgba(248,113,113,.1);color:#fecaca}
 @media(max-width:760px){.home-explore-grid{grid-template-columns:1fr}.home-entry-card{min-height:96px}.home-section-title{flex-wrap:wrap}.home-more-grid{grid-auto-columns:minmax(220px,82%);grid-auto-flow:column;grid-template-columns:none;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory}.home-story-card{scroll-snap-align:start}.home-scroll-hint{display:inline-block}.home-more-link{margin-left:auto}.catalog-tabs{display:grid;grid-template-columns:1fr;overflow:visible;gap:7px;padding:4px 0 10px}.catalog-tab{width:100%;text-align:left;white-space:normal}}
-@media(max-width:560px){.admin-grid{grid-template-columns:1fr}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-box{padding:15px}.destaque-thumb{width:100%;min-width:0;order:2}.destaque-tv-info{min-width:100%}.destaque-tv .btn{width:100% !important;order:3}.baralho-cartas{grid-template-columns:repeat(3,minmax(0,1fr))}.home-section-title h2{font-size:1.08rem}}
+@media(max-width:760px){.newsletter-box{grid-template-columns:1fr}}
+@media(max-width:560px){.admin-grid{grid-template-columns:1fr}.catalog-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.tv-box{padding:15px}.destaque-thumb{width:100%;min-width:0;order:2}.destaque-tv-info{min-width:100%}.destaque-tv .btn{width:100% !important;order:3}.baralho-cartas{grid-template-columns:repeat(3,minmax(0,1fr))}.home-section-title h2{font-size:1.08rem}.newsletter-box{padding:15px}.newsletter-form{grid-template-columns:1fr}.newsletter-form .btn{width:100%}}
 
 </style>
 </head>
@@ -305,6 +316,18 @@ footer{width:100%;max-width:980px;display:flex;align-items:center;justify-conten
       <section class="home-more" id="home-microdramas" aria-labelledby="home-microdramas-title">
         <div class="home-section-title"><div><h2 id="home-microdramas-title">Novidades da TV Reluz</h2><p class="home-news-subtitle">Novos microdramas e episódios recém-publicados</p></div><span class="home-scroll-hint">Deslize para ver mais →</span><button type="button" class="home-more-link" onclick="abrirCatalogoMicrodramas()">Ver catálogo completo</button></div>
         <div class="home-more-grid" id="home-microdramas-grid" aria-label="Novidades de microdramas da TV Reluz"></div>
+        <form class="newsletter-box" id="form-novidades" onsubmit="inscreverNovidades(event)">
+          <div>
+            <h3>Receba novidades da TV Reluz</h3>
+            <p>Cadastre seu e-mail para receber avisos de novos microdramas e novidades sobre os livros.</p>
+          </div>
+          <div class="newsletter-form">
+            <input id="email-novidades" type="email" autocomplete="email" required placeholder="Seu melhor e-mail" aria-label="Seu e-mail para receber novidades">
+            <button type="submit" class="btn" id="btn-novidades">Quero receber novidades</button>
+            <label class="newsletter-consent"><input id="consentimento-novidades" type="checkbox" required><span>Autorizo receber por e-mail avisos de novos microdramas e novidades sobre os livros.</span></label>
+            <p class="newsletter-status" id="novidades-status" aria-live="polite"></p>
+          </div>
+        </form>
       </section>
     </div>
 
@@ -1146,9 +1169,23 @@ fetch('/api/mural').then(function(r){return r.json()}).then(function(d){renderMu
 const SHEET_ID='AKfycbyvpP5dHWS5AXvvp0Fm0ns8WGt8mXE9VsMUfGdcAj6-aZeFPEwhN9VB8F9xheK9650f-Q';
 const SHEET_URL='https://script.'+'goo'+'gle'+'.com/mac'+'ros/s/'+SHEET_ID+'/exec';
 function salvarContatoPlanilha(nome,email,origem,detalhe){
-  if(!email||email.indexOf('@')<0)return;
+  if(!email||email.indexOf('@')<0)return Promise.reject(new Error('E-mail inválido.'));
   var q='?nome='+encodeURIComponent(nome||'Leitor(a)')+'&email='+encodeURIComponent(email.trim())+'&origem='+encodeURIComponent(origem||'Portal')+'&detalhe='+encodeURIComponent(detalhe||'');
-  fetch(SHEET_URL+q,{mode:'no-cors'});
+  return fetch(SHEET_URL+q,{mode:'no-cors'});
+}
+function inscreverNovidades(e){
+  e.preventDefault();
+  var form=document.getElementById('form-novidades');
+  var email=document.getElementById('email-novidades').value.trim();
+  var status=document.getElementById('novidades-status');
+  var botao=document.getElementById('btn-novidades');
+  botao.disabled=true;
+  botao.innerText='Enviando…';
+  status.innerText='';
+  salvarContatoPlanilha('Assinante',email,'Inscrição Novidades TV Reluz','Autorizou avisos de novos microdramas e novidades dos livros')
+    .then(function(){form.reset();status.innerText='Inscrição enviada. Obrigado!';})
+    .catch(function(){status.innerText='Não foi possível enviar agora. Tente novamente.';})
+    .finally(function(){botao.disabled=false;botao.innerText='Quero receber novidades';});
 }
 
 function postarMural(){
