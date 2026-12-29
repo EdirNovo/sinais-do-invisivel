@@ -891,9 +891,9 @@
     "status": "Pronto",
     "part": 3,
     "series": "O Tesouro do Riacho - Parte 3",
-    "requiresSignup": true,
+    "requiresSignup": false,
     "createdAt": "2026-12-15T02:27:02.995Z",
-    "updatedAt": "2026-12-15T02:27:02.995Z"
+    "updatedAt": "2026-12-29T18:39:55.320Z"
   },
   {
     "category": "Microdramas",
